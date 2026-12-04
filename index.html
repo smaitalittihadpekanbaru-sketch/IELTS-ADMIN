@@ -982,7 +982,11 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
         <p class="hint">Untuk siswa yang sudah tes di aplikasi sebelumnya. Unggah Excel/CSV dengan kolom <code>NISN</code> dan nilai <code>Listening</code>, <code>Reading</code>, <code>Writing</code>
           (band 0–9; Listening/Reading boleh skor mentah <code>30/40</code>). Kolom opsional: <code>Nama</code>, <code>Kelas</code>, <code>Jawaban Writing Task 1</code>, <code>Jawaban Writing Task 2</code>.
           Hanya skill yang diuji jadwal tujuan yang dipakai. Aturan: semua skill bernilai <b>&gt; 0</b> → siswa <b>ditandai selesai</b> (nilai impor dipakai di rapor &amp; sertifikat);
-          ada yang <b>0 / kosong</b> → siswa <b>boleh mengerjakan</b> jadwal ini (sesi impor lama dihapus otomatis). Tekan <b>Periksa dulu</b> sebelum menerapkan.</p>
+          ada yang <b>0 / kosong</b> → siswa <b>boleh mengerjakan</b> jadwal ini (sesi impor lama dihapus otomatis).
+          <b>Writing belum dinilai?</b> Kosongkan kolom Writing dan isi kolom jawaban Task 1/Task 2: jawaban masuk sebagai <b>menunggu penilaian guru</b>, dan bila Task 1 &lt; 100 atau
+          Task 2 &lt; 150 kata (termasuk yang tercantum tetapi tidak menulis) siswa <b>boleh mengulang Writing 1×</b> (jawaban lama dimuat ulang, percobaan ke-2 final);
+          yang memenuhi batas langsung final. Siswa yang tidak tercantum di berkas mengerjakan seperti biasa.
+          Unggah soal ke jadwal tujuan <b>sebelum</b> impor hasil. Tekan <b>Periksa dulu</b> sebelum menerapkan.</p>
         <div class="grid-form">
           <div><label for="ihUjian">Jadwal tujuan (skema IELTS)</label><select id="ihUjian"></select></div>
           <div><label for="ihBerkas">Berkas Excel / CSV</label><input type="file" id="ihBerkas" accept=".xlsx,.xls,.csv" style="padding:8px 0;border:none"></div>
@@ -5330,7 +5334,7 @@ async function bacaBerkasImpor(f) {
   const iH = aoa.findIndex(r => r.some(c => kunciKolomImpor(c) === 'nisn'));
   if (iH < 0) throw new Error('Kolom NISN tidak ditemukan. Baris judul harus memuat kolom "NISN".');
   const peta = aoa[iH].map(kunciKolomImpor);
-  if (!peta.some(k => ['Listening', 'Reading', 'Writing'].indexOf(k) >= 0)) throw new Error('Tidak ada kolom Listening / Reading / Writing di baris judul.');
+  if (!peta.some(k => ['Listening', 'Reading', 'Writing', 'jw1', 'jw2'].indexOf(k) >= 0)) throw new Error('Tidak ada kolom Listening / Reading / Writing / Jawaban Writing Task 1–2 di baris judul.');
   return aoa.slice(iH + 1).filter(r => r.some(c => String(c).trim())).map(r => {
     const o = {}; peta.forEach((k, j) => { if (k && o[k] === undefined) o[k] = String(r[j] === undefined || r[j] === null ? '' : r[j]).trim(); }); return o;
   }).filter(o => o.nisn);
@@ -5370,7 +5374,9 @@ $('ihSimpan').onclick = () => tombolProses($('ihSimpan'), 'Menerapkan…', async
       ($('ihTimpa').checked ? ' <b>Sesi yang sudah dikerjakan di aplikasi ini ikut ditimpa/dihapus.</b>' : '') + '</p>', 'Terapkan')) return;
     const d = await api('cbtImporHasil', { op: 'simpan', exam_id: $('ihUjian').value, baris: IH.baris, timpa: $('ihTimpa').checked, sumber: IH.berkas }, { coba: 1, batas: 300000 });
     gambarHasilImpor(d);
-    pesan('ihPesan', 'Impor diterapkan: ' + (d.ringkas.buat + d.ringkas.perbarui + d.ringkas.timpa) + ' siswa ditandai selesai, ' + (d.ringkas.buka || 0) + ' sesi dibuka ulang, ' + (d.ringkas.boleh || 0) + ' siswa boleh mengerjakan.', 'info');
+    pesan('ihPesan', 'Impor diterapkan: ' + (d.ringkas.buat + d.ringkas.perbarui + d.ringkas.timpa) + ' siswa ditandai selesai' +
+      (d.ringkas.teksW ? ' (' + d.ringkas.teksW + ' jawaban Writing menunggu penilaian guru, ' + (d.ringkas.ulangW || 0) + ' di antaranya boleh mengulang Writing)' : '') + ', ' +
+      (d.ringkas.buka || 0) + ' sesi dibuka ulang, ' + (d.ringkas.boleh || 0) + ' siswa boleh mengerjakan.', 'info');
     IH.baris = null;
   } catch (e) { pesan('ihPesan', e.message); }
   finally { $('ihSimpan').disabled = true; }
@@ -9039,4 +9045,4 @@ window.bukaTryout = async function () {
 <script>window.__berkasUtuh = true;</script>
 </body>
 </html>
-<!-- AKHIR BERKAS Guru · 937613 -->
+<!-- AKHIR BERKAS Guru · 938368 -->
