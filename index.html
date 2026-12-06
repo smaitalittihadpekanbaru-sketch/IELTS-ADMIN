@@ -472,7 +472,7 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
           <div><label>Mata pelajaran</label><input type="text" id="jMapel"></div>
           <div><label>Waktu mulai</label><input type="datetime-local" id="jMulai"></div>
           <div><label>Waktu selesai</label><input type="datetime-local" id="jSelesai"></div>
-          <div><label>Durasi (menit)</label><input type="number" id="jDurasi" min="1" max="600" value="90"></div>
+          <div><label>Durasi (menit)</label><input type="number" id="jDurasi" min="1" max="600" value="90"><small class="ket" style="display:block">Ujian berisi hanya Speaking website ([TES LUAR: …]) mengabaikan durasi: siswa dapat mengirim sampai jam akhir jadwal.</small></div>
           <div><label>Token (opsional)</label><input type="text" id="jToken" maxlength="12" placeholder="Acak otomatis" style="text-transform:uppercase"></div>
           <div><label>Status</label><select id="jStatus"><option>Aktif</option><option>Nonaktif</option></select></div>
           <div><label>Portal tampilan</label><select id="jPortal"></select></div>
@@ -658,7 +658,7 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
           <div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pOtomatis" checked style="width:auto"> Perbarui otomatis (8 detik; 15 detik bila &gt; 200 peserta)</label>
             <span class="ket" id="pWaktu"></span></div>
           <div><label>Kelas</label><select id="pKelas"></select></div>
-          <div class="aksi" style="margin:0"><button class="tombol netral" id="btnPantau">Muat sekarang</button><button class="tombol netral" id="btnPantauXlsx">⬇ Excel</button><button class="tombol netral" id="btnPantauPdf">⬇ PDF</button><button class="tombol netral" id="btnCsv">CSV</button>
+          <div class="aksi" style="margin:0"><button class="tombol netral" id="btnPantau">Muat sekarang</button><button class="tombol netral sembunyi" id="btnSpkBuka" title="Buka kembali Speaking untuk siswa yang sudah mengirim ujian tetapi belum mengirim hasil Speaking">🎙 Buka kembali Speaking</button><button class="tombol netral" id="btnPantauXlsx">⬇ Excel</button><button class="tombol netral" id="btnPantauPdf">⬇ PDF</button><button class="tombol netral" id="btnCsv">CSV</button>
             <button class="tombol netral" id="btnHitungUlang" title="Hitung ulang nilai semua peserta sesuai skema; UTBK memakai IRT dari seluruh peserta">Hitung ulang nilai</button></div>
         </div>
         <div class="aksi" style="border-top:1px solid var(--garis);padding-top:12px">
@@ -2000,12 +2000,14 @@ async function muatPantau(diam) {
     <div class="kartu"><b>${hit('In Progress')}</b><span>Mengerjakan</span></div>
     <div class="kartu"><b>${hit('Submitted')}</b><span>Sudah mengirim</span></div>
     <div class="kartu"><b style="color:var(--salah)">${hit('Terminated')}</b><span>Terkunci</span></div>
-    <div class="kartu"><b>${s.filter(x => x.total > 0).length}</b><span>Ada pelanggaran</span></div>`;
+    <div class="kartu"><b>${s.filter(x => x.total > 0).length}</b><span>Ada pelanggaran</span></div>` +
+    (d.adaSpkLuar ? `<div class="kartu"><b style="color:var(--salah)">${s.filter(x => x.spk && x.spk.ada < x.spk.n).length}</b><span>Speaking belum dikirim</span></div>` : '');
+  $('btnSpkBuka').classList.toggle('sembunyi', !d.adaSpkLuar);
   const badge = st => st === 'Submitted' ? '<span class="tanda hijau">Submitted</span>' : st === 'Terminated' ? '<span class="tanda merah">Terminated</span>' : '<span class="tanda biru">In Progress</span>';
   const mm = d2 => Math.floor(d2 / 60) + ':' + String(d2 % 60).padStart(2, '0');
   $('tabelPantau').querySelector('tbody').innerHTML = s.map((x, i) => `<tr class="${x.total > 0 ? 'langgar' : ''}" data-kelas="${teks(x.kelas)}">
     <td>${i + 1}</td><td><span class="titik ${x.online ? 'on' : ''}" title="${x.lewatSheet ? 'Lewat portal cadangan: status diperbarui ±2,5 menit sekali' : ''}"></span><b>${teks(x.nama)}</b><br><span class="ket">${teks(x.nisn)}${x.lewatSheet && x.status === 'In Progress' ? ' · portal cadangan' : ''}</span></td>
-    <td>${teks(x.kelas)}</td><td>${x.ruang ? '<b>' + teks(x.ruang) + '</b>' + (x.meja ? ' <span class="ket">· ' + teks(x.meja) + '</span>' : '') : '<span class="ket">—</span>'}</td><td class="ket">${(function () { const tetap = x.perangkatTetap || '', det = (x.perangkat && x.perangkat.utama) || ''; if (tetap && det && tetap.toLowerCase() !== det.toLowerCase()) return '<b>' + teks(tetap) + '</b><br><span style="color:#B4302B" title="Perangkat yang terdeteksi berbeda dari yang ditetapkan">⚠ terdeteksi: ' + teks(det) + '</span>'; return teks(tetap || det || '—'); })()}</td><td>${badge(x.status)}${x.status === 'In Progress' ? '<br><span class="ket">' + (x.subtes ? 'subtes ' + teks(x.subtes) + ' · ' : '') + 'sisa ' + mm(x.sisaDetik) + '</span>' : ''}${x.impor ? '<br><span class="tanda" title="Nilai diimpor dari aplikasi sebelumnya">impor</span>' : ''}${x.ulangW ? '<br><span class="ket" style="color:#8A6110">' + teks(x.ulangW) + '</span>' : ''}</td>
+    <td>${teks(x.kelas)}</td><td>${x.ruang ? '<b>' + teks(x.ruang) + '</b>' + (x.meja ? ' <span class="ket">· ' + teks(x.meja) + '</span>' : '') : '<span class="ket">—</span>'}</td><td class="ket">${(function () { const tetap = x.perangkatTetap || '', det = (x.perangkat && x.perangkat.utama) || ''; if (tetap && det && tetap.toLowerCase() !== det.toLowerCase()) return '<b>' + teks(tetap) + '</b><br><span style="color:#B4302B" title="Perangkat yang terdeteksi berbeda dari yang ditetapkan">⚠ terdeteksi: ' + teks(det) + '</span>'; return teks(tetap || det || '—'); })()}</td><td>${badge(x.status)}${x.status === 'In Progress' ? '<br><span class="ket">' + (x.subtes ? 'subtes ' + teks(x.subtes) + ' · ' : '') + 'sisa ' + mm(x.sisaDetik) + '</span>' : ''}${x.impor ? '<br><span class="tanda" title="Nilai diimpor dari aplikasi sebelumnya">impor</span>' : ''}${x.ulangW ? '<br><span class="ket" style="color:#8A6110">' + teks(x.ulangW) + '</span>' : ''}${x.spk ? '<br><span class="ket" style="color:' + (x.spk.ada >= x.spk.n ? '#1F7A4D' : '#B4302B') + '">🎙 ' + (x.spk.ada ? 'Speaking ' + Number(x.spk.band).toFixed(1) : 'Speaking belum dikirim') + (x.spk.buka ? ' · dibuka kembali' : x.spk.kali ? ' · dibuka ' + x.spk.kali + '×' : '') + '</span>' : ''}</td>
     <td>${x.dijawab}/${d.jumlahSoal}</td><td>${x.cp}</td><td>${x.tab}</td><td>${x.mt}</td>
     <td><b style="color:${x.total ? 'var(--salah)' : 'inherit'}">${x.total}</b>${d.maks ? '/' + d.maks : ''}</td>
     <td>${x.risiko ? tandaRisiko(x.risiko) : '—'}</td>
@@ -2013,11 +2015,13 @@ async function muatPantau(diam) {
     <td style="white-space:nowrap">${x.skor_akhir === null ? '—' : `<b>${teks(x.nilai_skala || x.nilai_persen)}</b><br><span class="ket">${x.nilai_persen}% · obj ${x.skor_objektif} · esai ${x.skor_esai}</span>${x.catatan ? `<br><span class="ket" style="color:#8A6110">${teks(x.catatan)}</span>` : ''}`}</td>
     <td style="white-space:nowrap">${x.status === 'Terminated' ? `<button class="tombol kecil" data-buka="${x.session_id}" data-nama="${teks(x.nama)}">Buka kunci</button>` : ''}
       ${d.adaEsai && x.status !== 'In Progress' ? `<button class="tombol netral kecil" data-esai="${x.session_id}">Nilai esai/speaking</button>` : ''}
-      ${x.status !== 'In Progress' ? `<button class="tombol netral kecil" data-rapor="${x.session_id}">Rapor</button>` : ''}</td></tr>`).join('') ||
+      ${x.status !== 'In Progress' ? `<button class="tombol netral kecil" data-rapor="${x.session_id}">Rapor</button>` : ''}
+      ${d.adaSpkLuar && x.status === 'Submitted' ? `<button class="tombol netral kecil" data-spk="${x.session_id}" data-nama="${teks(x.nama)}" title="Siswa dapat membuka soal Speaking lagi walau sudah terkirim">🎙 Buka Speaking</button>` : ''}</td></tr>`).join('') ||
     '<tr><td colspan="15" class="ket">Belum ada siswa yang masuk.</td></tr>';
   isiKelasPantau(); saringPantau();
 }
 $('pUjian').onchange = () => { aturTombolValidasi(); muatPantau().catch(e => kabar(e.message)); };
+$('btnSpkBuka').onclick = () => { if ($('pUjian').value) bukaSpeakingGuru(null); };
 $('btnPantau').onclick = () => tombolProses($('btnPantau'), 'Memuat…', () => muatPantau().catch(e => kabar(e.message)));
 $('tabelPantau').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -2027,7 +2031,22 @@ $('tabelPantau').onclick = async e => {
   }
   if (b.dataset.esai) bukaEsai(b.dataset.esai);
   if (b.dataset.rapor) lihatRapor(b.dataset.rapor);
+  if (b.dataset.spk) bukaSpeakingGuru([b.dataset.spk], b.dataset.nama);
 };
+/** Buka kembali Speaking (website): sesi terkirim → siswa dapat membuka soal Speaking lagi dengan NISN & token yang sama. */
+async function bukaSpeakingGuru(ids, nama) {
+  const massal = !ids;
+  const isi = `<p>${massal ? 'Buka kembali Speaking untuk <b>semua siswa yang sudah mengirim tetapi belum mengirim hasil Speaking</b> (band + screenshot)?'
+      : 'Buka kembali Speaking untuk <b>' + teks(nama || '') + '</b>?'}</p>
+    <p class="ket">Siswa masuk lagi dengan NISN & token yang sama dan hanya melihat soal Speaking; jawaban bagian lain tidak dapat diubah. Hasil Speaking yang dikirim menggantikan yang lama, lalu nilai dihitung ulang. Batas waktu = jam akhir jadwal; bila jadwal sudah/hampir ditutup dipakai waktu tambahan di bawah.</p>
+    <label class="ket">Waktu tambahan minimal (menit)</label> <input type="number" id="spkMenit" value="60" min="5" max="1440" style="width:90px">`;
+  if (!await tanya('Buka kembali Speaking', isi, 'Buka kembali')) return;
+  const menit = Number(($('spkMenit') || {}).value) || 60;
+  try {
+    const d = await api('cbtBukaSpeaking', massal ? { exam_id: $('pUjian').value, semua: 'belum', menit: menit } : { session_ids: ids, menit: menit });
+    kabar(d.pesan); muatPantau();
+  } catch (er) { kabar(er.message); }
+}
 async function bukaEsaiLama(id) {
   try {
     const d = await api('cbtEsai', { session_id: id });
@@ -9045,4 +9064,4 @@ window.bukaTryout = async function () {
 <script>window.__berkasUtuh = true;</script>
 </body>
 </html>
-<!-- AKHIR BERKAS Guru · 938368 -->
+<!-- AKHIR BERKAS Guru · 940930 -->
