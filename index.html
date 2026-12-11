@@ -44,6 +44,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hijau);b
 .tabel-peta-skill{width:100%;border-collapse:collapse;margin:8px 0}.tabel-peta-skill td,.tabel-peta-skill th{padding:8px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:middle}
 .tabel-peta-skill td b{font-size:15px}.tabel-peta-skill select{width:100%}
 .sg-tabel{width:100%;border-collapse:collapse;font-size:13.5px}.sg-tabel th,.sg-tabel td{padding:6px 8px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:top}
+.lb-hasil h4{margin:16px 0 6px}.lb-grafik{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:6px;margin:6px 0 10px}.lb-grafik svg{width:100%;height:auto;display:block}
+.lb-wawasan{border:1px solid #CFE3D8;background:#F3FAF6;border-radius:10px;padding:8px 14px;margin:10px 0}.lb-wawasan h4{margin:4px 0}.lb-wawasan li{margin:3px 0}
+.gd-banner{border:1px solid #F3C27A;background:#FFF7E8;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}.gd-banner .tombol{margin-left:6px}
+.gd-ringkas{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.gd-ringkas .merah-gd{color:#B4302B}
+.gd-grup{border:1px solid var(--garis);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}.gd-grup.abai{opacity:.6}
+.gd-kepala{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}.gd-kepala b{font-size:15px}
+.gd-tabel input{width:auto}.gd-sesi div{font-size:12.5px;line-height:1.5}.gd-sesi .ok-gd{color:#1F7A4D;font-weight:700}
+.gd-konflik{color:#A86400;font-size:13px;margin:6px 0}
 .rk-kartu{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.rk-kartu div{border:1px solid var(--garis);border-radius:10px;padding:8px 10px;background:#fff}
 .rk-kartu b{display:block;font-size:22px}.rk-kartu span{font-size:12px;color:#555}.rk-kartu .hijau b{color:#1F7A4D}.rk-kartu .kuning b{color:#A86400}.rk-kartu .merah b{color:#B4302B}
 .rk-skill{display:grid;gap:6px;max-width:720px}.rk-skill>div{display:grid;grid-template-columns:90px 1fr 120px;gap:8px;align-items:center;font-size:13px}
@@ -361,6 +369,53 @@ img.logo-bar{height:36px;width:auto;flex:none}
 .link-sert .ls-qr{flex:none;width:96px;height:96px}.link-sert .ls-qr svg,.link-sert .ls-qr img{width:96px;height:96px;display:block}
 .link-sert .ls-isi{display:flex;flex-direction:column;gap:4px;min-width:0}.link-sert .ls-isi a{word-break:break-all;font-size:13px}
 .link-sert .ls-isi small{color:#6F8196;font-size:12px}.link-sert .ls-isi button{align-self:flex-start}
+/* keterangan capaian IELTS (sertifikat lanskap) */
+.sertifikat .sr-desk{width:100%;margin-top:2.6mm;display:grid;grid-template-columns:1fr 1.55fr;gap:3mm;text-align:left;font-size:2.35mm;line-height:1.32;color:#2B3A4B}
+.sertifikat .sr-desk b{display:block;color:var(--rp);font-size:2.7mm;margin-bottom:.4mm}
+.sertifikat .sr-desk-ov{border-left:.8mm solid var(--rp);padding:1mm 0 1mm 2.4mm;background:rgba(255,255,255,.75)}
+.sertifikat .sr-desk-sk{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm 3mm}.sertifikat .sr-desk-sk>div{background:rgba(255,255,255,.75)}
+.sertifikat .sr-desk-sk b{font-size:2.5mm;color:#14202E}
+/* format potret (Test Report Form) */
+.sertifikat.sr-portrait{width:194mm;height:281mm}
+.sertifikat.sr-trf .sr-dalam{padding:7mm 9mm 5mm;align-items:stretch;text-align:left;gap:2.6mm}
+.sertifikat.sr-trf .sr-logo-air{width:120mm;top:50%}
+.tr-kepala{display:grid;grid-template-columns:24mm 1fr auto;gap:4mm;align-items:center;border-bottom:.6mm solid var(--rp);padding-bottom:2.5mm}
+.tr-logo{width:24mm;height:auto}.tr-sekolah .sr-yayasan{font-size:2.6mm;color:#6F8196}.tr-sekolah .sr-lembaga{font-size:4.2mm;font-weight:800;letter-spacing:.3mm;color:#14202E}
+.tr-judul{text-align:right}.tr-judul b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:7mm;color:var(--rp);letter-spacing:.4mm}.tr-judul span{font-size:2.8mm;color:#43556B;font-weight:600}
+.tr-catat{font-size:2.5mm;color:#6F8196;font-style:italic}
+.tr-blok h2{margin:0 0 1.6mm;font-size:3.1mm;letter-spacing:.5mm;text-transform:uppercase;color:#fff;background:var(--rp);padding:1mm 2.4mm;border-radius:1mm}
+.tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 6mm}.tr-f{display:flex;flex-direction:column;border-bottom:.3mm solid #D5DCE5;padding-bottom:.8mm}
+.tr-f span{font-size:2.4mm;color:#6F8196;text-transform:uppercase;letter-spacing:.2mm}.tr-f b{font-size:3.5mm;color:#14202E}
+.tr-skor{display:grid;grid-template-columns:repeat(4,1fr) 1.35fr 1fr;gap:2mm}
+.tr-k{border:.4mm solid #C9D3DE;border-radius:1.6mm;padding:2mm 1mm;text-align:center;background:#fff;display:flex;flex-direction:column;gap:.6mm}
+.tr-k span{font-size:2.5mm;font-weight:700;color:#43556B;text-transform:uppercase}.tr-k b{font-size:8mm;line-height:1;color:var(--rp)}
+.tr-k.tr-ov{background:var(--rp);border-color:var(--rp)}.tr-k.tr-ov span,.tr-k.tr-ov b{color:#fff}.tr-k.tr-ov b{font-size:10mm}.tr-k.tr-cefr b{color:#14202E}
+.tr-ovdesk{margin-top:2mm;border-left:.9mm solid var(--rp);padding:1.2mm 2.6mm;font-size:2.9mm;line-height:1.4;background:rgba(255,255,255,.8)}.tr-ovdesk b{display:block;color:var(--rp);font-size:3.4mm}
+.tr-tabel{width:100%;border-collapse:collapse;font-size:2.7mm;line-height:1.35;background:rgba(255,255,255,.85)}
+.tr-tabel th{background:#EEF2F7;color:#43556B;text-align:left;padding:1.2mm 2mm;font-size:2.4mm;text-transform:uppercase}
+.tr-tabel td{border-bottom:.3mm solid #E1E7EE;padding:1.4mm 2mm;vertical-align:top}.tr-tabel td.tr-band{font-weight:800;color:var(--rp);font-size:3.6mm;text-align:center;width:13mm}
+.tr-validasi{margin-top:auto;display:grid;grid-template-columns:1fr 1.6fr;gap:5mm;align-items:end}
+.tr-qr{display:flex;gap:2.6mm;align-items:center}.tr-qr svg,.tr-qr img{width:24mm;height:24mm;flex:none}.tr-qr b{display:block;font-size:3mm}.tr-qr small{display:block;font-size:2.3mm;color:#6F8196}
+.tr-qr small.sr-validator{color:#14202E;font-family:ui-monospace,Consolas,monospace;margin-top:.6mm;overflow-wrap:anywhere}
+.tr-ttd{display:grid;grid-template-columns:1fr 1fr;gap:4mm;text-align:center}.tr-ttd .sr-ttd b{min-width:0;width:100%}
+/* halaman belakang: analisis perkembangan */
+.sertifikat.sr-belakang .sr-dalam{padding:6mm 9mm 4mm;align-items:stretch;text-align:left;gap:2mm}
+.bl-kepala{display:grid;grid-template-columns:16mm 1fr auto;gap:3.5mm;align-items:center;border-bottom:.6mm solid var(--rp);padding-bottom:2mm}
+.bl-kepala img{width:16mm}.bl-kepala b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:6mm;color:var(--rp)}.bl-kepala span{display:block;font-size:2.5mm;color:#6F8196}
+.bl-id{text-align:right}.bl-id b{font-family:inherit!important;font-size:3.6mm!important;color:#14202E!important}
+.bl-isi{display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:"g a" "t t";gap:2.5mm 4mm;flex:1;min-height:0;align-content:start}
+.bl-grafik{grid-area:g}.bl-analisis{grid-area:a}.bl-tabel{grid-area:t}.bl-skill{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}
+.bl-skill>div{border-top:.8mm solid var(--ws);background:rgba(255,255,255,.88);padding:1.2mm 1.6mm;font-size:2.3mm;line-height:1.3;color:#2B3A4B}
+.bl-skill b{display:block;font-size:2.7mm;color:#14202E}.bl-skill i{font-style:normal;color:var(--ws)}.sr-portrait .bl-skill{grid-template-columns:1fr 1fr}
+.sr-portrait .bl-isi{grid-template-columns:1fr;grid-template-areas:"g" "t" "a"}
+.sr-portrait .bl-analisis{font-size:2.9mm}.sr-portrait .bl-tabel{font-size:2.6mm}
+.bl-grafik{background:rgba(255,255,255,.85);border:.3mm solid #E1E7EE;border-radius:1.6mm;padding:1.5mm}
+.bl-grafik svg{width:100%;height:auto;display:block}
+.bl-tabel{width:100%;border-collapse:collapse;font-size:2.35mm;background:rgba(255,255,255,.88)}.bl-tabel th{background:var(--rp);color:#fff;padding:.9mm 1mm;text-align:left;font-size:2.2mm}
+.bl-tabel td{border-bottom:.25mm solid #E1E7EE;padding:.8mm 1mm;white-space:nowrap}.bl-tabel td:first-child{white-space:normal}.bl-tabel tr.kini td{background:#FFF4F4;font-weight:700}
+.bl-tabel small{font-weight:400;color:#6F8196}
+.bl-analisis{font-size:2.55mm;line-height:1.38;background:rgba(255,255,255,.85)}.bl-analisis h3{margin:0 0 1mm;font-size:3.1mm;color:var(--rp)}.bl-analisis ul{margin:0;padding-left:4mm}.bl-analisis li{margin:.5mm 0}
+.sertifikat.sr-belakang .sr-catatan,.sertifikat.sr-trf .sr-catatan{font-size:2.15mm}
 /* <</RAPOR-CSS>> */
 /* sertifikat & report card berbahasa Arab (kanan ke kiri) */
 .sertifikat.sr-ar,.sertifikat.sr-ar .sr-nama,.sertifikat.sr-ar h1,.sertifikat.sr-ar .sr-sub{font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic','Times New Roman',serif}
@@ -669,6 +724,12 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
           <span class="ket">Berlaku untuk siswa yang dicentang; bila tidak ada yang dicentang, untuk kelas pada filter. Siswa ber-PIN wajib memasukkan PIN saat masuk ujian (mencegah login atas nama teman). Bagikan PIN secara pribadi; kartu peserta tidak memuat PIN maupun token.</span>
         </div>
         <div class="gulir"><table id="tabelSiswa"><thead><tr><th><input type="checkbox" id="siSemua" style="width:auto"></th><th>NISN</th><th>Nama</th><th>Kelas</th><th>Ruang tes</th><th>PIN</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="kartu blok">
+        <h3>🔍 Analisis akun ganda</h3>
+        <p class="ket">Mencari siswa yang tercatat dengan lebih dari satu NISN (nama sama atau mirip), termasuk akun yang ikut ujian tetapi tidak ada di data siswa. Gabungkan agar hasil ujian & rekap tidak terpecah.</p>
+        <div class="aksi"><select id="gdKelas" style="width:auto"><option value="">Semua kelas</option></select><button class="tombol netral" id="btnGanda">🔍 Analisis sekarang</button></div>
+        <div id="gdSiswa" data-gdwadah="1"></div>
       </div>
     </div>
 
@@ -1033,7 +1094,7 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
       <div class="kartu blok" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
         <div><h3 style="margin:0">🏅 Sertifikat &amp; Report Card</h3><span class="ket">Identitas dokumen &amp; tanda tangan · sertifikat IELTS gabungan lintas-jadwal · penerbitan per ujian tunggal (lanskap A4/F4, link permanen &amp; QR verifikasi).</span></div>
       </div>
-      <div class="tab-kecil" id="sgSub" style="max-width:1100px;margin:0 0 14px"><button class="aktif" data-s="identitas">1 · Identitas &amp; tanda tangan</button><button data-s="gabung">2 · IELTS lintas-jadwal</button><button data-s="tunggal">3 · Per ujian tunggal</button><button data-s="rekap">4 · 📊 Rekap IELTS Simulation</button></div>
+      <div class="tab-kecil" id="sgSub" style="max-width:1100px;margin:0 0 14px"><button class="aktif" data-s="identitas">1 · Identitas &amp; tanda tangan</button><button data-s="gabung">2 · IELTS lintas-jadwal</button><button data-s="tunggal">3 · Per ujian tunggal</button><button data-s="rekap">4 · 📊 Rekap IELTS Simulation</button><button data-s="laporan">5 · 📈 Riwayat, Laporan &amp; LPJ</button></div>
       <div id="sgIdentitas">
       <div class="kartu blok" style="max-width:860px" id="kartuSertifikat">
         <h3>Identitas dokumen &amp; tanda tangan digital</h3>
@@ -1049,6 +1110,11 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
         <div class="grid-form">
           <div><label for="sfOpLogo">Siluet logo di latar: <b id="sfOpLogoV">7%</b></label><input type="range" id="sfOpLogo" min="0" max="40" step="1" value="7"></div>
           <div><label for="sfOpPola">Pola tulisan tanda air: <b id="sfOpPolaV">16%</b></label><input type="range" id="sfOpPola" min="0" max="50" step="1" value="16"></div>
+        </div>
+        <div class="grid-form">
+          <div><label for="sfFormat">Format sertifikat IELTS</label><select id="sfFormat"><option value="landscape">Lanskap — English Proficiency Certificate</option><option value="portrait">Potret — Test Report Form (gaya IELTS)</option></select></div>
+          <div><label for="sfTimbal">Cetak timbal balik (IELTS)</label><select id="sfTimbal"><option value="Tidak">Tidak — satu sisi</option><option value="Ya">Ya — belakang: analisis perkembangan & grafik semua simulasi</option></select></div>
+          <div><label for="sfTarget">Target band sekolah</label><select id="sfTarget"></select></div>
         </div>
         <p class="ket" style="margin:2px 0 8px">Geser ke kanan agar siluet/tanda air lebih jelas, ke kiri agar lebih samar (0% = disembunyikan). Lihat hasilnya dengan tombol <b>Contoh sertifikat</b>.</p>
         <p class="ket" style="margin:2px 0 8px">Nomor sertifikat tetap tercetak sebagai <b>No. validasi</b> di samping kode QR verifikasi. Lembar sertifikat diletakkan dengan jarak yang sama persis dari tepi kiri, kanan, atas, dan bawah kertas A4/F4.</p>
@@ -1134,10 +1200,13 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
             <button class="tombol" id="rkMuat">🔄 Muat rekap</button>
             <button class="tombol netral" id="rkXlsx" disabled>⬇ Unduh Excel</button>
             <button class="tombol netral" id="rkSimpanSet">💾 Simpan set</button>
+            <button class="tombol netral" id="rkRiwayat" title="Simpan band per skill & overall set ini ke riwayat tes bahasa">📥 Simpan ke riwayat</button>
             <button class="tombol netral" id="rkAcuan" disabled title="Simpan status saat ini; yang menyusul setelahnya tampil di daftar Sudah Menyusul">📌 Jadikan acuan</button>
             <button class="tombol netral" id="rkHapusSet">Hapus set</button>
           </div>
           <div class="pesan" id="rkPesan"></div>
+          <div id="rkGandaInfo"></div>
+          <div id="rkGanda" data-gdwadah="1"></div>
           <div id="rkHasil"></div>
         </div>
         <div class="kartu blok" style="max-width:1200px" id="rkWalasKartu" hidden>
@@ -1153,6 +1222,55 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
           </div>
           <div class="aksi"><button class="tombol" data-rkp="semua">📣 Kirim semua ke menu Wali Kelas</button></div>
           <div id="rkpDaftar"></div>
+        </div>
+      </div>
+      <div id="sgLaporan" class="sembunyi">
+        <div class="kartu blok" style="max-width:1200px">
+          <h3>📚 Riwayat tes bahasa (dasar sertifikat timbal balik, laporan, dan LPJ)</h3>
+          <p class="ket">Kumpulan hasil TOEFL Prediction & IELTS Simulation lintas tahun yang dikonversi ke skala IELTS. Impor berkas <b>Riwayat_Tes_Bahasa</b> (Excel/JSON), atau dari tab Rekap IELTS
+            klik <b>📥 Simpan ke riwayat</b> setelah semua skill dinilai. Kolom template: Tes, Tahun Ajaran, Urutan, Jenis, NISN, Nama, Kelas, Hadir, Skor asli, Listening/Structure/Reading/Speaking (asli), IELTS Listening/Reading/Writing/Speaking/Overall.
+            Skor TOEFL tanpa nilai IELTS dikonversi otomatis.</p>
+          <div class="aksi"><label class="tombol netral" style="cursor:pointer">⬆ Impor riwayat (Excel/JSON)<input type="file" id="lbBerkas" accept=".xlsx,.xls,.json" style="display:none"></label>
+            <button class="tombol netral" onclick="muatDaftarRiwayat()">↻ Muat daftar</button></div>
+          <div class="pesan" id="lbPesan"></div>
+          <div id="lbDaftar" class="ket">—</div>
+        </div>
+        <div class="kartu blok" style="max-width:1200px">
+          <h3>📈 Laporan hasil tes bahasa keseluruhan</h3>
+          <p class="ket">Analisis per tes, per tahun ajaran, per angkatan (tahun lulus), per skill, proyeksi tren, siswa dengan peningkatan terbaik, dan siswa yang perlu pendampingan — lengkap dengan grafik. Unduh sebagai laporan Word (DOCX) atau data Excel.</p>
+          <div class="aksi"><button class="tombol" id="lbMuat">📊 Analisis seluruh riwayat</button><button class="tombol netral" id="lbDocx" disabled>⬇ Laporan Word (DOCX)</button><button class="tombol netral" id="lbXlsx" disabled>⬇ Data analisis (Excel)</button></div>
+          <div id="lbHasil" class="lb-hasil"></div>
+        </div>
+        <div class="kartu blok" style="max-width:1200px">
+          <h3>📄 Laporan Pertanggungjawaban (LPJ) kegiatan</h3>
+          <p class="ket">Disusun mengikuti format Laporan Kegiatan sekolah: halaman judul, kata pengantar, daftar isi, BAB I–IV, pengesahan, dan lampiran (rundown, dokumentasi foto, daftar hadir, surat/berkas, rekap nilai, metode konversi) — tanpa bagian keuangan.
+            Data jadwal, peserta, hasil, kendala, dan seluruh analisis (termasuk perbandingan dengan simulasi sebelumnya) diisi otomatis; kolom di bawah boleh dikosongkan untuk memakai teks otomatis.</p>
+          <div class="grid-form">
+            <div><label>Kegiatan (set Rekap IELTS)</label><select id="lpjSet"></select></div>
+            <div><label>Nama kegiatan</label><input id="lpjNama" placeholder="otomatis: nama set + TP"></div>
+            <div><label>Sub-judul</label><input id="lpjSub" placeholder="Simulasi Tes Kemampuan Bahasa Inggris Format IELTS Academic Berbasis Komputer (CBT)"></div>
+            <div><label>Tempat</label><input id="lpjTempat" placeholder="Laboratorium komputer dan ruang kelas …"></div>
+            <div><label>Ketua panitia</label><input id="lpjKetua"></div>
+            <div><label>Sekretaris</label><input id="lpjSekretaris"></div>
+            <div><label>Penyusun / organisasi pelaksana</label><input id="lpjPenyusun" placeholder="Panitia Pelaksana · LLC & English Team"></div>
+            <div><label>Jenis kegiatan</label><input id="lpjJenis" placeholder="otomatis"></div>
+          </div>
+          <label>Susunan panitia (satu baris: Jabatan: Nama)</label><textarea id="lpjPanitia" rows="5" placeholder="Penanggung Jawab: Kepala Sekolah&#10;Ketua: …&#10;Sekretaris: …&#10;Koordinator Listening & Reading: …&#10;Pengawas: …"></textarea>
+          <details><summary><b>Teks bagian (opsional — kosong = otomatis)</b></summary>
+            <label>Kata pengantar</label><textarea id="lpjPengantar" rows="4"></textarea>
+            <label>Latar belakang</label><textarea id="lpjLatar" rows="3"></textarea>
+            <label>Maksud dan tujuan (satu butir per baris)</label><textarea id="lpjTujuan" rows="3"></textarea>
+            <label>Hasil yang diharapkan (satu butir per baris)</label><textarea id="lpjHarapan" rows="3"></textarea>
+            <label>Rincian pelaksanaan tambahan</label><textarea id="lpjRincian" rows="3"></textarea>
+            <label>Kendala (satu butir per baris)</label><textarea id="lpjKendala" rows="3"></textarea>
+            <label>Solusi (satu butir per baris)</label><textarea id="lpjSolusi" rows="3"></textarea>
+            <label>Saran (satu butir per baris)</label><textarea id="lpjSaran" rows="3"></textarea>
+            <label>Rundown (satu baris: Waktu | Kegiatan | Penanggung jawab)</label><textarea id="lpjRundown" rows="4" placeholder="07.30–08.00 | Persiapan ruang & perangkat | Pengawas"></textarea>
+          </details>
+          <div class="aksi"><label class="tombol netral" style="cursor:pointer">📷 Foto dokumentasi<input type="file" id="lpjFoto" accept="image/png,image/jpeg" multiple style="display:none"></label><span class="ket" id="lpjFotoInfo"></span>
+            <label class="tombol netral" style="cursor:pointer">📎 Surat izin / proposal (gambar)<input type="file" id="lpjBerkas" accept="image/png,image/jpeg" multiple style="display:none"></label><span class="ket" id="lpjBerkasInfo"></span></div>
+          <div class="aksi"><button class="tombol" id="lpjUnduh">⬇ Unduh LPJ (Word/DOCX)</button></div>
+          <div class="pesan" id="lpjPesan"></div>
         </div>
       </div>
       <div id="sgTunggal" class="sembunyi">
@@ -2799,8 +2917,8 @@ function kertasCetak() { let k = 'A4'; try { k = localStorage.getItem('kertas_ce
 /** Ukuran kotak halaman (mm): area cetak dikurangi cadangan 2–3 mm agar pembulatan peramban tidak memunculkan halaman kosong. */
 function _kotakCetak(k, orientasi) {
   const p = KERTAS_CETAK[k], lanskap = orientasi === 'landscape';
-  if (lanskap) {   // sertifikat / report card: lembar ditempatkan mutlak → jarak ke tepi kertas M sama persis kiri = kanan = atas = bawah
-    const W = p.h, H = p.w, M = marginSertifikat(), pm = Math.round((M - 0.5) * 10) / 10, off = M - pm;
+  if (CETAK.sert) {   // sertifikat / report card (lanskap atau potret): jarak ke tepi kertas M sama persis kiri = kanan = atas = bawah
+    const W = lanskap ? p.h : p.w, H = lanskap ? p.w : p.h, M = marginSertifikat(), pm = Math.round((M - 0.5) * 10) / 10, off = M - pm;
     // area cetak peramban = kertas − pm; kotak halaman 0,5 mm lebih pendek dari area itu → tidak pernah tumpah ke halaman ke-2
     return { w: W - 2 * pm, h: H - 2 * pm - 0.5, margin: pm, page: W + 'mm ' + H + 'mm', sert: { W: W, H: H, M: M, pm: pm, off: off, w: W - 2 * M, h: H - 2 * M } };
   }
@@ -2846,11 +2964,9 @@ function _gayaCetak(kotak) {
   if (!g) { g = document.createElement('style'); g.id = 'gayaCetakHalaman'; document.head.appendChild(g); }
   g.textContent = '@media print{@page{size:' + kotak.page + ';margin:' + kotak.margin + 'mm}}' +
     'body.sedang-cetak #areaCetak .halaman-cetak{width:' + kotak.w + 'mm;height:' + kotak.h + 'mm}' +
-    (kotak.sert ? 'body.sedang-cetak #areaCetak .halaman-cetak{display:block;overflow:visible}' +
-      'body.sedang-cetak #areaCetak .halaman-cetak>.sertifikat{position:absolute;left:' + kotak.sert.off + 'mm;top:' + kotak.sert.off + 'mm;width:' + kotak.sert.w + 'mm;height:' + kotak.sert.h + 'mm;margin:0}' +
-      // cadangan: bila peramban/printer memaksa margin lebih besar (area cetak lebih kecil dari kotak) → lembar mengisi area cetak, tetap 1 halaman
-      '@media print and (max-width:' + (kotak.w - 0.05).toFixed(2) + 'mm),print and (max-height:' + (kotak.h + 0.45).toFixed(2) + 'mm){body.sedang-cetak #areaCetak .halaman-cetak{width:100%!important;height:calc(100vh - 1.5mm)!important}' +
-      'body.sedang-cetak #areaCetak .halaman-cetak>.sertifikat{left:0!important;top:0!important;width:100%!important;height:100%!important}}' : '');
+    // sertifikat: lembar biasa (tanpa position:absolute / vh) di dalam kotak ber-padding → kompatibel Chrome, Edge, Safari, Firefox
+    (kotak.sert ? 'body.sedang-cetak.cetak-sertifikat #areaCetak .halaman-cetak{display:flex;align-items:flex-start;justify-content:flex-start;overflow:hidden;box-sizing:border-box;padding:' + kotak.sert.off + 'mm 0 0 ' + kotak.sert.off + 'mm}' +
+      'body.sedang-cetak.cetak-sertifikat #areaCetak .halaman-cetak>.sertifikat{position:relative;flex:none;width:' + kotak.sert.w + 'mm;height:' + kotak.sert.h + 'mm;margin:0}' : '');
 }
 /** Margin cetak sertifikat (mm) — sama di keempat sisi; diatur admin (tab Sertifikat → Identitas). */
 function marginSertifikat() { const v = Number(CETAK.marginSert); return isFinite(v) && v >= 3 && v <= 20 ? v : (isFinite(v) && v > 0 && v < 3 ? 3 : 8); }
@@ -2959,7 +3075,7 @@ async function unduhGambarCetak() {
         const g = kv.getContext('2d'), x0 = Math.round(kotak.sert.pm * PX), wk = Math.round(kotak.w * PX);
         g.fillStyle = '#fff'; g.fillRect(0, 0, Wp, Hp); g.drawImage(kanvas, x0, x0, wk, Math.round(kanvas.height * wk / kanvas.width));
         const blob = await new Promise(r => kv.toBlob(r, 'image/png'));
-        const sr = hal[i].querySelector('.sertifikat'), nm = (sr && sr.querySelector('.sr-nama') ? sr.querySelector('.sr-nama').textContent : '') || (sr && sr.querySelector('.rc-identitas b') ? sr.querySelector('.rc-identitas b').textContent : '') || ('lembar_' + (i + 1));
+        const sr = hal[i].querySelector('.sertifikat'), nm = (sr && sr.querySelector('.sr-nama') ? sr.querySelector('.sr-nama').textContent : '') || (sr && sr.querySelector('.tr-f b') ? sr.querySelector('.tr-f b').textContent : '') || (sr && sr.querySelector('.bl-id b') ? sr.querySelector('.bl-id b').textContent + '_belakang' : '') || (sr && sr.querySelector('.rc-identitas b') ? sr.querySelector('.rc-identitas b').textContent : '') || ('lembar_' + (i + 1));
         berkas.push({ nama: String(i + 1).padStart(2, '0') + '_' + nm.trim().replace(/[^\w\- ]+/g, '').replace(/\s+/g, '_').slice(0, 60) + '.png', blob: blob });
         await new Promise(r => setTimeout(r, 0));
       }
@@ -3027,7 +3143,8 @@ function cetakRapor(daftarHtml, judul, opsi) {
   CETAK.daftar = daftarHtml; CETAK.orientasi = (opsi && opsi.orientasi) || 'portrait';
   CETAK.excel = (opsi && opsi.excel) || null; CETAK.otoPdf = !!(opsi && opsi.pdf); CETAK.tanpaDialog = !!(opsi && (opsi.tanpaDialog || opsi.pdf));
   if (judul) document.title = judul;
-  document.body.classList.toggle('cetak-sertifikat', CETAK.orientasi === 'landscape');
+  CETAK.sert = opsi && opsi.sertifikat !== undefined ? !!opsi.sertifikat : CETAK.orientasi === 'landscape';
+  document.body.classList.toggle('cetak-sertifikat', CETAK.sert);
   return _tampilCetak(true);
 }
 /* ---------------- SERTIFIKAT HASIL TES (lanskap A4) ---------------- */
@@ -3206,7 +3323,7 @@ function htmlSertifikat(r, ttd, bahasa) {
       ${komp.map(k => `<div class="sr-k"><span>${_eRap(namaKomp(k.nama, bhs))}</span><b>${fmt(k.nilai)}</b>${rentang(k)}</div>`).join('')}
       <div class="sr-k sr-total"><span>${_eRap(labelTotal)}</span><b>${fmt(r.nilai)}</b><small>${skalaTotal}</small></div>
     </div>
-    ${ket.length ? `<div class="sr-ket">${ket.map(_eRap).join(' · ')}</div>` : ''}`;
+    ${ket.length ? `<div class="sr-ket">${ket.map(_eRap).join(' · ')}</div>` : ''}${band ? _htmlDeskLanskap(r) : ''}`;
   return _bingkaiResmi({ r: r, c: c, ttd: ttd, en: en, bhs: bhs, warna: warna, kelas: komp.length > 6 ? 'sr-padat' : '', judul: judul[0], sub: judul[1],
     labelNomor: T.nomor, namaDok: T.dok, isi: isi, kepalaKiri: true, catatan: simulasi ? T.simulasi : T.catatan });
 }
@@ -3264,7 +3381,16 @@ async function cetakSertifikat(daftarR, judul, ttd, bahasa) {
   if (!ada.length) throw new Error('Belum ada sertifikat/report card yang dapat diterbitkan (nilai harus final dan sudah dinilai semua).');
   if (ada.some(r => r.sertifikat.urlVerifikasi)) await _muatQr();
   CETAK.marginSert = ada[0].sertifikat.marginCetak;
-  await cetakRapor(ada.map(r => htmlSertifikat(r, ttd, bahasa)), judul || ('Sertifikat ' + ada[0].nama), { orientasi: 'landscape', excel: typeof muatPustaka === 'function' ? () => excelDaftarRapor(ada, judul || 'Sertifikat') : null });
+  // format IELTS: lanskap (sertifikat) atau potret (Test Report Form); campuran skema selalu lanskap
+  const potret = ada.every(r => r.skema === 'IELTS') && (CETAK.paksaFormat || ada[0].sertifikat.formatSert) === 'portrait';
+  const lembar = [];
+  ada.forEach(r => {
+    lembar.push(potret ? htmlSertifikatPortrait(r, ttd, bahasa) : htmlSertifikat(r, ttd, bahasa));
+    const tb = CETAK.paksaTimbal !== undefined ? CETAK.paksaTimbal : r.sertifikat.timbalBalik;
+    if (tb && r.skema === 'IELTS') lembar.push(htmlBelakangIelts(r, bahasa, potret ? 'portrait' : 'landscape'));   // halaman belakang (cetak bolak-balik)
+  });
+  CETAK.paksaFormat = undefined; CETAK.paksaTimbal = undefined;
+  await cetakRapor(lembar, judul || ('Sertifikat ' + ada[0].nama), { orientasi: potret ? 'portrait' : 'landscape', sertifikat: true, excel: typeof muatPustaka === 'function' ? () => excelDaftarRapor(ada, judul || 'Sertifikat') : null });
   return ada.length;
 }
 /* ---------------- LINK SERTIFIKAT TETAP + KODE QR ---------------- */
@@ -3295,6 +3421,170 @@ document.addEventListener('click', function (e) {
   const asli = b.textContent;
   salinTeksRapor(b.getAttribute('data-salin')).then(ok => { b.textContent = ok ? '✓ Tersalin' : '✗ Salin manual'; setTimeout(() => { b.textContent = asli; }, 1800); });
 });
+/* ---------------- DESKRIPTOR CAPAIAN IELTS (tabel deskripsi tim bahasa sekolah; band 0–9) ---------------- */
+const DESK_IELTS_OV = [["Did Not Attempt", "Participant does not attempt the test or produces no assessable language in any of the four skills."], ["Non User", "Participant refers to Participants with no functional ability to use English beyond possibly knowing a few isolated words. Meaningful communication is not possible."], ["Intermittent User", "Participant who has great difficulty understanding and using English. Communication is limited to isolated words or short phrases, and participants cannot sustain meaningful interaction or comprehension across skills."], ["Extremely Limited User", "Participants who can convey and understand only general meaning in very familiar situations. Communication is highly restricted, inconsistent, and heavily dependent on memorized language, with frequent breakdowns during interaction."], ["Limited User", "Participant indicates a very limited command of English. Participants can communicate only in simple, predictable situations and often experience breakdowns in understanding and expression. Vocabulary and grammatical control are insufficient for independent academic or professional use."], ["Modest User", "Participant with partial command of English. Participants can handle basic communication in familiar situations but struggles with extended discourse, academic language, and unfamiliar topics. Frequent errors and misunderstandings reduce effectiveness, and continued language support is usually required for study or professional purposes."], ["Competent User", "Participant with an effective but limited command of English. Participants can communicate clearly in familiar contexts and manage routine academic or workplace tasks. However, difficulties arise when dealing with complex language, abstract concepts, or higher levels of accuracy. Errors are noticeable but rarely prevent understanding."], ["Good User", "Participant with operational command of English in most contexts. Participants are able to understand and produce detailed, structured, and extended language, particularly in academic and professional environments. While occasional errors, imprecision, or misunderstandings may occur, especially in complex situations, communication remains generally effective and clear."], ["Very Good User", "Participant with fully effective command of English and only occasional inaccuracies. The participant communicates confidently in complex academic and professional situations and can understand and convey implicit meaning with a high degree of accuracy. Any errors that occur are minor and do not interfere with communication or clarity of ideas."], ["Expert User", "Participant with fully operational command of English across all language skills. Participants demonstrate complete accuracy, fluency, and flexibility in understanding and producing language in academic, professional, and social contexts. Complex, abstract, and nuanced ideas are handled effortlessly, and communication is precise and natural. Errors are extremely rare and insignificant, making participants comparable to an educated native speaker of English."]];
+const DESK_IELTS_SK = {"Listening": ["Did not attempt the test or provided no assessable language performance.", "No ability to understand spoken English except for a few isolated words.", "Rarely understands spoken English. Comprehension is limited to occasional words.", "Understands only a few familiar words and expressions. Cannot follow connected speech.", "Understands only very basic and familiar language. Frequent breakdowns in comprehension. Unable to follow extended speech.", "Understands basic information and main ideas in slow, clear speech. Frequently misunderstands details and complex information. Requires repetition or clarification.", "Understands main ideas and factual information in familiar contexts. Struggles with fast, dense, or abstract speech and often misses implied meaning.", "Understands main ideas and most details in lectures, discussions, and conversations. Occasional difficulty with implicit meaning, fast speech, or unfamiliar accents.", "Understands extended speech and complex arguments with very high accuracy. Minor misunderstandings may occur with highly abstract or unfamiliar content. Understands most accents and fast speech.", "Understands all forms of spoken English effortlessly, including fast native speech, abstract discussions, academic lectures, idiomatic expressions, and implicit meanings. Accurately interprets attitude, intention, and nuance without repetition."], "Reading": ["Did not attempt the test or provided no assessable language performance.", "No ability to read English beyond recognizing a few symbols or letters.", "Can identify a few familiar words but has no real understanding of text.", "Recognizes isolated words but cannot understand full texts. No overall comprehension.", "Can read short, simple texts with limited understanding. Misses main ideas and details. Very limited vocabulary recognition.", "Understands simple texts and straightforward information. Difficulty with longer texts, unfamiliar vocabulary, and implied meaning.", "Understands main points in texts of moderate complexity. Limited ability to infer meaning or analyze arguments. Vocabulary limitations affect comprehension.", "Understands main ideas, arguments, and supporting details. Can interpret writer’s opinion and purpose, though complex inference may cause difficulty.", "Demonstrates strong comprehension of complex texts, including academic and argumentative materials. Accurately interprets main ideas and implied meanings, with occasional difficulty in subtle nuance.", "Reads complex academic, technical, and abstract texts with complete comprehension. Accurately identifies explicit and implicit meanings, writer’s stance, rhetorical devices, and logical argumentation."], "Writing": ["Did not attempt the test or provided no assessable language performance.", "No functional writing ability.", "Can only copy or write memorized language. No functional writing ability.", "Writes memorized phrases or isolated words only. No development of ideas.", "Produces very basic written language with poor organization. Frequent grammatical errors make meaning unclear.", "Uses basic sentence structures and limited vocabulary. Writing lacks coherence and clear organization. Frequent errors affect clarity.", "Writes adequately with some coherence. Uses simple and some complex sentences. Frequent grammatical and lexical errors may reduce clarity at times.", "Produces logically organized writing with clear progression. Uses a range of vocabulary and grammar. Errors occur but rarely interfere with communication.", "Writes well-organized, cohesive texts with clear development of ideas. Uses a wide range of vocabulary and grammatical structures accurately. Minor errors do not affect meaning.", "Produces highly sophisticated, coherent, and fully developed writing. Demonstrates complete control of grammar, vocabulary, cohesion, and task response. Uses complex structures naturally with near-zero errors."], "Speaking": ["Did not attempt the test or provided no assessable language performance.", "No functional speaking ability.", "Very limited communication. Relies heavily on repetition and memorized expressions.", "Produces isolated words with long pauses. Communication is extremely limited.", "Uses short phrases and simple sentences. Severe limitations in vocabulary and grammar lead to frequent communication breakdowns.", "Expresses basic ideas with limited vocabulary. Frequent pauses, grammatical mistakes, and pronunciation problems hinder communication.", "Can communicate in familiar situations but hesitates when discussing unfamiliar topics. Limited grammatical range and noticeable pronunciation issues.", "Communicates effectively with some hesitation. Uses a sufficient range of vocabulary and structures. Errors in grammar or pronunciation occur but meaning remains clear.", "Speaks fluently with minimal hesitation. Uses language flexibly to discuss complex topics. Pronunciation and intonation are clear and natural with minor lapses.", "Speaks fluently, naturally, and precisely with native-like control. Uses a wide range of idiomatic expressions, advanced grammar, and accurate pronunciation. Expresses abstract ideas persuasively without hesitation."]};
+function _lvlIelts(n) { n = Number(n); if (!isFinite(n) || n < 0) return -1; return n === 0 ? 0 : Math.max(1, Math.min(9, Math.floor(n))); }
+function deskOverallIelts(n) { const i = _lvlIelts(n); return i < 0 ? null : { label: DESK_IELTS_OV[i][0], teks: DESK_IELTS_OV[i][1] }; }
+function deskSkillIelts(nama, n) { const i = _lvlIelts(n), k = String(nama || '').replace(/^./, c => c.toUpperCase()); return i < 0 || !DESK_IELTS_SK[k] ? '' : DESK_IELTS_SK[k][i]; }
+const SKILL4 = ['Listening', 'Reading', 'Writing', 'Speaking'];
+function _skorKomp(r, nama) { const k = (r.komponen || []).filter(x => String(x.nama).toLowerCase() === nama.toLowerCase())[0]; return k && k.nilai !== null && k.nilai !== undefined && isFinite(Number(k.nilai)) ? Number(k.nilai) : null; }
+/** Blok keterangan capaian (overall + per skill) di sertifikat lanskap IELTS. */
+function _htmlDeskLanskap(r) {
+  const ov = deskOverallIelts(r.nilai); if (!ov) return '';
+  const sk = SKILL4.map(s => [s, _skorKomp(r, s)]).filter(x => x[1] !== null);
+  return `<div class="sr-desk"><div class="sr-desk-ov"><b>Overall Band ${_angkaRap(r.nilai, 1)} — ${_eRap(ov.label)}</b><span>${_eRap(ov.teks)}</span></div>
+    <div class="sr-desk-sk">${sk.map(x => `<div><b>${x[0]} ${_angkaRap(x[1], 1)}</b><span>${_eRap(deskSkillIelts(x[0], x[1]))}</span></div>`).join('')}</div></div>`;
+}
+/** Tanda tangan (gambar / QR elektronik) — dipakai format potret & halaman belakang. */
+function _ttdUmum(c, T, ttd, peran, atas, jabatan, nama, nip) {
+  const mode = (c.modeTtd || {})[peran], uk = (c.ukuranTtd || {})[peran], gambar = (ttd || {})[peran];
+  const isi = mode === 'qr' && c.urlVerifikasi ? `<span class="sr-ttd-qr">${_qrSert(c.urlVerifikasi + '&ttd=' + peran)}<small>${T.ttdQr}</small></span>`
+    : (gambar && /^data:image\/(png|jpeg);base64,/.test(gambar) ? `<img src="${gambar}" alt="${T.ttd}">` : '');
+  return `<div class="sr-ttd" style="--sk:${_skalaTtd(uk)};--skk:${_skalaTtd(uk)}"><div>${atas}</div><div>${_eRap(jabatan)}</div><div class="sr-garis-ttd">${isi}</div>
+    <b>${nama ? '<bdi>' + _eRap(nama) + '</bdi>' : '&nbsp;'}</b><small>${nip ? T.nip + '<bdi>' + _eRap(nip) + '</bdi>' : '&nbsp;'}</small></div>`;
+}
+function _gayaLembar(c, warna) { const opa = (v, d) => { const n = Number(v); return isFinite(n) && n >= 0 && n <= 1 ? n : d; }, op = c.opasitas || {};
+  return `--rp:${warna};--op-logo:${opa(op.logo, .07)};--op-pola:${opa(op.pola, .16)}`; }
+/* ---------------- SERTIFIKAT IELTS POTRET (format Test Report Form) ---------------- */
+function htmlSertifikatPortrait(r, ttd, bahasa) {
+  if (!r || !r.sertifikat) return '';
+  const c = r.sertifikat, T = TEKS_SERT.en, warna = WARNA_RAPOR.IELTS || '#B4232C', uid = 'tr' + (++_noSert);
+  const ov = deskOverallIelts(r.nilai) || { label: '', teks: '' };
+  const tgl = c.tesEn || c.tes || String(r.tanggal || '').split(' ')[0], terbit = c.terbitEn || c.terbit;
+  const sk = SKILL4.map(s => [s, _skorKomp(r, s)]);
+  const cefr = String(r.cefr || '').trim();
+  const baris = (a, b) => `<div class="tr-f"><span>${a}</span><b>${b}</b></div>`;
+  return `<article class="sertifikat sr-portrait sr-trf" style="${_gayaLembar(c, warna)}" lang="en">
+  <div class="sr-dalam">
+    ${_tandaAirSert(uid, r.lembaga)}<img class="sr-logo-air" src="${LOGO_YKPI}" alt="">
+    <header class="tr-kepala"><img class="tr-logo" src="${LOGO_YKPI}" alt="${T.logo}">
+      <div class="tr-sekolah"><div class="sr-yayasan">${NAMA_YAYASAN}</div><div class="sr-lembaga">${_eRap(r.lembaga || '')}</div></div>
+      <div class="tr-judul"><b>TEST REPORT FORM</b><span>IELTS Academic Format · Simulation Test</span></div></header>
+    <div class="tr-catat">This report records the result of a school-based simulation test. The scores are indicative and are not an official IELTS result.</div>
+    <section class="tr-blok"><h2>Candidate details</h2>
+      <div class="tr-grid">${baris('Candidate name', '<bdi>' + _eRap(r.nama) + '</bdi>')}${baris('Candidate ID (NISN)', '<bdi>' + _eRap(r.nisn) + '</bdi>')}
+        ${baris('Class', _eRap(r.kelas || '-'))}${baris('Date of test', _eRap(tgl))}${baris('Test', '<bdi>' + _eRap(r.judul) + '</bdi>')}${baris('Test centre', _eRap(r.lembaga || ''))}</div></section>
+    <section class="tr-blok"><h2>Test results</h2>
+      <div class="tr-skor">${sk.map(x => `<div class="tr-k"><span>${x[0]}</span><b>${x[1] === null ? '–' : _angkaRap(x[1], 1)}</b></div>`).join('')}
+        <div class="tr-k tr-ov"><span>Overall Band Score</span><b>${_angkaRap(r.nilai, 1)}</b></div>
+        <div class="tr-k tr-cefr"><span>CEFR Level</span><b>${_eRap(cefr.slice(0, 2) || '–')}</b></div></div>
+      <div class="tr-ovdesk"><b>${_eRap(ov.label)}</b><span>${_eRap(ov.teks)}</span></div></section>
+    <section class="tr-blok"><h2>Skill descriptors</h2>
+      <table class="tr-tabel"><thead><tr><th>Skill</th><th>Band</th><th>What the candidate can do</th></tr></thead><tbody>
+      ${sk.map(x => `<tr><td><b>${x[0]}</b></td><td class="tr-band">${x[1] === null ? '–' : _angkaRap(x[1], 1)}</td><td>${_eRap(x[1] === null ? 'Not assessed.' : deskSkillIelts(x[0], x[1]))}</td></tr>`).join('')}
+      </tbody></table></section>
+    <section class="tr-validasi">
+      <div class="tr-qr">${c.urlVerifikasi ? _qrSert(c.urlVerifikasi) : ''}<div><b>Verification</b><small>${c.urlVerifikasi ? T.pindai('report') : ''}</small>
+        <small class="sr-validator">Test Report Form No.: <bdi>${_eRap(c.nomor).replace(/\//g, '/<wbr>')}</bdi></small>${c.noSurat ? `<small class="sr-validator">Letter No.: <bdi>${_eRap(c.noSurat).replace(/\//g, '/<wbr>')}</bdi></small>` : ''}</div></div>
+      <div class="tr-ttd">${_ttdUmum(c, T, ttd, 'penguji', _eRap((c.kota || '') + ', ' + (terbit || '')), _jabatanKiri(c, 'en'), c.penguji, c.nipPenguji)}
+        ${_ttdUmum(c, T, ttd, 'kepala', '&nbsp;', T.kepala, c.kepala, c.nip)}</div></section>
+    <div class="sr-catatan">${_eRap(T.simulasi)}</div>
+  </div></article>`;
+}
+/* ---------------- HALAMAN BELAKANG: ANALISIS PERKEMBANGAN (semua simulasi, skala IELTS) ---------------- */
+const WARNA_SKILL = { Listening: '#2563EB', Reading: '#16A34A', Writing: '#D97706', Speaking: '#7C3AED' };
+function _labelTes(t) { const n = String(t.tes || '').replace(/Simulation/i, 'Sim').replace(/Prediction/i, 'Pred.'); return [n, (t.tp || '').replace(/^20(\d\d)\/20(\d\d)$/, '$1/$2')]; }
+/** Regresi linear sederhana y = a + b·x pada titik yang ada. */
+function _tren(ys) { const p = ys.map((y, i) => [i, y]).filter(v => v[1] !== null && v[1] !== undefined && isFinite(v[1])); if (p.length < 2) return null;
+  const n = p.length, sx = p.reduce((a, v) => a + v[0], 0), sy = p.reduce((a, v) => a + v[1], 0), sxx = p.reduce((a, v) => a + v[0] * v[0], 0), sxy = p.reduce((a, v) => a + v[0] * v[1], 0);
+  const b = (n * sxy - sx * sy) / Math.max(1e-9, n * sxx - sx * sx); return { a: (sy - b * sx) / n, b: b }; }
+function _bulatBand(x) { const f = Math.floor(x), d = x - f; return d < .25 ? f : d < .75 ? f + .5 : f + 1; }
+/** Titik perkembangan: riwayat + tes saat ini (bila belum tercatat). */
+function titikPerkembangan(r) {
+  const t = (r.riwayat || []).map(x => ({ tes: x.tes, tp: x.tp, kelas: x.kelas, jenis: x.jenis, skor: x.skor, Listening: x.l, Reading: x.r, Writing: x.w, Speaking: x.s, O: x.o }));
+  if (r.skema === 'IELTS' && isFinite(Number(r.nilai))) t.push({ tes: r.judul, tp: r.tpTes || '', kelas: r.kelas, jenis: 'IELTS Simulation (CBT)', skor: Number(r.nilai), Listening: _skorKomp(r, 'Listening'),
+    Reading: _skorKomp(r, 'Reading'), Writing: _skorKomp(r, 'Writing'), Speaking: _skorKomp(r, 'Speaking'), O: Number(r.nilai), kini: true });
+  return t;
+}
+/** Grafik garis SVG (skala IELTS 0–9): overall tebal + 4 skill + proyeksi + garis target. */
+function svgGrafikIelts(titik, opsi) {
+  opsi = opsi || {};
+  const W = opsi.w || 640, H = opsi.h || 270, kiri = 34, kanan = 16, atas = 14, bawah = 46, n = titik.length;
+  const pw = W - kiri - kanan, ph = H - atas - bawah, ymin = opsi.ymin === undefined ? 0 : opsi.ymin, ymax = 9;
+  const lang = opsi.proyeksi ? 0.8 : 0, x = i => kiri + 22 + (n <= 1 && !lang ? (pw - 44) / 2 : i * (pw - 44) / Math.max(1, n - 1 + lang));
+  const y = v => atas + ph - (Math.max(ymin, Math.min(ymax, v)) - ymin) * ph / (ymax - ymin);
+  let g = `<svg class="grafik-ielts" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">`;
+  for (let v = ymin; v <= ymax; v++) g += `<line x1="${kiri}" x2="${W - kanan}" y1="${y(v)}" y2="${y(v)}" stroke="${v % 3 ? '#EEF1F5' : '#D5DCE5'}" stroke-width="1"/><text x="${kiri - 6}" y="${y(v) + 3.5}" font-size="10" text-anchor="end" fill="#6F8196">${v}</text>`;
+  if (opsi.target) g += `<line x1="${kiri}" x2="${W - kanan}" y1="${y(opsi.target)}" y2="${y(opsi.target)}" stroke="#15803D" stroke-dasharray="5 4" stroke-width="1.2"/><text x="${kiri + 4}" y="${y(opsi.target) - 4}" font-size="9.5" text-anchor="start" fill="#15803D">target ${Number(opsi.target).toFixed(1)}</text>`;
+  titik.forEach((t, i) => { const L = _labelTes(t); g += `<text x="${x(i)}" y="${H - bawah + 16}" font-size="9.5" text-anchor="middle" fill="#14202E" font-weight="${t.kini ? 700 : 400}">${_eRap(L[0])}</text><text x="${x(i)}" y="${H - bawah + 28}" font-size="9" text-anchor="middle" fill="#6F8196">${_eRap(L[1])}${t.kini ? ' · now' : ''}</text>`; });
+  const garis = (k, warna, tebal, titikR) => { let d = '', ada = 0;
+    titik.forEach((t, i) => { const v = t[k]; if (v === null || v === undefined || !isFinite(v)) return; d += (d ? ' L ' : 'M ') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); ada++; });
+    if (!ada) return '';
+    let s = `<path d="${d}" fill="none" stroke="${warna}" stroke-width="${tebal}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    titik.forEach((t, i) => { const v = t[k]; if (v === null || v === undefined || !isFinite(v)) return; s += `<circle cx="${x(i)}" cy="${y(v)}" r="${titikR}" fill="#fff" stroke="${warna}" stroke-width="${tebal > 2 ? 2.2 : 1.4}"/>`;
+      if (tebal > 2) s += `<text x="${x(i)}" y="${y(v) - 8}" font-size="11" font-weight="700" text-anchor="middle" fill="${warna}">${Number(v).toFixed(1)}</text>`; });
+    return s; };
+  if (!opsi.tanpaSkill) SKILL4.forEach(s => { g += garis(s, WARNA_SKILL[s], 1.5, 2.2); });
+  g += garis('O', opsi.warna || '#B4232C', 3, 3.6);
+  if (opsi.proyeksi && n) {
+    const last = titik[n - 1].O, px = x(n - 1 + lang), py = y(opsi.proyeksi);
+    if (last !== null && last !== undefined) g += `<path d="M ${x(n - 1)} ${y(last)} L ${px} ${py}" stroke="${opsi.warna || '#B4232C'}" stroke-width="2" stroke-dasharray="4 4" fill="none"/>`;
+    g += `<circle cx="${px}" cy="${py}" r="3.4" fill="#fff" stroke="${opsi.warna || '#B4232C'}" stroke-dasharray="2 2" stroke-width="2"/><text x="${px}" y="${py - 8}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${opsi.warna || '#B4232C'}">${Number(opsi.proyeksi).toFixed(1)}</text>
+      <text x="${px}" y="${H - bawah + 16}" font-size="9.5" text-anchor="middle" fill="#6F8196">${_eRap(opsi.labelProyeksi || 'Projection')}</text>`;
+  }
+  const leg = [['Overall', opsi.warna || '#B4232C']].concat(opsi.tanpaSkill ? [] : SKILL4.map(s => [s, WARNA_SKILL[s]]));
+  leg.forEach((l, i) => { const lx = kiri + i * 92; g += `<line x1="${lx}" x2="${lx + 16}" y1="${H - 8}" y2="${H - 8}" stroke="${l[1]}" stroke-width="${i ? 1.8 : 3}"/><text x="${lx + 20}" y="${H - 4.5}" font-size="9.5" fill="#43556B">${l[0]}</text>`; });
+  return g + '</svg>';
+}
+const SARAN_SKILL = {
+  Listening: 'Listening: practise with authentic audio (podcasts, lectures) daily, take notes on main ideas and details, and review transcripts for missed words.',
+  Reading: 'Reading: read academic texts regularly, practise skimming/scanning and True/False/Not Given items, and build topic vocabulary lists.',
+  Writing: 'Writing: plan before writing, meet the word count (Task 1 ≥ 150, Task 2 ≥ 250 in the real test), use clear paragraphing and linking words, and get feedback on errors.',
+  Speaking: 'Speaking: speak English daily, record answers to Part 1–3 questions, extend answers with reasons and examples, and work on fluency and pronunciation.' };
+/** Analisis perkembangan satu siswa → kalimat (bahasa Inggris). */
+function analisisPerkembangan(titik, target) {
+  const O = titik.map(t => t.O), ada = O.filter(v => v !== null && v !== undefined && isFinite(v));
+  const poin = [], hasil = { proyeksi: null };
+  if (!ada.length) return { poin: ['No previous language test record is available yet. This result will become the baseline for future progress tracking.'], proyeksi: null };
+  const awal = titik.find(t => isFinite(t.O)), akhir = [...titik].reverse().find(t => isFinite(t.O));
+  const d = akhir.O - awal.O, tr = _tren(O);
+  if (ada.length === 1) poin.push('This is the first recorded overall result (Band ' + akhir.O.toFixed(1) + '). It will serve as the baseline for future simulations.');
+  else poin.push('Overall band moved from ' + awal.O.toFixed(1) + ' (' + awal.tes + ', ' + awal.tp + ') to ' + akhir.O.toFixed(1) + ' (' + akhir.tes + ', ' + akhir.tp + '): ' +
+    (d > 0 ? 'an improvement of +' + d.toFixed(1) + ' band' : d < 0 ? 'a decrease of ' + d.toFixed(1) + ' band' : 'a stable result') + ' across ' + ada.length + ' recorded tests.');
+  if (tr && ada.length >= 3) poin.push('Average trend: ' + (tr.b >= 0 ? '+' : '') + tr.b.toFixed(2) + ' band per test' + (Math.abs(tr.b) < 0.1 ? ' (relatively flat).' : tr.b > 0 ? ' (steady growth).' : ' (needs attention).'));
+  const sk = SKILL4.map(s => { const v = titik.map(t => t[s]).filter(v => v !== null && v !== undefined && isFinite(v)); return { s: s, akhir: v.length ? v[v.length - 1] : null, awal: v.length ? v[0] : null, n: v.length }; }).filter(o => o.akhir !== null);
+  if (sk.length) {
+    const urut = sk.slice().sort((a, b) => b.akhir - a.akhir), kuat = urut[0], lemah = urut[urut.length - 1];
+    poin.push('Strongest skill in the latest results: ' + kuat.s + ' (' + kuat.akhir.toFixed(1) + '). ' + (lemah.s !== kuat.s ? 'Priority for improvement: ' + lemah.s + ' (' + lemah.akhir.toFixed(1) + ').' : ''));
+    const naik = sk.filter(o => o.n > 1 && o.akhir - o.awal >= 0.5).map(o => o.s + ' +' + (o.akhir - o.awal).toFixed(1));
+    if (naik.length) poin.push('Skills with clear growth: ' + naik.join(', ') + '.');
+    hasil.lemah = lemah.s;
+  }
+  if (tr && ada.length >= 2) {
+    const p = _bulatBand(Math.max(0, Math.min(9, tr.a + tr.b * O.length)));
+    hasil.proyeksi = p;
+    poin.push('Projected next simulation (linear trend): about Band ' + p.toFixed(1) + '.' + (target && akhir.O < target && tr.b > 0.05 ? ' At the current pace, target Band ' + target.toFixed(1) + ' may be reached in about ' + Math.ceil((target - akhir.O) / tr.b) + ' more test(s).' : ''));
+  }
+  if (target) poin.push(akhir.O >= target ? 'The current result already meets the school target (Band ' + Number(target).toFixed(1) + ').' : 'Gap to the school target (Band ' + Number(target).toFixed(1) + '): ' + (target - akhir.O).toFixed(1) + ' band.');
+  if (hasil.lemah) poin.push('Recommendation — ' + SARAN_SKILL[hasil.lemah]);
+  hasil.poin = poin; return hasil;
+}
+function htmlBelakangIelts(r, bahasa, format) {
+  const c = r.sertifikat || {}, warna = WARNA_RAPOR.IELTS || '#B4232C', potret = format === 'portrait';
+  const titik = titikPerkembangan(r), an = analisisPerkembangan(titik, c.target);
+  const fmt = v => v === null || v === undefined || !isFinite(v) ? '–' : Number(v).toFixed(1);
+  const grafik = svgGrafikIelts(titik, { w: potret ? 640 : 620, h: potret ? 340 : 300, target: c.target, proyeksi: an.proyeksi, labelProyeksi: 'Projection', warna: warna });
+  return `<article class="sertifikat sr-belakang${potret ? ' sr-portrait' : ''}" style="${_gayaLembar(c, warna)}" lang="en">
+  <div class="sr-dalam">
+    <img class="sr-logo-air" src="${LOGO_YKPI}" alt="">
+    <header class="bl-kepala"><img src="${LOGO_YKPI}" alt="">
+      <div><b>Language Progress Report</b><span>English proficiency development across all language simulations (scores converted to the IELTS band scale)</span></div>
+      <div class="bl-id"><b><bdi>${_eRap(r.nama)}</bdi></b><span>NISN <bdi>${_eRap(r.nisn)}</bdi> · Class ${_eRap(r.kelas || '-')}</span><span>Ref. <bdi>${_eRap(c.nomor || '')}</bdi></span></div></header>
+    <div class="bl-isi">
+      <div class="bl-grafik">${grafik}</div>
+      <table class="bl-tabel"><thead><tr><th>Test</th><th>Year</th><th>Class</th><th>Original score</th><th>L</th><th>R</th><th>W</th><th>S</th><th>Overall</th><th>CEFR</th></tr></thead><tbody>
+      ${titik.map(t => `<tr class="${t.kini ? 'kini' : ''}"><td>${_eRap(t.tes)}${t.kini ? ' <small>(this test)</small>' : ''}</td><td>${_eRap(t.tp)}</td><td>${_eRap(t.kelas || '')}</td>
+        <td>${/toefl/i.test(t.jenis || '') && t.skor ? 'TOEFL ' + Math.round(t.skor) : (t.skor ? 'IELTS ' + fmt(t.skor) : '–')}</td>${SKILL4.map(s => `<td>${fmt(t[s])}</td>`).join('')}<td><b>${fmt(t.O)}</b></td><td>${isFinite(t.O) ? cefrIeltsKlien(t.O) : ''}</td></tr>`).join('')
+        || '<tr><td colspan="10">No previous records.</td></tr>'}</tbody></table>
+      <div class="bl-analisis"><h3>Progress analysis</h3><ul>${an.poin.map(p => `<li>${_eRap(p)}</li>`).join('')}</ul></div>
+      ${(() => { const kini = [...titik].reverse().find(t => SKILL4.some(s => isFinite(t[s]))); if (!kini) return '';
+        return `<div class="bl-skill">${SKILL4.filter(s => isFinite(kini[s])).map(s => `<div style="--ws:${WARNA_SKILL[s]}"><b>${s} <i>${Number(kini[s]).toFixed(1)}</i></b><span>${_eRap(deskSkillIelts(s, kini[s]))}</span></div>`).join('')}</div>`; })()}
+    </div>
+    <div class="sr-catatan">TOEFL ITP Prediction scores are converted to the IELTS scale through official CEFR cut scores (ETS: A2 337, B1 460, B2 543, C1 627 ↔ IELTS 3.0, 4.0, 5.5, 7.0) as an estimate. Projections are indicative.</div>
+  </div></article>`;
+}
+function cefrIeltsKlien(n) { n = Number(n); return n >= 8.5 ? 'C2' : n >= 7 ? 'C1' : n >= 5.5 ? 'B2' : n >= 4 ? 'B1' : n >= 3 ? 'A2' : 'A1'; }
 /* <</RAPOR>> */
 /* <<PENJAGA>> */
 /* =====================================================================
@@ -5211,10 +5501,13 @@ async function muatKonfigSert() {
     $('sfPenguji').value = d.konfig.penguji_nama; $('sfNipPenguji').value = d.konfig.nip_penguji; $('sfJabatanEn').value = d.konfig.jabatan_penguji_en;
     $('sfPeran').value = d.konfig.peran_penguji || 'penguji'; aturFormPeran();
     $('sfUk_kepala').value = d.konfig.ukuran_ttd_kepala || 100; $('sfUk_penguji').value = d.konfig.ukuran_ttd_penguji || 100; aturUkuranTtd('kepala'); aturUkuranTtd('penguji');
+    $('sfFormat').value = d.konfig.format_sertifikat_ielts || 'landscape'; $('sfTimbal').value = d.konfig.sert_timbal_balik || 'Tidak';
+    if (!$('sfTarget').options.length) $('sfTarget').innerHTML = [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8].map(v => `<option value="${v}">Band ${v.toFixed(1)}</option>`).join('');
+    $('sfTarget').value = String(Number(d.konfig.target_ielts || 6.5));
     $('sfOpLogo').value = d.konfig.opasitas_logo_air || 7; $('sfOpPola').value = d.konfig.opasitas_tanda_air || 16; aturOpasitasLabel();
     $('sfNoSurat').value = d.konfig.no_surat_sertifikat || ''; $('sfMargin').value = String(d.konfig.margin_cetak_sertifikat || 8);
     $('sfMode_kepala').value = d.konfig.mode_ttd_kepala || 'gambar'; $('sfMode_penguji').value = d.konfig.mode_ttd_penguji || 'gambar';
-    ['sfLembaga', 'sfKepala', 'sfNip', 'sfKota', 'sfJabatan', 'sfJabatanEn', 'sfPenguji', 'sfNipPenguji', 'sfPeran', 'sfUk_kepala', 'sfUk_penguji', 'sfNoSurat', 'sfMargin', 'sfMode_kepala', 'sfMode_penguji', 'sfOpLogo', 'sfOpPola'].forEach(id => $(id).disabled = !d.admin);
+    ['sfLembaga', 'sfKepala', 'sfNip', 'sfKota', 'sfJabatan', 'sfJabatanEn', 'sfPenguji', 'sfNipPenguji', 'sfPeran', 'sfUk_kepala', 'sfUk_penguji', 'sfNoSurat', 'sfMargin', 'sfMode_kepala', 'sfMode_penguji', 'sfOpLogo', 'sfOpPola', 'sfFormat', 'sfTimbal', 'sfTarget'].forEach(id => $(id).disabled = !d.admin);
     tampilTtd('kepala', d.ttd.kepala, d.admin); tampilTtd('penguji', d.ttd.penguji, d.admin); TTD_SERT = d.ttd;
     $('kartuServer').classList.toggle('sembunyi', !d.admin);
     $('kartuSehat').classList.toggle('sembunyi', !d.admin);
@@ -5231,7 +5524,8 @@ $('btnSimpanSert').onclick = () => tombolProses($('btnSimpanSert'), 'Menyimpan�
     const r = await api('adminKonfig', { op: 'simpan', konfig: { nama_lembaga: $('sfLembaga').value, kepala_sekolah: $('sfKepala').value, nip_kepala_sekolah: $('sfNip').value,
       kota_sertifikat: $('sfKota').value, jabatan_penguji: $('sfJabatan').value, penguji_nama: $('sfPenguji').value, nip_penguji: $('sfNipPenguji').value, jabatan_penguji_en: $('sfJabatanEn').value,
       peran_penguji: $('sfPeran').value, ukuran_ttd_kepala: $('sfUk_kepala').value, ukuran_ttd_penguji: $('sfUk_penguji').value,
-      no_surat_sertifikat: $('sfNoSurat').value, margin_cetak_sertifikat: $('sfMargin').value, opasitas_logo_air: $('sfOpLogo').value, opasitas_tanda_air: $('sfOpPola').value, mode_ttd_kepala: $('sfMode_kepala').value, mode_ttd_penguji: $('sfMode_penguji').value } });
+      no_surat_sertifikat: $('sfNoSurat').value, margin_cetak_sertifikat: $('sfMargin').value, opasitas_logo_air: $('sfOpLogo').value, opasitas_tanda_air: $('sfOpPola').value,
+      format_sertifikat_ielts: $('sfFormat').value, sert_timbal_balik: $('sfTimbal').value, target_ielts: $('sfTarget').value, mode_ttd_kepala: $('sfMode_kepala').value, mode_ttd_penguji: $('sfMode_penguji').value } });
     pesan('sfPesan', r.pesan, 'info');
   } catch (e) { pesan('sfPesan', e.message); }
 });
@@ -5240,7 +5534,7 @@ $('btnContohSert').onclick = async () => cetakSertifikat([{ skema: $('sfBhsConto
   komponen: [{ nama: 'Listening', nilai: 7 }, { nama: 'Reading', nilai: 6.5 }, { nama: 'Writing', nilai: 6 }, { nama: 'Speaking', nilai: 6.5 }],
   sertifikat: { nomor: 'SMAIT/IELTS/' + new Date().getFullYear() + '/CONTOH00-000000', terbit: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
     kota: $('sfKota').value, kepala: $('sfKepala').value, nip: $('sfNip').value, penguji: $('sfPenguji').value || USER.nama_lengkap || '', nipPenguji: $('sfNipPenguji').value,
-    jabatanPenguji: jabatanKiriForm().id, jabatanPengujiEn: jabatanKiriForm().en, peranPenguji: jabatanKiriForm().peran, ukuranTtd: { kepala: $('sfUk_kepala').value, penguji: $('sfUk_penguji').value }, noSurat: $('sfNoSurat').value.trim(), marginCetak: Number($('sfMargin').value), modeTtd: { kepala: $('sfMode_kepala').value, penguji: $('sfMode_penguji').value }, opasitas: { logo: Number($('sfOpLogo').value) / 100, pola: Number($('sfOpPola').value) / 100 },
+    jabatanPenguji: jabatanKiriForm().id, jabatanPengujiEn: jabatanKiriForm().en, peranPenguji: jabatanKiriForm().peran, ukuranTtd: { kepala: $('sfUk_kepala').value, penguji: $('sfUk_penguji').value }, noSurat: $('sfNoSurat').value.trim(), marginCetak: Number($('sfMargin').value), modeTtd: { kepala: $('sfMode_kepala').value, penguji: $('sfMode_penguji').value }, opasitas: { logo: Number($('sfOpLogo').value) / 100, pola: Number($('sfOpPola').value) / 100 }, formatSert: $('sfFormat').value, timbalBalik: $('sfTimbal').value === 'Ya', target: Number($('sfTarget').value) || 6.5,
     tesEn: new Date().getDate() + ' ' + BULAN_EN[new Date().getMonth()] + ' ' + new Date().getFullYear(),
     terbitEn: new Date().getDate() + ' ' + BULAN_EN[new Date().getMonth()] + ' ' + new Date().getFullYear(),
     tes: tglContoh('id'), terbit: tglContoh('id'), tesAr: tglContoh('ar'), terbitAr: tglContoh('ar'), urlVerifikasi: ((typeof BOOT !== 'undefined' && BOOT.url) || URL_GAS) + '?verifikasi=CONTOH' } }].map(contohSesuaiBahasa),
@@ -5267,7 +5561,7 @@ $('btnContohRc').onclick = async () => {
     komponen: [{ nama: 'Bahasa Indonesia', nilai: 1000, sub: '30/30 benar' }, { nama: 'Matematika', nilai: 614, sub: '13/29 benar' }, { nama: 'Bahasa Inggris', nilai: 480, sub: '13/40 benar' }],
     sertifikat: { nomor: 'SMAIT/TKA/' + t.getFullYear() + '/CONTOH00-000000', terbit: tgl, tes: tgl, kota: $('sfKota').value, kepala: $('sfKepala').value, nip: $('sfNip').value,
       penguji: $('sfPenguji').value || USER.nama_lengkap || '', nipPenguji: $('sfNipPenguji').value, jabatanPenguji: jabatanKiriForm().id, jabatanPengujiEn: jabatanKiriForm().en,
-      peranPenguji: jabatanKiriForm().peran, ukuranTtd: { kepala: $('sfUk_kepala').value, penguji: $('sfUk_penguji').value }, noSurat: $('sfNoSurat').value.trim(), marginCetak: Number($('sfMargin').value), modeTtd: { kepala: $('sfMode_kepala').value, penguji: $('sfMode_penguji').value }, opasitas: { logo: Number($('sfOpLogo').value) / 100, pola: Number($('sfOpPola').value) / 100 }, urlVerifikasi: ((typeof BOOT !== 'undefined' && BOOT.url) || URL_GAS) + '?verifikasi=CONTOH' } }],
+      peranPenguji: jabatanKiriForm().peran, ukuranTtd: { kepala: $('sfUk_kepala').value, penguji: $('sfUk_penguji').value }, noSurat: $('sfNoSurat').value.trim(), marginCetak: Number($('sfMargin').value), modeTtd: { kepala: $('sfMode_kepala').value, penguji: $('sfMode_penguji').value }, opasitas: { logo: Number($('sfOpLogo').value) / 100, pola: Number($('sfOpPola').value) / 100 }, formatSert: $('sfFormat').value, timbalBalik: $('sfTimbal').value === 'Ya', target: Number($('sfTarget').value) || 6.5, urlVerifikasi: ((typeof BOOT !== 'undefined' && BOOT.url) || URL_GAS) + '?verifikasi=CONTOH' } }],
     'Contoh report card', ttd).catch(e => kabar(e.message));
 };
 
@@ -5291,9 +5585,10 @@ async function bukaSertifikat() {
 $('sgSub').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   $('sgSub').querySelectorAll('button').forEach(x => x.classList.toggle('aktif', x === b));
-  ['identitas', 'gabung', 'tunggal', 'rekap'].forEach(k => $('sg' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('sembunyi', b.dataset.s !== k));
+  ['identitas', 'gabung', 'tunggal', 'rekap', 'laporan'].forEach(k => $('sg' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('sembunyi', b.dataset.s !== k));
   if (b.dataset.s === 'gabung' && $('sgSet').textContent === '—') muatSetGabung();
   if (b.dataset.s === 'rekap') bukaRekapIelts();
+  if (b.dataset.s === 'laporan') bukaLaporanBahasa();
 };
 /** Tabel Skill → dropdown jadwal sumber (pilihan otomatis: judul/jadwal yang memuat nama skill). */
 function isiPetaSkill() {
@@ -7328,6 +7623,10 @@ function menyusulRekap(d) {
 }
 function gambarRekapIelts() {
   const d = RK.d; if (!d) return;
+  const gd = d.ganda || [];
+  $('rkGandaInfo').innerHTML = gd.length ? `<div class="gd-banner">⚠ <b>${gd.length}</b> kemungkinan akun ganda menyentuh rekap ini (${gd.slice(0, 4).map(g => teks(g.nama) + ' · ' + g.nisn.map(teks).join('/')).join('; ')}${gd.length > 4 ? '; …' : ''}).
+      Hasil siswa bisa terpecah ke dua akun sehingga tampil ✗ padahal sudah mengerjakan. <button class="tombol kecil" id="rkGandaBuka">🔍 Periksa &amp; gabungkan</button></div>` : '';
+  if (gd.length && $('rkGandaBuka')) $('rkGandaBuka').onclick = () => analisisGanda('rkGanda', { exam: d.dipakai.map(s => d.sumber[s].id), sesudah: () => $('rkMuat').click() });
   const S = d.dipakai, B = barisRekapUmum(d), n = S.length, f = RK.filter;
   const lengkap = B.filter(o => S.every(s => o.st[s] === '✓')).length, nol = B.filter(o => S.every(s => o.st[s] !== '✓')).length;
   const retake = B.filter(o => o.w && /^Boleh/.test(o.w.retakeTeks)).length;
@@ -7489,6 +7788,541 @@ document.addEventListener('click', async e => {
   try { const r = await api('cbtWali', { op: b.dataset.wlpb === 'baca' ? 'bacaPemberitahuan' : 'hapusPemberitahuan', kelas: WALI.kelas, id: p.id }); WALI.pemberitahuan = r.pemberitahuan; gambarWali(); }
   catch (er) { kabar(er.message); }
 });
+
+/* =====================================================================
+   🔍 ANALISIS AKUN GANDA — nama sama/mirip dengan NISN berbeda (tab Siswa & Rekap IELTS)
+   ===================================================================== */
+const GANDA = { wadah: {}, data: {} };
+const LABEL_TINGKAT_GANDA = { tinggi: ['Perlu dicek', 'merah'], sedang: ['Mungkin ganda', 'kuning'], rendah: ['Kemungkinan kecil', ''] };
+/** wadah: id elemen; opsi: { exam:[…], kelas, sesudah: fn dipanggil setelah penggabungan } */
+async function analisisGanda(wadah, opsi) {
+  opsi = opsi || {}; GANDA.wadah[wadah] = opsi;
+  const el = $(wadah); if (!el) return;
+  el.innerHTML = '<p class="ket">Menganalisis akun siswa & sesi ujian…</p>';
+  try {
+    const d = await api('cbtAkunGanda', { op: 'analisa', exam: opsi.exam || [], kelas: opsi.kelas || '' }, { coba: 2, batas: 240000 });
+    GANDA.data[wadah] = d; gambarGanda(wadah);
+  } catch (e) { el.innerHTML = '<p class="pesan galat" style="display:block">' + teks(e.message) + '</p>'; }
+}
+function gambarGanda(wadah) {
+  const el = $(wadah), d = GANDA.data[wadah]; if (!el || !d) return;
+  const tampilAbai = !!(el.querySelector('.gd-abai') && el.querySelector('.gd-abai').checked) || !!GANDA.wadah[wadah].abai;
+  const grup = d.grup.filter(g => tampilAbai || !g.abaikan);
+  el.innerHTML = `<div class="gd-ringkas"><b>${d.ringkas.total}</b> kelompok kemungkinan akun ganda · <b class="merah-gd">${d.ringkas.tinggi}</b> perlu dicek${d.ringkas.diabaikan ? ' · ' + d.ringkas.diabaikan + ' ditandai bukan ganda' : ''}
+      <span class="ket">· dianalisis ${teks(d.waktu)}${GANDA.wadah[wadah].exam && GANDA.wadah[wadah].exam.length ? ' · sesi dihitung untuk jadwal rekap ini' : ''}</span>
+      <label class="cek-inline" style="margin-left:auto"><input type="checkbox" class="gd-abai" ${tampilAbai ? 'checked' : ''}> tampilkan yang diabaikan</label></div>
+    <p class="ket">Dicocokkan dari nama yang sama (M./Muh./Mhd. = Muhammad, tanpa tanda baca) dan nama mirip/salah ketik di kelas yang sama. Pilih <b>akun utama</b> (NISN resmi), lalu
+      <b>Gabungkan</b>: semua sesi ujian dipindah ke akun utama; bila satu jadwal dikerjakan dengan dua akun, sesi terbaik (terkirim & terbaru) yang dipakai dan sisanya ditandai <code>~ganda</code> (tetap tersimpan, tidak dihitung rekap).
+      Akun ganda dinonaktifkan, tidak dihapus. Dua siswa berbeda yang kebetulan bernama sama → <b>Bukan ganda</b>.</p>` +
+    (grup.map((g, gi) => {
+      const [lbl, warna] = LABEL_TINGKAT_GANDA[g.tingkat] || ['', ''];
+      return `<div class="gd-grup ${g.abaikan ? 'abai' : ''}" data-gi="${d.grup.indexOf(g)}"><div class="gd-kepala"><b>${teks(g.nama)}</b>
+          <span class="tanda ${warna}">${lbl}</span><span class="ket">${teks(g.jenis)}${g.bedaKelas ? ' · beda kelas' : ' · kelas sama'}${g.abaikan ? ' · ditandai bukan ganda' : ''}</span></div>
+        <div class="gulir"><table class="sg-tabel gd-tabel"><thead><tr><th>Utama</th><th>Gabung</th><th>NISN</th><th>Nama di data</th><th>Kelas</th><th>Status akun</th><th>Sesi ujian</th></tr></thead><tbody>
+        ${g.anggota.map(a => `<tr><td><input type="radio" name="gdU${wadah}${gi}" value="${teks(a.nisn)}" ${a.nisn === g.saran ? 'checked' : ''} ${a.terdaftar ? '' : 'disabled title="Akun utama harus terdaftar di data siswa"'}></td>
+          <td><input type="checkbox" class="gd-ikut" value="${teks(a.nisn)}" ${a.nisn !== g.saran && (!g.bedaKelas || g.tingkat === 'tinggi') ? 'checked' : ''}></td>
+          <td><b>${teks(a.nisn)}</b>${a.nisn === g.saran ? '<br><span class="ket">saran utama</span>' : ''}</td><td>${teks(a.nama)}</td><td>${teks(a.kelas || '-')}</td>
+          <td>${a.terdaftar ? (a.aktif ? '<span class="tanda hijau">terdaftar · aktif</span>' : '<span class="tanda">terdaftar · nonaktif</span>') : '<span class="tanda merah">tidak ada di data siswa</span>'}</td>
+          <td class="gd-sesi">${a.sesi.length ? a.sesi.map(s => `<div>${teks(s.judul)} · <span class="${s.status === 'Submitted' ? 'ok-gd' : 'ket'}">${s.status === 'Submitted' ? 'terkirim' : s.status === 'In Progress' ? 'sedang dikerjakan' : s.status === 'Terminated' ? 'dikunci' : teks(s.status)}</span>${s.waktu ? ' <span class="ket">' + teks(s.waktu) + '</span>' : ''}</div>`).join('') : '<span class="ket">belum ada sesi</span>'}</td></tr>`).join('')}
+        </tbody></table></div>
+        ${g.konflik.length ? `<p class="gd-konflik">⚠ Jadwal yang dikerjakan dengan lebih dari satu akun: ${g.konflik.map(k => '<b>' + teks(k.judul) + '</b> (' + k.nisn.map(teks).join(' & ') + ')').join(', ')}.</p>` : ''}
+        ${g.adaBerjalan ? '<p class="ket">Ada sesi yang sedang dikerjakan — penggabungan bisa dilakukan setelah sesi selesai.</p>' : ''}
+        ${d.admin ? `<div class="aksi"><button class="tombol kecil" data-gd="gabung" ${g.adaBerjalan ? 'disabled' : ''}>🔗 Gabungkan ke akun utama</button>
+          ${g.abaikan ? '<button class="tombol netral kecil" data-gd="lapor">Laporkan lagi</button>' : '<button class="tombol netral kecil" data-gd="abaikan">Bukan ganda (siswa berbeda)</button>'}</div>`
+          : '<p class="ket">Hanya admin yang dapat menggabungkan akun. Laporkan kelompok ini ke admin.</p>'}</div>`;
+    }).join('') || '<p class="ket">✓ Tidak ada akun ganda yang terdeteksi.</p>');
+}
+document.addEventListener('change', e => { const t = e.target; if (t && t.classList && t.classList.contains('gd-abai')) { const w = t.closest('[data-gdwadah]'); if (w) { GANDA.wadah[w.id].abai = t.checked; gambarGanda(w.id); } } });
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-gd]'); if (!b) return;
+  const w = b.closest('[data-gdwadah]'), kotak = b.closest('.gd-grup'); if (!w || !kotak) return;
+  const d = GANDA.data[w.id], g = d.grup[Number(kotak.dataset.gi)]; if (!g) return;
+  const semua = g.anggota.map(a => a.nisn);
+  try {
+    if (b.dataset.gd === 'abaikan' || b.dataset.gd === 'lapor') {
+      const r = await api('cbtAkunGanda', { op: b.dataset.gd === 'abaikan' ? 'abaikan' : 'batalAbaikan', nisn: semua }); kabar(r.pesan);
+      return analisisGanda(w.id, GANDA.wadah[w.id]);
+    }
+    const u = kotak.querySelector('input[type=radio]:checked'); if (!u) return kabar('Pilih akun utama (harus terdaftar di data siswa).');
+    const ganda = [...kotak.querySelectorAll('.gd-ikut:checked')].map(x => x.value).filter(n => n !== u.value);
+    if (!ganda.length) return kabar('Centang minimal satu akun yang digabungkan ke akun utama.');
+    const au = g.anggota.find(a => a.nisn === u.value);
+    if (!await tanya('Gabungkan akun?', `<p>Akun <b>${teks(ganda.join(', '))}</b> digabungkan ke <b>${teks(au.nama)} (${teks(au.nisn)}, ${teks(au.kelas || '-')})</b>.</p>
+      <ul class="ket"><li>Semua sesi ujian pindah ke akun utama (nama & kelas mengikuti data siswa).</li>${g.konflik.length ? '<li>Jadwal yang dikerjakan dua kali: sesi terbaik dipakai, sisanya ditandai <code>~ganda</code>.</li>' : ''}
+      <li>Akun ganda dinonaktifkan (tidak dihapus). Langkah ini tidak dapat dibatalkan otomatis.</li></ul>`, 'Gabungkan')) return;
+    await tombolProses(b, 'Menggabungkan…', async () => {
+      const r = await api('cbtAkunGanda', { op: 'gabung', utama: u.value, ganda }, { coba: 1, batas: 300000 });
+      kabar(r.pesan);
+      await analisisGanda(w.id, GANDA.wadah[w.id]);
+      if (typeof GANDA.wadah[w.id].sesudah === 'function') GANDA.wadah[w.id].sesudah();
+    });
+  } catch (er) { kabar(er.message); }
+});
+
+$('btnGanda').onclick = () => { if (!$('gdKelas')._isi && typeof KELAS !== 'undefined') { $('gdKelas').innerHTML = '<option value="">Semua kelas</option>' + (KELAS || []).map(k => `<option>${teks(k.kelas)}</option>`).join(''); $('gdKelas')._isi = true; }
+  tombolProses($('btnGanda'), 'Menganalisis…', () => analisisGanda('gdSiswa', { kelas: $('gdKelas').value, sesudah: () => { if (typeof muatSiswa === 'function') muatSiswa().catch(() => { }); } })); };
+$('gdKelas').addEventListener('focus', () => { if (!$('gdKelas')._isi && typeof KELAS !== 'undefined' && KELAS.length) { $('gdKelas').innerHTML = '<option value="">Semua kelas</option>' + KELAS.map(k => `<option>${teks(k.kelas)}</option>`).join(''); $('gdKelas')._isi = true; } });
+
+/* =====================================================================
+   📈 RIWAYAT TES BAHASA · LAPORAN PERKEMBANGAN · LPJ KEGIATAN
+   ===================================================================== */
+const LB = { daftar: null, data: null, A: null, lpj: null, foto: [], berkas: [] };
+const _rt = a => { const v = a.filter(x => x !== null && x !== undefined && isFinite(x)); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+const _med = a => { const v = a.filter(x => x !== null && x !== undefined && isFinite(x)).sort((x, y) => x - y); if (!v.length) return null; const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+const _sd = a => { const v = a.filter(x => x !== null && x !== undefined && isFinite(x)); if (v.length < 2) return null; const m = _rt(v); return Math.sqrt(v.reduce((s, x) => s + (x - m) * (x - m), 0) / (v.length - 1)); };
+const _f1 = v => v === null || v === undefined || !isFinite(v) ? '–' : Number(v).toFixed(1), _f2 = v => v === null || v === undefined || !isFinite(v) ? '–' : Number(v).toFixed(2);
+const _pct = (a, b) => b ? Math.round(a * 1000 / b) / 10 : 0;
+const CEFR_URUT = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], WARNA_CEFR = { A1: '#C9473F', A2: '#E0812B', B1: '#E0B12B', B2: '#3FA36B', C1: '#1F7A8C', C2: '#1E3A8A' };
+const PALET_SERI = ['#B4232C', '#1E40AF', '#15803D', '#B45309', '#7C3AED', '#0E7490', '#BE185D', '#4D7C0F'];
+/* ---------- grafik SVG generik ---------- */
+function svgBatang(label, nilai, o) {
+  o = o || {}; const W = o.w || 720, H = o.h || 300, kiri = 40, bawah = 58, atas = 20, ymax = o.ymax || 9, n = label.length, pw = W - kiri - 12, ph = H - atas - bawah, bw = Math.min(46, pw / n * 0.6);
+  const y = v => atas + ph - v * ph / ymax;
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">`;
+  for (let v = 0; v <= ymax; v += (o.langkah || 1)) g += `<line x1="${kiri}" x2="${W - 12}" y1="${y(v)}" y2="${y(v)}" stroke="#E5EAF0"/><text x="${kiri - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#6F8196">${v}</text>`;
+  if (o.target) g += `<line x1="${kiri}" x2="${W - 12}" y1="${y(o.target)}" y2="${y(o.target)}" stroke="#15803D" stroke-dasharray="6 4"/><text x="${kiri + 4}" y="${y(o.target) - 4}" font-size="11" fill="#15803D">target ${o.target}</text>`;
+  label.forEach((l, i) => { const cx = kiri + (i + 0.5) * pw / n, v = nilai[i];
+    if (v !== null && isFinite(v)) g += `<rect x="${cx - bw / 2}" y="${y(v)}" width="${bw}" height="${y(0) - y(v)}" rx="3" fill="${(o.warna && o.warna[i]) || '#B4232C'}"/><text x="${cx}" y="${y(v) - 5}" font-size="12" font-weight="700" text-anchor="middle" fill="#14202E">${Number(v).toFixed(o.desimal === undefined ? 2 : o.desimal)}</text>`;
+    String(l).split('\n').forEach((t, j) => { g += `<text x="${cx}" y="${H - bawah + 16 + j * 13}" font-size="10.5" text-anchor="middle" fill="${j ? '#6F8196' : '#14202E'}">${_eRap(t)}</text>`; }); });
+  return g + '</svg>';
+}
+function svgMultiGaris(label, seri, o) {
+  o = o || {}; const W = o.w || 720, H = o.h || 320, kiri = 40, bawah = 70, atas = 18, ymin = o.ymin === undefined ? 0 : o.ymin, ymax = o.ymax || 9, n = label.length, pw = W - kiri - 30, ph = H - atas - bawah;
+  const x = i => kiri + 20 + (n <= 1 ? (pw - 40) / 2 : i * (pw - 40) / (n - 1)), y = v => atas + ph - (Math.max(ymin, Math.min(ymax, v)) - ymin) * ph / (ymax - ymin);
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">`;
+  for (let v = ymin; v <= ymax; v++) g += `<line x1="${kiri}" x2="${W - 12}" y1="${y(v)}" y2="${y(v)}" stroke="#E5EAF0"/><text x="${kiri - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#6F8196">${v}</text>`;
+  if (o.target) g += `<line x1="${kiri}" x2="${W - 12}" y1="${y(o.target)}" y2="${y(o.target)}" stroke="#15803D" stroke-dasharray="6 4"/><text x="${kiri + 4}" y="${y(o.target) - 4}" font-size="11" fill="#15803D">target ${o.target}</text>`;
+  label.forEach((l, i) => String(l).split('\n').forEach((t, j) => { g += `<text x="${x(i)}" y="${H - bawah + 16 + j * 12}" font-size="10" text-anchor="middle" fill="${j ? '#6F8196' : '#14202E'}">${_eRap(t)}</text>`; }));
+  seri.forEach((s, si) => {
+    const w = s.warna || PALET_SERI[si % PALET_SERI.length]; let d = '', dp = '';
+    s.nilai.forEach((v, i) => { if (v === null || v === undefined || !isFinite(v)) return; const pr = s.proyeksiDari !== undefined && i >= s.proyeksiDari;
+      if (pr) { if (!dp) { const j = i - 1; const pv = s.nilai[j]; dp = pv !== null && pv !== undefined ? 'M ' + x(j) + ' ' + y(pv) : ''; } dp += (dp ? ' L ' : 'M ') + x(i) + ' ' + y(v); }
+      else d += (d ? ' L ' : 'M ') + x(i) + ' ' + y(v); });
+    if (d) g += `<path d="${d}" fill="none" stroke="${w}" stroke-width="2.6"/>`;
+    if (dp) g += `<path d="${dp}" fill="none" stroke="${w}" stroke-width="2.2" stroke-dasharray="5 4"/>`;
+    s.nilai.forEach((v, i) => { if (v === null || v === undefined || !isFinite(v)) return; const pr = s.proyeksiDari !== undefined && i >= s.proyeksiDari;
+      g += `<circle cx="${x(i)}" cy="${y(v)}" r="3.6" fill="${pr ? '#fff' : w}" stroke="${w}" stroke-width="1.8"/>`;
+      if (o.label !== false) g += `<text x="${x(i)}" y="${y(v) - 7}" font-size="10" font-weight="700" text-anchor="middle" fill="${w}">${Number(v).toFixed(o.desimal === undefined ? 1 : o.desimal)}</text>`; });
+  });
+  seri.forEach((s, si) => { const lx = kiri + (si % 4) * 168, ly = H - 22 + Math.floor(si / 4) * 14; g += `<line x1="${lx}" x2="${lx + 18}" y1="${ly}" y2="${ly}" stroke="${s.warna || PALET_SERI[si % PALET_SERI.length]}" stroke-width="3"/><text x="${lx + 23}" y="${ly + 4}" font-size="11" fill="#43556B">${_eRap(s.nama)}</text>`; });
+  return g + '</svg>';
+}
+function svgTumpuk(label, kat, warna, mat, o) {
+  o = o || {}; const W = o.w || 720, H = o.h || 300, kiri = 40, bawah = 70, atas = 14, n = label.length, pw = W - kiri - 12, ph = H - atas - bawah, bw = Math.min(54, pw / n * 0.62);
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">`;
+  [0, 25, 50, 75, 100].forEach(v => { const yy = atas + ph - v * ph / 100; g += `<line x1="${kiri}" x2="${W - 12}" y1="${yy}" y2="${yy}" stroke="#E5EAF0"/><text x="${kiri - 6}" y="${yy + 4}" font-size="11" text-anchor="end" fill="#6F8196">${v}%</text>`; });
+  label.forEach((l, i) => { const cx = kiri + (i + 0.5) * pw / n, tot = mat[i].reduce((a, b) => a + b, 0) || 1; let acc = 0;
+    mat[i].forEach((v, k) => { if (!v) return; const h = v / tot * ph, yy = atas + ph - acc - h; acc += h; g += `<rect x="${cx - bw / 2}" y="${yy}" width="${bw}" height="${h}" fill="${warna[k]}"/>` + (h > 12 ? `<text x="${cx}" y="${yy + h / 2 + 4}" font-size="10" text-anchor="middle" fill="#fff">${Math.round(v / tot * 100)}%</text>` : ''); });
+    String(l).split('\n').forEach((t, j) => { g += `<text x="${cx}" y="${H - bawah + 16 + j * 12}" font-size="10" text-anchor="middle" fill="${j ? '#6F8196' : '#14202E'}">${_eRap(t)}</text>`; }); });
+  kat.forEach((k, i) => { const lx = kiri + i * 90; g += `<rect x="${lx}" y="${H - 18}" width="12" height="12" fill="${warna[i]}"/><text x="${lx + 16}" y="${H - 8}" font-size="11" fill="#43556B">${_eRap(k)}</text>`; });
+  return g + '</svg>';
+}
+/** SVG → PNG (untuk DOCX). */
+function svgKePng(svg, lebar) {
+  return new Promise((res, rej) => {
+    const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg) || [0, 720, 300], w = Number(vb[1]), h = Number(vb[2]), k = (lebar || 1440) / w;
+    const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => b.arrayBuffer().then(a => res({ data: new Uint8Array(a), w: w, h: h })), 'image/png'); };
+    img.onerror = () => rej(new Error('Grafik gagal dirender.'));
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+/* ---------- analisis keseluruhan ---------- */
+function _labelTesLap(t) { return t.tes.replace(/Simulation/i, 'Sim.').replace(/Prediction/i, 'Pred.') + '\n' + t.tp.replace(/^20(\d\d)\/20(\d\d)$/, '$1/$2'); }
+function analisisLaporanBahasa(d) {
+  const K = d.kolom, rows = d.baris.map(a => { const o = {}; K.forEach((k, i) => o[k] = a[i]); o.hadir = !!o.hadir; o.key = o.nisn || ('N:' + String(o.nama).toUpperCase().replace(/[^A-Z]/g, '') + '|' + o.angkatan); return o; });
+  const target = Number(d.target) || 6.5, tpKini = d.tpKini, tahunKini = parseInt(String(tpKini).slice(5), 10);
+  const tes = d.tes.map(t => ({ tes: t.tes, tp: t.tp, urut: t.urut, jenis: t.jenis })).sort((a, b) => a.tp.localeCompare(b.tp) || a.urut - b.urut);
+  tes.forEach((t, i) => { t.i = i; t.k = t.tp + '|' + t.tes; t.label = _labelTesLap(t); });
+  const idx = {}; tes.forEach(t => idx[t.k] = t);
+  rows.forEach(r => { r.t = idx[r.tp + '|' + r.tes]; });
+  const ok = rows.filter(r => r.hadir && r.o !== null && isFinite(r.o));
+  // per tes
+  const perTes = tes.map(t => { const L = rows.filter(r => r.t === t), H = L.filter(r => r.hadir && r.o !== null), O = H.map(r => r.o);
+    const cefr = CEFR_URUT.map(c => H.filter(r => cefrIeltsKlien(r.o) === c).length);
+    return { t: t, n: L.length, hadir: H.length, partisipasi: _pct(H.length, L.length), rata: _rt(O), median: _med(O), sd: _sd(O), min: O.length ? Math.min.apply(null, O) : null, max: O.length ? Math.max.apply(null, O) : null,
+      skill: { L: _rt(H.map(r => r.l)), R: _rt(H.map(r => r.r)), W: _rt(H.map(r => r.w)), S: _rt(H.map(r => r.s)) }, cefr: cefr,
+      b2: _pct(H.filter(r => r.o >= 5.5).length, H.length), capai: _pct(H.filter(r => r.o >= target).length, H.length),
+      angkatan: [...new Set(L.map(r => r.angkatan).filter(Boolean))].sort() }; });
+  // per tahun ajaran
+  const tps = [...new Set(tes.map(t => t.tp))];
+  const perTp = tps.map(tp => { const H = ok.filter(r => r.tp === tp); return { tp: tp, tes: tes.filter(t => t.tp === tp).map(t => t.tes), peserta: new Set(H.map(r => r.key)).size, n: H.length,
+    rata: _rt(H.map(r => r.o)), skill: { L: _rt(H.map(r => r.l)), R: _rt(H.map(r => r.r)), W: _rt(H.map(r => r.w)), S: _rt(H.map(r => r.s)) }, b2: _pct(H.filter(r => r.o >= 5.5).length, H.length) }; });
+  // per angkatan
+  const angk = [...new Set(rows.map(r => r.angkatan).filter(Boolean))].sort();
+  const perAngk = angk.map(a => {
+    const L = ok.filter(r => r.angkatan === a), tA = tes.filter(t => L.some(r => r.t === t));
+    const seri = tA.map(t => _rt(L.filter(r => r.t === t).map(r => r.o)));
+    const orang = {}; L.forEach(r => (orang[r.key] = orang[r.key] || []).push(r));
+    const pas = Object.keys(orang).map(k => orang[k].sort((x, y) => x.t.i - y.t.i)).filter(v => v.length >= 2);
+    const delta = pas.map(v => v[v.length - 1].o - v[0].o);
+    const aktif = a >= tahunKini;            // belum lulus: lulus di akhir TP berjalan atau sesudahnya
+    const tingkatKini = aktif ? 12 - (a - tahunKini) : null, sisa = aktif ? Math.max(1, (a - tahunKini) * 2 + 1) : 0;
+    const tr = _tren(seri), proyeksi = tr && aktif ? [1, 2].map(k => Math.max(0, Math.min(9, tr.a + tr.b * (seri.length - 1 + k)))) : [];
+    const lulus = tr && aktif ? Math.max(0, Math.min(9, tr.a + tr.b * (seri.length - 1 + sisa))) : null;
+    let capaiLulus = null;
+    if (aktif) { const pr = pas.map(v => { const t2 = _tren(v.map(r => r.o)); const b = t2 ? Math.max(-1, Math.min(1, t2.b)) : 0; return v[v.length - 1].o + b * sisa; }); capaiLulus = _pct(pr.filter(x => x >= target).length, pr.length); }
+    const terakhir = tA.length ? L.filter(r => r.t === tA[tA.length - 1]) : [];
+    return { a: a, label: 'Angkatan ' + a + (aktif ? ' (kini kelas ' + ({ 10: 'X', 11: 'XI', 12: 'XII' })[tingkatKini] + ')' : ' (alumni)'), aktif: aktif, tes: tA, seri: seri, tren: tr,
+      peserta: Object.keys(orang).length, pasangan: pas.length, rataDelta: _rt(delta), naik: _pct(delta.filter(x => x >= 0.5).length, delta.length), turun: _pct(delta.filter(x => x <= -0.5).length, delta.length),
+      proyeksi: proyeksi, lulus: lulus, capaiLulus: capaiLulus, sisa: sisa, terakhir: _rt(terakhir.map(r => r.o)),
+      skillAwal: tA.length ? { L: _rt(L.filter(r => r.t === tA[0]).map(r => r.l)), R: _rt(L.filter(r => r.t === tA[0]).map(r => r.r)), W: _rt(L.filter(r => r.t === tA[0]).map(r => r.w)), S: _rt(L.filter(r => r.t === tA[0]).map(r => r.s)) } : {},
+      skillAkhir: terakhir.length ? { L: _rt(terakhir.map(r => r.l)), R: _rt(terakhir.map(r => r.r)), W: _rt(terakhir.map(r => r.w)), S: _rt(terakhir.map(r => r.s)) } : {},
+      orang: pas.map(v => ({ key: v[0].key, nama: v[v.length - 1].nama, nisn: v[0].nisn, kelas: (d.kelasKini[v[0].nisn] || v[v.length - 1].kelas), awal: v[0].o, akhir: v[v.length - 1].o, n: v.length, d: v[v.length - 1].o - v[0].o })) };
+  });
+  // siswa: peningkatan terbaik & perlu pendampingan (angkatan aktif)
+  const aktifO = perAngk.filter(a => a.aktif).flatMap(a => a.orang.map(o => Object.assign({ angkatan: a.a }, o)));
+  const terbaik = aktifO.filter(o => o.d >= 1).sort((a, b) => b.d - a.d || b.akhir - a.akhir).slice(0, 25);
+  const dampingi = aktifO.filter(o => o.akhir < 4 || o.d <= -1).sort((a, b) => a.akhir - b.akhir || a.d - b.d).slice(0, 25);
+  // wawasan otomatis
+  const w = [];
+  if (perTes.length) { const a0 = perTes[0], a1 = perTes[perTes.length - 1];
+    w.push('Data mencakup ' + tes.length + ' tes bahasa (' + tps.join(', ') + ') dengan ' + rows.length + ' catatan peserta, ' + ok.length + ' di antaranya memiliki skor overall (skala IELTS).');
+    w.push('Rata-rata overall tes pertama (' + a0.t.tes + ', ' + a0.t.tp + ') ' + _f2(a0.rata) + ' dan tes terakhir (' + a1.t.tes + ', ' + a1.t.tp + ') ' + _f2(a1.rata) + '.');
+    const best = perTes.slice().filter(p => p.rata !== null).sort((x, y) => y.rata - x.rata)[0]; if (best) w.push('Rata-rata tertinggi dicapai pada ' + best.t.tes + ' (' + best.t.tp + '): ' + _f2(best.rata) + ', dengan ' + best.b2 + '% peserta ≥ Band 5.5 (B2).'); }
+  perAngk.filter(a => a.pasangan >= 10).forEach(a => w.push(a.label + ': ' + a.pasangan + ' siswa memiliki ≥ 2 tes; rata-rata perubahan ' + (a.rataDelta >= 0 ? '+' : '') + _f2(a.rataDelta) + ' band (' + a.naik + '% naik ≥ 0,5; ' + a.turun + '% turun ≥ 0,5).' +
+    (a.aktif && a.lulus !== null ? ' Proyeksi rata-rata saat lulus ≈ ' + _f1(a.lulus) + '; perkiraan ' + a.capaiLulus + '% siswa mencapai target ' + target + '.' : '')));
+  const sk = { L: 'Listening', R: 'Reading', W: 'Writing', S: 'Speaking' };
+  const ieltsT = perTes.filter(p => /ielts/i.test(p.t.jenis));
+  if (ieltsT.length) { const p = ieltsT[ieltsT.length - 1], u = Object.keys(sk).filter(k => p.skill[k] !== null).sort((a, b) => p.skill[b] - p.skill[a]);
+    if (u.length) w.push('Pada ' + p.t.tes + ' (' + p.t.tp + ') skill terkuat ' + sk[u[0]] + ' (' + _f2(p.skill[u[0]]) + ') dan terlemah ' + sk[u[u.length - 1]] + ' (' + _f2(p.skill[u[u.length - 1]]) + ') — prioritas program penguatan.'); }
+  const toeflS = perTes.filter(p => /toefl/i.test(p.t.jenis) && p.skill.S !== null), ieltsS = ieltsT.filter(p => p.skill.S !== null);
+  if (toeflS.length && ieltsS.length && _rt(toeflS.map(p => p.skill.S)) - _rt(ieltsS.map(p => p.skill.S)) > 1)
+    w.push('Skor Speaking pada TOEFL Prediction (ELSA) rata-rata ' + _f2(_rt(toeflS.map(p => p.skill.S))) + ', jauh di atas Speaking IELTS Simulation (' + _f2(_rt(ieltsS.map(p => p.skill.S))) + '); perbandingan Speaking lintas jenis tes perlu dibaca hati-hati.');
+  const partRendah = perTes.filter(p => p.partisipasi < 80); if (partRendah.length) w.push('Partisipasi di bawah 80% pada: ' + partRendah.map(p => p.t.tes + ' ' + p.t.tp + ' (' + p.partisipasi + '%)').join(', ') + '.');
+  return { d: d, rows: rows, ok: ok, tes: tes, perTes: perTes, perTp: perTp, perAngk: perAngk, terbaik: terbaik, dampingi: dampingi, wawasan: w, target: target, tpKini: tpKini };
+}
+function grafikLaporan(A) {
+  const lbl = A.perTes.map(p => p.t.label);
+  const g = {};
+  g.rata = svgBatang(lbl, A.perTes.map(p => p.rata), { target: A.target, warna: A.perTes.map(p => /toefl/i.test(p.t.jenis) ? '#0F766E' : '#B4232C') });
+  g.cefr = svgTumpuk(lbl, CEFR_URUT, CEFR_URUT.map(c => WARNA_CEFR[c]), A.perTes.map(p => p.cefr));
+  g.skill = svgMultiGaris(lbl, [['Listening', 'L'], ['Reading', 'R'], ['Writing', 'W'], ['Speaking', 'S']].map(s => ({ nama: s[0], warna: WARNA_SKILL[s[0]], nilai: A.perTes.map(p => p.skill[s[1]]) })), { desimal: 1 });
+  g.tp = svgBatang(A.perTp.map(t => t.tp), A.perTp.map(t => t.rata), { target: A.target, warna: A.perTp.map((_, i) => PALET_SERI[i % PALET_SERI.length]) });
+  g.angk = svgMultiGaris(lbl, A.perAngk.map((a, i) => ({ nama: a.label, warna: PALET_SERI[i % PALET_SERI.length], nilai: A.tes.map(t => { const j = a.tes.indexOf(t); return j < 0 ? null : a.seri[j]; }) })), { target: A.target, desimal: 1, h: 340 });
+  const akt = A.perAngk.filter(a => a.aktif && a.tren);
+  if (akt.length) { const n = Math.max.apply(null, akt.map(a => a.seri.length + 2)), lb = Array.from({ length: n }, (_, i) => 'Tes ' + (i + 1));
+    g.proyeksi = svgMultiGaris(lb, akt.map((a, i) => ({ nama: a.label, warna: PALET_SERI[(A.perAngk.indexOf(a)) % PALET_SERI.length], proyeksiDari: a.seri.length, nilai: a.seri.concat(a.proyeksi).concat(Array(n).fill(null)).slice(0, n) })), { target: A.target, desimal: 1, h: 330 }); }
+  return g;
+}
+function htmlLaporanBahasa(A) {
+  const g = grafikLaporan(A), sk = ['L', 'R', 'W', 'S'];
+  return `<div class="lb-wawasan"><h4>Ringkasan analisis</h4><ul>${A.wawasan.map(t => `<li>${teks(t)}</li>`).join('')}</ul></div>
+    <h4>1. Hasil per tes (skala IELTS)</h4><div class="lb-grafik">${g.rata}</div>
+    <div class="gulir"><table class="sg-tabel"><thead><tr><th>Tes</th><th>TP</th><th>Terdaftar</th><th>Hadir</th><th>Rata-rata</th><th>Median</th><th>SD</th><th>Min–Maks</th><th>L</th><th>R</th><th>W</th><th>S</th><th>≥ B2</th><th>≥ target</th></tr></thead><tbody>
+    ${A.perTes.map(p => `<tr><td><b>${teks(p.t.tes)}</b></td><td>${teks(p.t.tp)}</td><td>${p.n}</td><td>${p.hadir} (${p.partisipasi}%)</td><td><b>${_f2(p.rata)}</b></td><td>${_f1(p.median)}</td><td>${_f2(p.sd)}</td><td>${_f1(p.min)}–${_f1(p.max)}</td>${sk.map(k => `<td>${_f2(p.skill[k])}</td>`).join('')}<td>${p.b2}%</td><td>${p.capai}%</td></tr>`).join('')}</tbody></table></div>
+    <h4>2. Sebaran level CEFR per tes</h4><div class="lb-grafik">${g.cefr}</div>
+    <h4>3. Tren rata-rata per skill</h4><div class="lb-grafik">${g.skill}</div>
+    <h4>4. Perkembangan per tahun ajaran</h4><div class="lb-grafik">${g.tp}</div>
+    <div class="gulir"><table class="sg-tabel"><thead><tr><th>Tahun ajaran</th><th>Tes</th><th>Peserta unik</th><th>Rata-rata</th><th>L</th><th>R</th><th>W</th><th>S</th><th>≥ B2</th></tr></thead><tbody>
+    ${A.perTp.map(t => `<tr><td><b>${teks(t.tp)}</b></td><td>${teks(t.tes.join(', '))}</td><td>${t.peserta}</td><td><b>${_f2(t.rata)}</b></td>${sk.map(k => `<td>${_f2(t.skill[k])}</td>`).join('')}<td>${t.b2}%</td></tr>`).join('')}</tbody></table></div>
+    <h4>5. Perkembangan per angkatan</h4><div class="lb-grafik">${g.angk}</div>
+    <div class="gulir"><table class="sg-tabel"><thead><tr><th>Angkatan</th><th>Tes diikuti</th><th>Rata-rata per tes</th><th>Siswa ≥ 2 tes</th><th>Rata-rata perubahan</th><th>Naik ≥ 0,5</th><th>Turun ≥ 0,5</th><th>Proyeksi 2 tes berikut</th><th>Proyeksi saat lulus</th><th>Capai target saat lulus</th></tr></thead><tbody>
+    ${A.perAngk.map(a => `<tr><td><b>${teks(a.label)}</b></td><td>${a.tes.length}</td><td>${a.seri.map(_f2).join(' → ')}</td><td>${a.pasangan}</td><td>${a.rataDelta === null ? '–' : (a.rataDelta >= 0 ? '+' : '') + _f2(a.rataDelta)}</td><td>${a.naik}%</td><td>${a.turun}%</td>
+      <td>${a.proyeksi.length ? a.proyeksi.map(_f2).join(' → ') : '–'}</td><td>${_f2(a.lulus)}</td><td>${a.capaiLulus === null ? '–' : a.capaiLulus + '%'}</td></tr>`).join('')}</tbody></table></div>
+    ${g.proyeksi ? `<h4>6. Proyeksi angkatan aktif (garis putus-putus = proyeksi tren)</h4><div class="lb-grafik">${g.proyeksi}</div>` : ''}
+    <h4>7. Peningkatan terbaik (angkatan aktif)</h4>${_tabelSiswaLap(A.terbaik)}
+    <h4>8. Perlu pendampingan (overall terakhir &lt; 4,0 atau turun ≥ 1 band)</h4>${_tabelSiswaLap(A.dampingi)}`;
+}
+function _tabelSiswaLap(L) {
+  return L.length ? `<div class="gulir"><table class="sg-tabel"><thead><tr><th>No</th><th>Nama</th><th>Kelas kini</th><th>Angkatan</th><th>Tes</th><th>Awal</th><th>Terakhir</th><th>Perubahan</th></tr></thead><tbody>
+    ${L.map((o, i) => `<tr><td>${i + 1}</td><td>${teks(o.nama)}</td><td>${teks(o.kelas || '')}</td><td>${o.angkatan}</td><td>${o.n}</td><td>${_f1(o.awal)}</td><td><b>${_f1(o.akhir)}</b></td><td>${(o.d >= 0 ? '+' : '') + _f1(o.d)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="ket">Tidak ada.</p>';
+}
+/* ---------- DOCX umum ---------- */
+async function _docxAlat() {
+  await muatPustaka('docx', () => !!window.docx);
+  const D = window.docx, F = 'Times New Roman';
+  const run = (t, o) => new D.TextRun(Object.assign({ text: String(t === null || t === undefined ? '' : t), font: F, size: 24 }, o || {}));
+  const par = (isi, o) => new D.Paragraph(Object.assign({ children: Array.isArray(isi) ? isi : [run(isi)], spacing: { after: 120, line: 360 }, alignment: D.AlignmentType.JUSTIFIED }, o || {}));
+  const jdl = (t, lv) => new D.Paragraph({ heading: lv === 1 ? D.HeadingLevel.HEADING_1 : lv === 2 ? D.HeadingLevel.HEADING_2 : D.HeadingLevel.HEADING_3, children: [run(t, { bold: true, size: lv === 1 ? 28 : 24 })],
+    alignment: lv === 1 ? D.AlignmentType.CENTER : D.AlignmentType.LEFT, spacing: { before: lv === 1 ? 0 : 200, after: 160 }, pageBreakBefore: lv === 1 });
+  const butir = (t, lv) => new D.Paragraph({ children: [run(t)], bullet: { level: lv || 0 }, spacing: { after: 60, line: 360 } });
+  const garisSel = { top: { style: D.BorderStyle.SINGLE, size: 4, color: '999999' }, bottom: { style: D.BorderStyle.SINGLE, size: 4, color: '999999' }, left: { style: D.BorderStyle.SINGLE, size: 4, color: '999999' }, right: { style: D.BorderStyle.SINGLE, size: 4, color: '999999' } };
+  const tabel = (kepala, isi, lebar) => {
+    const n = kepala.length, total = 9070, w = lebar || Array(n).fill(Math.floor(total / n));
+    const sel = (t, k, i) => new D.TableCell({ width: { size: w[i], type: D.WidthType.DXA }, borders: garisSel, shading: k ? { fill: 'D9E1F2' } : undefined, margins: { top: 40, bottom: 40, left: 80, right: 80 },
+      children: [new D.Paragraph({ children: [run(t, { size: 20, bold: !!k })], alignment: i === 0 && !k ? D.AlignmentType.LEFT : D.AlignmentType.CENTER })] });
+    return new D.Table({ width: { size: w.reduce((a, b) => a + b, 0), type: D.WidthType.DXA }, columnWidths: w,
+      rows: [new D.TableRow({ tableHeader: true, children: kepala.map((t, i) => sel(t, true, i)) })].concat(isi.map(r => new D.TableRow({ children: r.map((t, i) => sel(t, false, i)) }))) });
+  };
+  const gambar = async (svg, lebarCm) => { const p = await svgKePng(svg, 1500), lw = (lebarCm || 16) * 37.8; return new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { after: 160 },
+    children: [new D.ImageRun({ type: 'png', data: p.data, transformation: { width: Math.round(lw), height: Math.round(lw * p.h / p.w) } })] }); };
+  const foto = (data, w, h) => new D.ImageRun({ type: /png/.test(data.mime) ? 'png' : 'jpg', data: data.bytes, transformation: { width: w, height: h } });
+  const logo = () => new D.ImageRun({ type: 'png', data: Uint8Array.from(atob(LOGO_YKPI.split(',')[1]), c => c.charCodeAt(0)), transformation: { width: 150, height: 100 } });
+  const keterangan = t => new D.Paragraph({ children: [run(t, { italics: true, size: 20 })], alignment: D.AlignmentType.CENTER, spacing: { after: 200 } });
+  const kosong = n => Array.from({ length: n || 1 }, () => new D.Paragraph({ children: [run('')] }));
+  return { D, F, run, par, jdl, butir, tabel, gambar, foto, logo, keterangan, kosong };
+}
+async function _simpanDocx(D, bagian, nama) {
+  const doc = new D.Document({ creator: 'English CBT SMAIT Al-Ittihad', features: { updateFields: true },
+    styles: { default: { document: { run: { font: 'Times New Roman', size: 24 } } },
+      paragraphStyles: [{ id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: 'Times New Roman', size: 28, bold: true }, paragraph: { spacing: { after: 160 }, alignment: D.AlignmentType.CENTER } },
+        { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: 'Times New Roman', size: 24, bold: true }, paragraph: { spacing: { before: 200, after: 120 } } },
+        { id: 'Heading3', name: 'Heading 3', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: 'Times New Roman', size: 24, bold: true, italics: true } }] },
+    sections: bagian });
+  const blob = await D.Packer.toBlob(doc);
+  unduhBlob(blob, namaBerkas(nama) + '.docx');
+}
+const _halA4 = (D, isi, opsi) => ({ properties: Object.assign({ page: { size: { width: 11906, height: 16838 }, margin: { top: 2268, bottom: 1701, left: 2268, right: 1701 } } }, opsi || {}),
+  footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ children: [D.PageNumber.CURRENT], font: 'Times New Roman', size: 20 })] })] }) }, children: isi });
+async function unduhLaporanDocx(A) {
+  const X = await _docxAlat(), { D, run, par, jdl, butir, tabel, gambar, logo, kosong } = X, g = grafikLaporan(A), sk = ['L', 'R', 'W', 'S'];
+  const lembaga = A.d.lembaga || 'SMA IT Al-Ittihad Pekanbaru', tgl = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  const cover = [...kosong(3), new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [logo()] }), ...kosong(1),
+    par([run('LAPORAN ANALISIS HASIL TES BAHASA INGGRIS', { bold: true, size: 32 })], { alignment: D.AlignmentType.CENTER }),
+    par([run('Perkembangan Kemampuan per Angkatan dan per Tahun Ajaran (dikonversi ke Skala IELTS)', { size: 26 })], { alignment: D.AlignmentType.CENTER }),
+    par([run(A.tes.map(t => t.tes + ' ' + t.tp).join(' · '), { size: 20, italics: true })], { alignment: D.AlignmentType.CENTER }), ...kosong(6),
+    par([run('Language Learning Center (LLC) · English Team', { bold: true })], { alignment: D.AlignmentType.CENTER }),
+    par([run(lembaga.toUpperCase(), { bold: true, size: 28 })], { alignment: D.AlignmentType.CENTER }), par([run('Yayasan Kesatuan Pendidikan Islam (YKPI) Al-Ittihad')], { alignment: D.AlignmentType.CENTER }),
+    par([run(tgl)], { alignment: D.AlignmentType.CENTER })];
+  const isi = [jdl('DAFTAR ISI', 1), new D.TableOfContents('Daftar Isi', { hyperlink: true, headingStyleRange: '1-2' }),
+    jdl('BAB I PENDAHULUAN', 1), jdl('A. Latar Belakang', 2),
+    par('Sekolah secara berkala menyelenggarakan tes kemampuan bahasa Inggris (TOEFL ITP Prediction dan IELTS Simulation) untuk memetakan kemampuan siswa, memantau perkembangan, dan menyiapkan siswa untuk studi lanjut. Laporan ini menyatukan seluruh hasil tes tersebut ke dalam satu skala (IELTS) sehingga perkembangan dapat dibandingkan lintas jenis tes, tahun ajaran, dan angkatan.'),
+    jdl('B. Sumber Data dan Metode', 2),
+    par('Data berasal dari ' + A.tes.length + ' tes: ' + A.tes.map(t => t.tes + ' (' + t.tp + ')').join(', ') + ', dengan total ' + A.rows.length + ' catatan peserta. Siswa dicocokkan per NISN; alumni dicocokkan dengan nama dan angkatan.'),
+    par('Skor TOEFL ITP Prediction dikonversi ke skala IELTS dengan interpolasi linear antar batas CEFR resmi (ETS: A2 337, B1 460, B2 543, C1 627 ↔ IELTS 3,0; 4,0; 5,5; 7,0) dan dibulatkan sesuai aturan IELTS. Skor per bagian TOEFL dikonversi dari skor terskala × 10; Structure & Written Expression dipakai sebagai perkiraan Writing; Speaking memakai skor ELSA/IELTS yang tercatat. Angkatan dinyatakan dengan tahun lulus. Proyeksi memakai tren linear rata-rata dan bersifat indikatif. Target sekolah: Band ' + A.target + '.'),
+    jdl('BAB II RINGKASAN ANALISIS', 1), ...A.wawasan.map(t => butir(t)),
+    jdl('BAB III HASIL PER TES', 1), jdl('A. Statistik Hasil', 2),
+    tabel(['Tes', 'TP', 'Hadir', 'Rata-rata', 'Median', 'SD', 'L', 'R', 'W', 'S', '≥ B2'], A.perTes.map(p => [p.t.tes, p.t.tp, p.hadir + ' (' + p.partisipasi + '%)', _f2(p.rata), _f1(p.median), _f2(p.sd), ...sk.map(k => _f2(p.skill[k])), p.b2 + '%']),
+      [1700, 900, 900, 800, 700, 600, 600, 600, 600, 600, 670]),
+    par(''), await gambar(g.rata), X.keterangan('Grafik 1. Rata-rata overall (skala IELTS) per tes; hijau = target sekolah.'),
+    jdl('B. Sebaran Level CEFR', 2), tabel(['Tes', 'TP'].concat(CEFR_URUT), A.perTes.map(p => [p.t.tes, p.t.tp].concat(p.cefr.map(String)))), par(''), await gambar(g.cefr), X.keterangan('Grafik 2. Persentase peserta per level CEFR.'),
+    jdl('C. Tren per Skill', 2), await gambar(g.skill), X.keterangan('Grafik 3. Rata-rata Listening, Reading, Writing, Speaking per tes.'),
+    jdl('BAB IV PERKEMBANGAN PER TAHUN AJARAN', 1),
+    tabel(['Tahun ajaran', 'Tes', 'Peserta', 'Rata-rata', 'L', 'R', 'W', 'S', '≥ B2'], A.perTp.map(t => [t.tp, t.tes.join(', '), String(t.peserta), _f2(t.rata), ...sk.map(k => _f2(t.skill[k])), t.b2 + '%']), [1100, 2600, 800, 800, 700, 700, 700, 700, 970]),
+    par(''), await gambar(g.tp), X.keterangan('Grafik 4. Rata-rata overall per tahun ajaran.'),
+    jdl('BAB V PERKEMBANGAN PER ANGKATAN', 1),
+    tabel(['Angkatan', 'Rata-rata per tes', 'Siswa ≥2 tes', 'Perubahan', 'Naik', 'Turun', 'Proyeksi lulus', 'Capai target'], A.perAngk.map(a => [a.label, a.seri.map(_f2).join(' → '), String(a.pasangan), a.rataDelta === null ? '–' : (a.rataDelta >= 0 ? '+' : '') + _f2(a.rataDelta), a.naik + '%', a.turun + '%', _f2(a.lulus), a.capaiLulus === null ? '–' : a.capaiLulus + '%']),
+      [1900, 2200, 800, 900, 700, 700, 900, 970]),
+    par(''), await gambar(g.angk), X.keterangan('Grafik 5. Rata-rata overall tiap angkatan pada setiap tes yang diikuti.'),
+    ...A.perAngk.filter(a => a.tes.length).map(a => par(a.label + ': mengikuti ' + a.tes.map(t => t.tes + ' ' + t.tp).join(', ') + '. Rata-rata ' + a.seri.map(_f2).join(' → ') +
+      (a.pasangan ? '; dari ' + a.pasangan + ' siswa yang mengikuti ≥ 2 tes, rata-rata perubahan ' + (a.rataDelta >= 0 ? '+' : '') + _f2(a.rataDelta) + ' band.' : '.') +
+      (a.aktif && a.lulus !== null ? ' Bila tren berlanjut, rata-rata angkatan saat lulus diperkirakan ' + _f2(a.lulus) + ' dan sekitar ' + a.capaiLulus + '% siswa mencapai target Band ' + A.target + '.' : ''))),
+    ...(g.proyeksi ? [jdl('BAB VI PROYEKSI', 1), par('Proyeksi dihitung dari tren linear rata-rata setiap angkatan aktif untuk dua tes berikutnya (garis putus-putus). Proyeksi bersifat indikatif dan akan berubah sesuai hasil tes berikutnya serta intervensi pembelajaran.'),
+      await gambar(g.proyeksi), X.keterangan('Grafik 6. Proyeksi rata-rata angkatan aktif.')] : []),
+    jdl('BAB VII SISWA DENGAN PENINGKATAN TERBAIK DAN PERLU PENDAMPINGAN', 1), jdl('A. Peningkatan Terbaik', 2),
+    tabel(['No', 'Nama', 'Kelas kini', 'Angkatan', 'Awal', 'Terakhir', 'Perubahan'], A.terbaik.map((o, i) => [String(i + 1), o.nama, o.kelas || '', String(o.angkatan), _f1(o.awal), _f1(o.akhir), '+' + _f1(o.d)]), [500, 3400, 1100, 1000, 900, 1000, 1170]),
+    jdl('B. Perlu Pendampingan', 2),
+    tabel(['No', 'Nama', 'Kelas kini', 'Angkatan', 'Awal', 'Terakhir', 'Perubahan'], A.dampingi.map((o, i) => [String(i + 1), o.nama, o.kelas || '', String(o.angkatan), _f1(o.awal), _f1(o.akhir), (o.d >= 0 ? '+' : '') + _f1(o.d)]), [500, 3400, 1100, 1000, 900, 1000, 1170]),
+    jdl('BAB VIII KESIMPULAN DAN REKOMENDASI', 1), ...rekomendasiLaporan(A).map(t => butir(t))];
+  await _simpanDocx(D, [_halA4(D, cover, { titlePage: true }), _halA4(D, isi)], 'Laporan_Analisis_Tes_Bahasa_' + new Date().toISOString().slice(0, 10));
+}
+function rekomendasiLaporan(A) {
+  const r = [], p = A.perTes.filter(x => /ielts/i.test(x.t.jenis)).slice(-1)[0];
+  if (p) { const sk = { L: 'Listening', R: 'Reading', W: 'Writing', S: 'Speaking' }, u = Object.keys(sk).filter(k => p.skill[k] !== null).sort((a, b) => p.skill[a] - p.skill[b]);
+    if (u.length) r.push('Prioritaskan penguatan ' + sk[u[0]] + (u[1] ? ' dan ' + sk[u[1]] : '') + ' dalam pembelajaran reguler dan program LLC (latihan terstruktur mingguan, umpan balik individual).'); }
+  A.perAngk.filter(a => a.aktif && a.lulus !== null && a.lulus < A.target).forEach(a => r.push(a.label + ' diproyeksikan rata-rata ' + _f2(a.lulus) + ' saat lulus, masih di bawah target ' + A.target + '; perlu intervensi tambahan (kelas intensif, try out berkala, target individu).'));
+  if (A.dampingi.length) r.push(A.dampingi.length + ' siswa angkatan aktif perlu pendampingan khusus (overall < 4,0 atau menurun ≥ 1 band); koordinasikan dengan wali kelas dan orang tua.');
+  r.push('Pertahankan jadwal simulasi rutin (minimal 2 kali per tahun ajaran) dengan format yang sama agar tren perkembangan dapat dibandingkan secara valid.');
+  r.push('Gunakan hasil per skill pada sertifikat timbal balik sebagai bahan konseling studi lanjut dan penetapan target individu siswa.');
+  return r;
+}
+/* ---------- UI: riwayat & laporan ---------- */
+const ALIAS_RIWAYAT = { 'tes': 'tes', 'nama tes': 'tes', 'tahun ajaran': 'tp', 'tp': 'tp', 'urutan': 'urut', 'tanggal': 'tanggal', 'jenis': 'jenis', 'nisn': 'nisn', 'nama': 'nama', 'kelas': 'kelas', 'hadir': 'hadir',
+  'skor asli': 'skor_asli', 'listening (asli)': 'asli_l', 'structure/writing (asli)': 'asli_w', 'reading (asli)': 'asli_r', 'speaking (asli)': 'asli_s', 'ielts listening': 'ielts_l', 'ielts reading': 'ielts_r',
+  'ielts writing': 'ielts_w', 'ielts speaking': 'ielts_s', 'ielts overall': 'ielts', 'overall': 'ielts', 'keterangan': 'keterangan' };
+async function bacaBerkasRiwayat(f) {
+  if (/\.json$/i.test(f.name)) { const j = JSON.parse(await f.text()); return Array.isArray(j) ? j : (j.baris || []); }
+  await muatPustaka('xlsx', () => !!window.XLSX);
+  const wb = window.XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: 'array' }), ws = wb.Sheets[wb.SheetNames.indexOf('Riwayat') >= 0 ? 'Riwayat' : wb.SheetNames[0]];
+  const aoa = window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' }), kep = (aoa[0] || []).map(h => ALIAS_RIWAYAT[String(h).trim().toLowerCase()] || '');
+  if (kep.indexOf('tes') < 0 || kep.indexOf('nama') < 0 || kep.indexOf('tp') < 0) throw new Error('Kolom wajib: Tes, Tahun Ajaran, Nama (pakai template Riwayat_Tes_Bahasa).');
+  return aoa.slice(1).filter(r => r.join('') !== '').map(r => { const o = {}; kep.forEach((k, i) => { if (k) o[k] = r[i]; }); return o; });
+}
+async function muatDaftarRiwayat() {
+  try {
+    const d = await api('cbtRiwayat', { op: 'daftar' }); LB.daftar = d;
+    $('lbDaftar').innerHTML = d.tes.length ? `<div class="gulir"><table class="sg-tabel"><thead><tr><th>Tahun ajaran</th><th>Tes</th><th>Jenis</th><th>Baris</th><th>Hadir</th><th>Ber-NISN</th><th>Rata-rata IELTS</th><th>Sumber</th><th></th></tr></thead><tbody>
+      ${d.tes.map(t => `<tr><td>${teks(t.tp)}</td><td><b>${teks(t.tes)}</b></td><td>${teks(t.jenis)}</td><td>${t.n}</td><td>${t.hadir}</td><td>${t.cocok}</td><td>${_f2(t.rata)}</td><td>${teks(t.sumber)}</td>
+      <td>${d.admin ? `<button class="tombol bahaya kecil" data-lbhapus="${teks(t.tp)}|${teks(t.tes)}">Hapus</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="ket">Belum ada riwayat. Impor berkas Riwayat_Tes_Bahasa (Excel/JSON) atau simpan hasil set Rekap IELTS ke riwayat.</p>';
+  } catch (e) { $('lbDaftar').innerHTML = '<p class="pesan galat" style="display:block">' + teks(e.message) + '</p>'; }
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-lbhapus]'); if (!b) return;
+  const [tp, tes] = [b.dataset.lbhapus.split('|')[0], b.dataset.lbhapus.split('|').slice(1).join('|')];
+  if (!await tanya('Hapus riwayat tes?', `<p>Semua baris <b>${teks(tes)}</b> (${teks(tp)}) dihapus dari riwayat.</p>`, 'Hapus')) return;
+  try { const r = await api('cbtRiwayat', { op: 'hapus', tes, tp }); kabar(r.pesan); muatDaftarRiwayat(); } catch (er) { kabar(er.message); }
+});
+$('lbBerkas').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const baris = await bacaBerkasRiwayat(f);
+    const tes = [...new Set(baris.map(b => b.tes + ' (' + b.tp + ')'))];
+    if (!await tanya('Impor riwayat tes?', `<p><b>${baris.length}</b> baris dari <b>${tes.length}</b> tes: ${teks(tes.join(', '))}.</p><p class="ket">Baris dengan tes, tahun ajaran, dan siswa yang sama diperbarui (tidak digandakan). NISN kosong dicocokkan otomatis dengan data siswa.</p>`, 'Impor')) return;
+    pesan('lbPesan', 'Mengimpor…', 'info');
+    const r = await api('cbtRiwayat', { op: 'impor', baris }, { coba: 1, batas: 300000 }); pesan('lbPesan', r.pesan, 'info'); muatDaftarRiwayat();
+  } catch (er) { pesan('lbPesan', er.message); }
+};
+$('lbMuat').onclick = () => tombolProses($('lbMuat'), 'Menganalisis…', async () => {
+  try { const d = await api('cbtRiwayat', { op: 'data' }, { coba: 2, batas: 240000 }); if (!d.baris.length) throw new Error('Riwayat masih kosong.');
+    LB.data = d; LB.A = analisisLaporanBahasa(d); $('lbHasil').innerHTML = htmlLaporanBahasa(LB.A); $('lbDocx').disabled = false; $('lbXlsx').disabled = false; }
+  catch (e) { pesan('lbPesan', e.message); }
+});
+$('lbDocx').onclick = () => tombolProses($('lbDocx'), 'Menyusun DOCX…', () => unduhLaporanDocx(LB.A).catch(e => pesan('lbPesan', e.message)));
+$('lbXlsx').onclick = () => tombolProses($('lbXlsx'), 'Menyusun…', async () => {
+  await muatPustaka('xlsx', () => !!window.XLSX); const X = window.XLSX, A = LB.A, wb = X.utils.book_new(), sk = ['L', 'R', 'W', 'S'];
+  X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([['Tes', 'TP', 'Terdaftar', 'Hadir', 'Partisipasi %', 'Rata-rata', 'Median', 'SD', 'Min', 'Maks', 'L', 'R', 'W', 'S', '≥B2 %', '≥Target %'].concat(CEFR_URUT)]
+    .concat(A.perTes.map(p => [p.t.tes, p.t.tp, p.n, p.hadir, p.partisipasi, p.rata, p.median, p.sd, p.min, p.max, ...sk.map(k => p.skill[k]), p.b2, p.capai, ...p.cefr]))), 'Per tes');
+  X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([['Tahun ajaran', 'Tes', 'Peserta', 'Rata-rata', 'L', 'R', 'W', 'S', '≥B2 %']].concat(A.perTp.map(t => [t.tp, t.tes.join(', '), t.peserta, t.rata, ...sk.map(k => t.skill[k]), t.b2]))), 'Per TP');
+  X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([['Angkatan', 'Status', 'Tes', 'Rata-rata per tes', 'Siswa ≥2 tes', 'Rata-rata perubahan', 'Naik %', 'Turun %', 'Proyeksi 1', 'Proyeksi 2', 'Proyeksi lulus', 'Capai target lulus %']]
+    .concat(A.perAngk.map(a => [a.a, a.aktif ? 'aktif' : 'alumni', a.tes.map(t => t.tes + ' ' + t.tp).join('; '), a.seri.map(_f2).join(' → '), a.pasangan, a.rataDelta, a.naik, a.turun, a.proyeksi[0], a.proyeksi[1], a.lulus, a.capaiLulus]))), 'Per angkatan');
+  X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([['Kategori', 'Nama', 'NISN', 'Kelas kini', 'Angkatan', 'Jumlah tes', 'Awal', 'Terakhir', 'Perubahan']]
+    .concat(A.terbaik.map(o => ['Peningkatan terbaik', o.nama, o.nisn, o.kelas, o.angkatan, o.n, o.awal, o.akhir, o.d])).concat(A.dampingi.map(o => ['Perlu pendampingan', o.nama, o.nisn, o.kelas, o.angkatan, o.n, o.awal, o.akhir, o.d]))), 'Siswa');
+  X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([A.d.kolom].concat(A.d.baris)), 'Data riwayat');
+  X.writeFile(wb, 'Analisis_Tes_Bahasa_' + new Date().toISOString().slice(0, 10) + '.xlsx');
+});
+async function bukaLaporanBahasa() {
+  muatDaftarRiwayat();
+  try { const s = await api('cbtRekapIelts', { op: 'set' }); LB.set = s.set || [];
+    $('lpjSet').innerHTML = '<option value="">— pilih set Rekap IELTS —</option>' + LB.set.slice().reverse().map(o => `<option value="${teks(o.id)}">${teks(o.judul)}</option>`).join(''); } catch (e) { }
+  if (!$('lpjKetua').value && USER && USER.nama_lengkap) $('lpjKetua').value = USER.nama_lengkap;
+}
+function tpKlien(t) { const d = new Date(t || Date.now()), y = d.getFullYear(); return d.getMonth() >= 6 ? y + '/' + (y + 1) : (y - 1) + '/' + y; }
+/* ---------- LPJ ---------- */
+function _tglId(t) { return t ? new Date(t).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '-'; }
+function _jamId(t) { return t ? new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : ''; }
+function analisisLpj(L) {
+  const S = L.dipakai, rows = L.rows, n = rows.length, ok = s => rows.filter(r => r.s[s] && r.s[s].k === 'ok');
+  const per = S.map(s => { const o = ok(s), b = o.map(r => r.s[s].band).filter(v => v !== null && v !== undefined && isFinite(v));
+    return { s: s, ikut: o.length, pct: _pct(o.length, n), dinilai: b.length, rata: _rt(b), median: _med(b), min: b.length ? Math.min.apply(null, b) : null, max: b.length ? Math.max.apply(null, b) : null,
+      cefr: CEFR_URUT.map(c => b.filter(v => cefrIeltsKlien(v) === c).length) }; });
+  const lengkap = rows.filter(r => S.every(s => r.s[s].k === 'ok')).length, nol = rows.filter(r => S.every(s => r.s[s].k !== 'ok')).length;
+  const ov = rows.map(r => r.overall).filter(v => v !== null && v !== undefined && isFinite(v));
+  const kelas = [...new Set(rows.map(r => r.kelas))].map(k => { const R = rows.filter(r => r.kelas === k);
+    return { k: k, n: R.length, lengkap: R.filter(r => S.every(s => r.s[s].k === 'ok')).length, belum: S.map(s => R.filter(r => r.s[s].k !== 'ok').length), rata: S.map(s => _rt(R.map(r => r.s[s].k === 'ok' ? r.s[s].band : null))), ov: _rt(R.map(r => r.overall)) }; });
+  const w = rows.filter(r => r.s.Writing && r.s.Writing.k === 'ok'), wKurang = w.filter(r => r.s.Writing.kurang), wBoleh = w.filter(r => r.s.Writing.retake === 'boleh'), wFinal = w.filter(r => r.s.Writing.retake === 'final');
+  const spkKosong = rows.filter(r => r.s.Speaking && r.s.Speaking.k === 'kosong').length;
+  return { n, per, lengkap, nol, ov: { n: ov.length, rata: _rt(ov), median: _med(ov), cefr: CEFR_URUT.map(c => ov.filter(v => cefrIeltsKlien(v) === c).length) }, kelas, wKurang: wKurang.length, wBoleh: wBoleh.length, wFinal: wFinal.length, spkKosong,
+    pelanggaran: L.jadwal.reduce((a, j) => a + j.pelanggaran, 0), dikunci: L.jadwal.reduce((a, j) => a + j.dikunci, 0) };
+}
+function _isiLpj(id, bawaan) { const el = $(id); return el && el.value.trim() ? el.value.trim() : bawaan; }
+async function unduhLpjDocx() {
+  const id = $('lpjSet').value, set = (LB.set || []).find(o => o.id === id); if (!set) throw new Error('Pilih set Rekap IELTS (jadwal Listening/Reading/Writing/Speaking kegiatan).');
+  pesan('lpjPesan', 'Mengambil data kegiatan…', 'info');
+  const L = await api('cbtLpj', { peta: set.peta }, { coba: 2, batas: 300000 });
+  let A = null; try { const d = await api('cbtRiwayat', { op: 'data' }, { coba: 2, batas: 240000 }); if (d.baris.length) A = analisisLaporanBahasa(d); } catch (e) { }
+  const H = analisisLpj(L), X = await _docxAlat(), { D, run, par, jdl, butir, tabel, gambar, logo, kosong, keterangan } = X;
+  const nama = _isiLpj('lpjNama', set.judul + ' TP ' + L.tpKini), lembaga = L.lembaga || 'SMA IT Al-Ittihad Pekanbaru', kota = L.kota || 'Pekanbaru';
+  const mulai = Math.min.apply(null, L.jadwal.map(j => +new Date(j.mulai))), selesai = Math.max.apply(null, L.jadwal.map(j => +new Date(j.selesai)));
+  const ketua = _isiLpj('lpjKetua', ''), sekretaris = _isiLpj('lpjSekretaris', ''), tempat = _isiLpj('lpjTempat', 'Laboratorium komputer dan ruang kelas ' + lembaga + ' (ujian berbasis komputer/CBT)');
+  const panitia = _isiLpj('lpjPanitia', 'Penanggung Jawab: ' + (L.kepala || 'Kepala Sekolah') + '\nKetua: ' + (ketua || '-') + '\nSekretaris: ' + (sekretaris || '-')).split('\n').map(x => x.split(':')).filter(x => x[0].trim());
+  const tglLap = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  const sk = { Listening: 'L', Reading: 'R', Writing: 'W', Speaking: 'S' };
+  const lbl = H.per.map(p => p.s);
+  const gIkut = svgBatang(lbl.map((s, i) => s + '\n' + H.per[i].ikut + ' siswa'), H.per.map(p => p.pct), { ymax: 100, langkah: 25, desimal: 1, warna: lbl.map(s => WARNA_SKILL[s]) });
+  const gRata = svgBatang(lbl.map((s, i) => s + '\n' + H.per[i].dinilai + ' dinilai'), H.per.map(p => p.rata), { target: (A && A.target) || 6.5, warna: lbl.map(s => WARNA_SKILL[s]) });
+  const gCefr = svgTumpuk(lbl, CEFR_URUT, CEFR_URUT.map(c => WARNA_CEFR[c]), H.per.map(p => p.cefr));
+  const gKelas = svgMultiGaris(H.kelas.map(k => k.k), L.dipakai.map(s => ({ nama: s, warna: WARNA_SKILL[s], nilai: H.kelas.map(k => k.rata[L.dipakai.indexOf(s)]) })), { desimal: 1 });
+  const gL = A ? grafikLaporan(A) : null;
+  const cover = [...kosong(2), par([run('LAPORAN PERTANGGUNGJAWABAN', { bold: true, size: 32 })], { alignment: D.AlignmentType.CENTER }),
+    par([run('PELAKSANAAN KEGIATAN ' + nama.toUpperCase(), { bold: true, size: 28 })], { alignment: D.AlignmentType.CENTER }),
+    par([run(_isiLpj('lpjSub', 'Simulasi Tes Kemampuan Bahasa Inggris Format IELTS Academic Berbasis Komputer (CBT)'), { size: 24, italics: true })], { alignment: D.AlignmentType.CENTER }), ...kosong(2),
+    new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [logo()] }), ...kosong(2),
+    par([run('Disusun oleh:', { size: 24 })], { alignment: D.AlignmentType.CENTER }), par([run(_isiLpj('lpjPenyusun', 'Panitia Pelaksana · Language Learning Center (LLC) & English Team'), { bold: true })], { alignment: D.AlignmentType.CENTER }), ...kosong(4),
+    par([run(lembaga.toUpperCase(), { bold: true, size: 28 })], { alignment: D.AlignmentType.CENTER }), par([run('YAYASAN KESATUAN PENDIDIKAN ISLAM (YKPI) AL-ITTIHAD', { size: 22 })], { alignment: D.AlignmentType.CENTER }),
+    par([run(kota.toUpperCase() + ' ' + new Date().getFullYear(), { bold: true })], { alignment: D.AlignmentType.CENTER })];
+  const pengantar = _isiLpj('lpjPengantar', 'Puji syukur ke hadirat Allah Subhanahu wa Ta’ala atas rahmat dan karunia-Nya sehingga kegiatan ' + nama + ' dapat terlaksana dengan baik dan laporan pertanggungjawaban ini dapat diselesaikan. Shalawat dan salam semoga tercurah kepada Nabi Muhammad Shallallahu ‘alaihi wa sallam.\n' +
+    'Terima kasih kami sampaikan kepada Kepala ' + lembaga + (L.kepala ? ', Ustadz ' + L.kepala : '') + ', para wali kelas, Ustadz/Ustadzah pengawas, tim English Team dan LLC, serta seluruh siswa yang telah mendukung dan mengikuti kegiatan ini.\n' +
+    'Laporan ini disusun sebagai bentuk pertanggungjawaban pelaksanaan kegiatan sekaligus dokumentasi hasil dan evaluasi, termasuk analisis perkembangan kemampuan bahasa Inggris siswa, sebagai bahan perbaikan program pada kegiatan berikutnya. Semoga laporan ini bermanfaat.');
+  const bab1 = [jdl('BAB I PENDAHULUAN', 1), jdl('A. Latar Belakang', 2),
+    ..._isiLpj('lpjLatar', 'Kemampuan bahasa Inggris merupakan bekal penting bagi siswa ' + lembaga + ' untuk studi lanjut di dalam maupun luar negeri. Sekolah memerlukan data kemampuan siswa yang terukur, terstandar, dan dapat dibandingkan dari waktu ke waktu. Oleh karena itu, English Team bersama Language Learning Center (LLC) menyelenggarakan ' + nama + ' dengan format IELTS Academic (Listening, Reading, Writing, Speaking) melalui sistem English CBT sekolah.').split('\n').map(t => par(t)),
+    jdl('B. Maksud dan Tujuan', 2), ..._isiLpj('lpjTujuan', 'Mengukur kemampuan bahasa Inggris siswa pada empat skill dengan skala IELTS.\nMemetakan capaian per kelas dan per angkatan sebagai dasar program penguatan.\nMemantau perkembangan kemampuan siswa dibandingkan simulasi tes sebelumnya.\nMembiasakan siswa dengan format dan tekanan waktu tes kemampuan bahasa internasional.').split('\n').map(t => butir(t)),
+    jdl('C. Hasil yang Diharapkan', 2), ..._isiLpj('lpjHarapan', 'Seluruh siswa memperoleh skor band per skill dan overall beserta deskripsi capaian.\nTersedianya data analisis per kelas, per angkatan, dan perkembangan dari tes sebelumnya.\nTersusunnya rekomendasi program pembelajaran dan pendampingan siswa.').split('\n').map(t => butir(t))];
+  const bab2 = [jdl('BAB II PELAKSANAAN KEGIATAN', 1), jdl('A. Nama dan Jenis Kegiatan', 2),
+    par('Nama kegiatan: ' + nama + '. Jenis kegiatan: ' + _isiLpj('lpjJenis', 'simulasi tes kemampuan bahasa Inggris berbasis komputer (CBT) format IELTS Academic, terdiri atas ' + L.dipakai.join(', ') + '.')),
+    jdl('B. Waktu dan Tempat Pelaksanaan', 2),
+    par('Kegiatan dilaksanakan mulai ' + _tglId(mulai) + ' sampai ' + _tglId(selesai) + ' bertempat di ' + tempat + '. Jadwal tiap skill sebagai berikut:'),
+    tabel(['Skill', 'Jadwal ujian', 'Mulai', 'Selesai', 'Durasi', 'Soal'], L.jadwal.map(j => [j.skill, j.judul, j.mulaiTampil, j.selesaiTampil, (j.durasi || '-') + ' menit', String(j.soal)]), [1200, 2700, 1500, 1500, 1100, 1070]),
+    jdl('C. Peserta Kegiatan', 2),
+    par('Peserta adalah seluruh siswa aktif kelas ' + [...new Set(H.kelas.map(k => k.k))].join(', ') + ' sebanyak ' + H.n + ' siswa. Sebanyak ' + H.lengkap + ' siswa (' + _pct(H.lengkap, H.n) + '%) telah menyelesaikan seluruh skill dan ' + H.nol + ' siswa belum mengikuti satu pun skill.'),
+    tabel(['Kelas', 'Siswa'].concat(L.dipakai.map(s => 'Ikut ' + s)).concat(['Lengkap']), H.kelas.map(k => [k.k, String(k.n)].concat(k.belum.map(b => String(k.n - b))).concat([String(k.lengkap)]))),
+    jdl('D. Susunan Panitia', 2), tabel(['No', 'Jabatan', 'Nama'], panitia.map((x, i) => [String(i + 1), x[0].trim(), (x.slice(1).join(':') || '').trim()]), [700, 3300, 5070]),
+    jdl('E. Rincian Pelaksanaan', 2),
+    ...L.jadwal.map(j => par(j.skill + ' dilaksanakan pada ' + j.mulaiTampil + ' s.d. ' + j.selesaiTampil + ' (' + (j.durasi || '-') + ' menit, ' + j.soal + ' soal). Tercatat ' + j.sesi + ' sesi, ' + j.terkirim + ' terkirim' + (j.dikunci ? ', ' + j.dikunci + ' sesi dikunci pengawas' : '') + '; ' + j.siswaPelanggaran + ' siswa tercatat melakukan pelanggaran (total ' + j.pelanggaran + ').')),
+    ..._isiLpj('lpjRincian', '').split('\n').filter(Boolean).map(t => par(t))];
+  const rataOv = H.ov.n ? _f2(H.ov.rata) : '–';
+  const bab3 = [jdl('BAB III HASIL DAN EVALUASI KEGIATAN', 1), jdl('A. Hasil Kegiatan', 2),
+    par('Secara umum kegiatan terlaksana sesuai jadwal. Partisipasi per skill: ' + H.per.map(p => p.s + ' ' + p.ikut + ' siswa (' + p.pct + '%)').join(', ') + '. ' + (H.ov.n ? 'Sebanyak ' + H.ov.n + ' siswa telah memperoleh overall band lengkap dengan rata-rata ' + rataOv + '.' : 'Overall band belum dapat dihitung untuk semua siswa karena ada skill yang belum dinilai.')),
+    await gambar(gIkut, 14), keterangan('Grafik 1. Persentase partisipasi per skill.'),
+    tabel(['Skill', 'Mengikuti', 'Dinilai', 'Rata-rata', 'Median', 'Min', 'Maks'].concat(CEFR_URUT), H.per.map(p => [p.s, p.ikut + ' (' + p.pct + '%)', String(p.dinilai), _f2(p.rata), _f1(p.median), _f1(p.min), _f1(p.max)].concat(p.cefr.map(String))),
+      [1100, 1100, 700, 800, 700, 500, 500, 520, 520, 520, 520, 520, 570]),
+    par(''), await gambar(gRata, 14), keterangan('Grafik 2. Rata-rata band per skill (skala IELTS).'), await gambar(gCefr, 14), keterangan('Grafik 3. Sebaran level CEFR per skill.'),
+    await gambar(gKelas, 15), keterangan('Grafik 4. Rata-rata band per skill di setiap kelas.'),
+    tabel(['Kelas'].concat(L.dipakai).concat(['Overall']), H.kelas.map(k => [k.k].concat(k.rata.map(_f2)).concat([_f2(k.ov)]))),
+    ...(L.dipakai.indexOf('Writing') >= 0 ? [par('Writing: ' + H.wKurang + ' siswa menulis di bawah batas kata minimal (Task 1 ≥ 100, Task 2 ≥ 150 kata); ' + H.wBoleh + ' siswa masih berhak mengulang 1× dan ' + H.wFinal + ' siswa telah mengulang (final).')] : []),
+    ...(L.dipakai.indexOf('Speaking') >= 0 ? [par('Speaking dilaksanakan melalui website tes Speaking; siswa mengunggah band dan screenshot hasil. ' + H.spkKosong + ' siswa tercatat sudah masuk tetapi belum mengirim hasil Speaking.')] : []),
+    ...(A ? [jdl('Perbandingan dengan Simulasi Sebelumnya', 3), par('Riwayat tes sekolah (TOEFL Prediction dan IELTS Simulation) yang dikonversi ke skala IELTS menunjukkan perkembangan berikut:'), ...A.wawasan.map(t => butir(t)),
+      await gambar(gL.rata, 15), keterangan('Grafik 5. Rata-rata overall seluruh tes bahasa (skala IELTS).'), await gambar(gL.angk, 15), keterangan('Grafik 6. Perkembangan rata-rata per angkatan.'),
+      ...(gL.proyeksi ? [await gambar(gL.proyeksi, 15), keterangan('Grafik 7. Proyeksi angkatan aktif.')] : [])] : []),
+    jdl('B. Kendala / Hambatan', 2), ..._isiLpj('lpjKendala', [H.nol ? H.nol + ' siswa belum mengikuti satu pun skill sesuai jadwal.' : '', H.wKurang ? H.wKurang + ' siswa belum memenuhi batas minimal jumlah kata Writing.' : '',
+      H.spkKosong ? H.spkKosong + ' siswa mengalami kendala saat mengirim hasil Speaking (misalnya tersubmit otomatis sebelum mengunggah screenshot).' : '', H.pelanggaran ? 'Tercatat ' + H.pelanggaran + ' pelanggaran selama ujian (keluar aplikasi/tab, salin-tempel, dan sejenisnya)' + (H.dikunci ? ' dan ' + H.dikunci + ' sesi dikunci pengawas.' : '.') : '',
+      'Variasi kesiapan perangkat dan koneksi internet siswa pada saat pelaksanaan.'].filter(Boolean).join('\n')).split('\n').map(t => butir(t)),
+    jdl('C. Solusi / Pemecahan Masalah', 2), ..._isiLpj('lpjSolusi', ['Menyediakan jadwal susulan dan pemberitahuan kepada wali kelas bagi siswa yang belum mengikuti skill tertentu.', 'Memberikan kesempatan mengulang Writing 1× bagi siswa di bawah batas kata.',
+      'Membuka kembali Speaking bagi siswa yang terkendala unggah hasil, sampai jadwal ditutup.', 'Pengawasan ruang ujian dan fitur pemantauan CBT (penguncian sesi, catatan pelanggaran) untuk menjaga kejujuran.'].join('\n')).split('\n').map(t => butir(t))];
+  const kesimpulan = 'Kegiatan ' + nama + ' telah terlaksana pada ' + _tglId(mulai) + ' s.d. ' + _tglId(selesai) + ' dengan ' + H.n + ' peserta; ' + H.lengkap + ' siswa menyelesaikan seluruh skill.' + (H.ov.n ? ' Rata-rata overall band ' + rataOv + '.' : '') +
+    ' Hasil per skill: ' + H.per.map(p => p.s + ' ' + _f2(p.rata)).join(', ') + '.';
+  const saran = _isiLpj('lpjSaran', rekomendasiLaporan(A || { perTes: [], perAngk: [], dampingi: [], target: 6.5 }).concat(['Sosialisasi teknis CBT (unggah Speaking, batas kata Writing) kepada siswa sebelum hari pelaksanaan.', 'Penjadwalan susulan dan koordinasi wali kelas dilakukan sejak hari pertama melalui fitur pemberitahuan English CBT.']).join('\n'));
+  const bab4 = [jdl('BAB IV PENUTUP', 1), jdl('A. Kesimpulan', 2), par(kesimpulan), jdl('B. Saran', 2), ...saran.split('\n').map(t => butir(t)), par(''),
+    par(kota + ', ' + tglLap, { alignment: D.AlignmentType.RIGHT }),
+    new D.Table({ width: { size: 9070, type: D.WidthType.DXA }, columnWidths: [4535, 4535],
+      rows: [new D.TableRow({ children: [['Ketua Panitia', ketua], ['Sekretaris', sekretaris]].map(x => new D.TableCell({ width: { size: 4535, type: D.WidthType.DXA }, borders: { top: { style: D.BorderStyle.NONE }, bottom: { style: D.BorderStyle.NONE }, left: { style: D.BorderStyle.NONE }, right: { style: D.BorderStyle.NONE } },
+        children: [par(x[0], { alignment: D.AlignmentType.CENTER }), ...kosong(3), par([run(x[1] || '(............................)', { bold: true, underline: {} })], { alignment: D.AlignmentType.CENTER })] })) })] }),
+    par(''), par('Mengetahui,', { alignment: D.AlignmentType.CENTER }), par('Kepala ' + lembaga, { alignment: D.AlignmentType.CENTER }), ...kosong(3),
+    par([run(L.kepala || '(............................)', { bold: true, underline: {} })], { alignment: D.AlignmentType.CENTER }), ...(L.nipKepala ? [par('NIP/NIY ' + L.nipKepala, { alignment: D.AlignmentType.CENTER })] : [])];
+  // ---- lampiran
+  const rundown = _isiLpj('lpjRundown', '').split('\n').filter(Boolean).map(x => x.split('|').map(s => s.trim()));
+  const fotoPar = [];
+  for (let i = 0; i < LB.foto.length; i += 2) {
+    const dua = LB.foto.slice(i, i + 2);
+    fotoPar.push(new D.Table({ width: { size: 9070, type: D.WidthType.DXA }, columnWidths: [4535, 4535], rows: [new D.TableRow({ children: [0, 1].map(j => new D.TableCell({ width: { size: 4535, type: D.WidthType.DXA },
+      children: dua[j] ? [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [X.foto(dua[j], 280, Math.round(280 * dua[j].h / dua[j].w))] }), keterangan(dua[j].ket)] : [par('')] })) })] }));
+  }
+  const berkasPar = LB.berkas.map(b => [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [X.foto(b, 520, Math.round(520 * b.h / b.w))] }), keterangan(b.ket)]).flat();
+  const hadir = H.kelas.map(k => k.k).map(k => [jdl('Kelas ' + k, 3), tabel(['No', 'NISN', 'Nama'].concat(L.dipakai.map(s => s.slice(0, 1))), L.rows.filter(r => r.kelas === k).map((r, i) => [String(i + 1), r.nisn, r.nama].concat(L.dipakai.map(s => r.s[s].k === 'ok' ? '✓' : r.s[s].k === 'proses' ? '…' : '✗'))),
+    [600, 1500, 4170].concat(L.dipakai.map(() => Math.floor(2800 / L.dipakai.length))))]).flat();
+  const nilai = tabel(['No', 'Nama', 'Kelas'].concat(L.dipakai.map(s => s.slice(0, 1))).concat(['Overall', 'CEFR']), L.rows.map((r, i) => [String(i + 1), r.nama, r.kelas].concat(L.dipakai.map(s => r.s[s].k === 'ok' && r.s[s].band !== null && r.s[s].band !== undefined ? _f1(r.s[s].band) : (r.s[s].k === 'ok' ? 'menunggu' : '–'))).concat([_f1(r.overall), r.overall !== null && r.overall !== undefined ? cefrIeltsKlien(r.overall) : ''])),
+    [500, 3300, 800].concat(L.dipakai.map(() => Math.floor(3000 / L.dipakai.length))).concat([800, 670]));
+  const lamp = [jdl('LAMPIRAN', 1), jdl('Lampiran 1. Susunan Acara (Rundown)', 2),
+    rundown.length ? tabel(['Waktu', 'Kegiatan', 'Penanggung jawab'], rundown.map(x => [x[0] || '', x[1] || '', x[2] || '']), [2200, 4670, 2200])
+      : tabel(['Waktu', 'Kegiatan', 'Keterangan'], L.jadwal.flatMap(j => [[_tglId(j.mulai) + ' ' + _jamId(j.mulai), 'Pembukaan sesi ' + j.skill + ' (' + j.judul + ')', 'Token dibagikan pengawas'], [_jamId(j.selesai), 'Penutupan sesi ' + j.skill, j.terkirim + ' sesi terkirim']]), [2600, 4270, 2200]),
+    jdl('Lampiran 2. Dokumentasi Foto Kegiatan', 2), ...(fotoPar.length ? fotoPar : [par('(Tempel foto persiapan, pelaksanaan, dan penutupan kegiatan di sini.)', { alignment: D.AlignmentType.CENTER })]),
+    jdl('Lampiran 3. Daftar Hadir Peserta', 2), par('Keterangan: ✓ hadir dan mengirim jawaban, … sedang/belum selesai, ✗ tidak hadir.'), ...hadir,
+    jdl('Lampiran 4. Surat Izin, Proposal, dan Berkas Pendukung', 2), ...(berkasPar.length ? berkasPar : [par('(Lampirkan salinan surat izin, proposal kegiatan, dan berkas penting lainnya.)', { alignment: D.AlignmentType.CENTER })]),
+    jdl('Lampiran 5. Rekap Nilai Peserta', 2), nilai,
+    jdl('Lampiran 6. Metode Konversi dan Deskripsi Capaian', 2),
+    par('Skor TOEFL ITP Prediction pada riwayat dikonversi ke skala IELTS melalui batas CEFR resmi (ETS: A2 337, B1 460, B2 543, C1 627 ↔ IELTS 3,0; 4,0; 5,5; 7,0). Deskripsi capaian overall:'),
+    tabel(['Band', 'Level', 'Deskripsi'], DESK_IELTS_OV.map((x, i) => [String(i), x[0], x[1]]), [700, 1800, 6570])];
+  const isi = [jdl('KATA PENGANTAR', 1), ...pengantar.split('\n').map(t => par(t)), par(''), par(kota + ', ' + tglLap, { alignment: D.AlignmentType.RIGHT }), par('Penyusun', { alignment: D.AlignmentType.RIGHT }),
+    jdl('DAFTAR ISI', 1), new D.TableOfContents('Daftar Isi', { hyperlink: true, headingStyleRange: '1-2' }), ...bab1, ...bab2, ...bab3, ...bab4, ...lamp];
+  await _simpanDocx(D, [_halA4(D, cover, { titlePage: true }), _halA4(D, isi)], 'LPJ_' + nama);
+  pesan('lpjPesan', 'LPJ diunduh. Buka di Word lalu klik "Yes/Ya" bila diminta memperbarui daftar isi.', 'info');
+}
+async function _bacaGambarLpj(files) {
+  const out = [];
+  for (const f of files) {
+    if (!/^image\/(png|jpe?g)$/i.test(f.type)) continue;
+    const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
+    const img = await new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = url; });
+    const k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    out.push({ bytes: new Uint8Array(await blob.arrayBuffer()), mime: 'image/jpeg', w: c.width, h: c.height, ket: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ') });
+  }
+  return out;
+}
+$('lpjFoto').onchange = async e => { LB.foto = await _bacaGambarLpj([...e.target.files]); $('lpjFotoInfo').textContent = LB.foto.length + ' foto dipilih (keterangan = nama berkas).'; };
+$('lpjBerkas').onchange = async e => { LB.berkas = await _bacaGambarLpj([...e.target.files]); $('lpjBerkasInfo').textContent = LB.berkas.length + ' gambar berkas dipilih.'; };
+$('lpjUnduh').onclick = () => tombolProses($('lpjUnduh'), 'Menyusun LPJ…', () => unduhLpjDocx().catch(e => pesan('lpjPesan', e.message)));
+/* ---------- Rekap IELTS → simpan ke riwayat ---------- */
+$('rkRiwayat').onclick = async () => {
+  if (!RK.d) return;
+  const judul = ($('rkJudul').value || '').trim();
+  if (!await tanya('Simpan ke riwayat tes?', `<p>Band per skill dan overall set <b>${teks(judul)}</b> disimpan ke riwayat tes bahasa (dipakai sertifikat timbal balik, laporan, dan LPJ). Menyimpan ulang memperbarui data yang sama.</p>
+    <label>Tahun ajaran</label><input id="rkRwTp" value="${teks(tpKlien())}" placeholder="2026/2027">`, 'Simpan')) return;
+  try { const r = await api('cbtRiwayat', { op: 'dariRekap', peta: bacaPetaRekap(), judul, tp: ($('rkRwTp') || {}).value || '' }, { coba: 1, batas: 300000 }); kabar(r.pesan); }
+  catch (e) { kabar(e.message); }
+};
 
 /* =========================== WALI KELAS =========================== */
 let WALI = null, WALI_FOTO = {}, WALI_TAB = 'siswa';
@@ -9671,4 +10505,4 @@ window.bukaTryout = async function () {
 <script>window.__berkasUtuh = true;</script>
 </body>
 </html>
-<!-- AKHIR BERKAS Guru · 1004688 -->
+<!-- AKHIR BERKAS Guru · 1116874 -->
