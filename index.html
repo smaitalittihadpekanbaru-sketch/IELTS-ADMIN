@@ -1344,6 +1344,10 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
         <p class="ket">Dikirim otomatis oleh portal siswa &amp; guru dan oleh server; galat yang sama digabung (kolom ×). Tandai selesai setelah ditangani — bila muncul lagi, statusnya berubah menjadi <b>Muncul lagi</b>.</p>
         <div class="aksi"><button class="tombol netral kecil" id="btnLogMuat">↻ Muat ulang</button><button class="tombol netral kecil" id="btnLogTandai">✓ Tandai semua selesai</button><button class="tombol netral kecil" id="btnLogBersih">🗑 Hapus yang sudah selesai</button></div>
         <div id="sehatLog"></div>
+        <h4 style="margin:18px 0 6px">⏱ Kinerja server — operasi yang lebih dari 5 detik</h4>
+        <p class="ket">Dicatat otomatis (6 jam terakhir). Pekerjaan berat (finalisasi, foto sertifikat) sudah dipecah per ±4 detik dan dilanjutkan otomatis; operasi yang masih muncul di sini menjadi sasaran percepatan berikutnya.</p>
+        <div class="aksi"><button class="tombol netral kecil" id="btnKinerja">↻ Muat</button><button class="tombol netral kecil" id="btnKinerjaReset">Kosongkan</button></div>
+        <div id="kinerjaIsi" class="ket">—</div>
       </div>
       <div class="kartu blok sembunyi" style="max-width:760px" id="kartuServer">
         <h3>Kesiapan server (admin)</h3>
@@ -3419,10 +3423,25 @@ function htmlReportCard(r, ttd, bahasa) {
     judul: L.judul, sub: utbk ? L.subU : L.subT, labelNomor: L.nomor, namaDok: bhs === 'ar' ? L.judul : 'report card', isi: isi, catatan: utbk ? L.katU : L.katT });
 }
 /** Cetak banyak sertifikat/report card (lanskap A4 atau F4, tepat satu halaman per siswa) → simpan sebagai PDF lewat dialog cetak. */
+/** Foto yang belum ada di cache server diambil bertahap (20 siswa/permintaan, 3 permintaan sekaligus) → tiap permintaan singkat. */
+async function lengkapiFotoSert(daftar) {
+  if (typeof api !== 'function') return;
+  let perlu = daftar.filter(r => r.sertifikat && r.sertifikat.foto && r.fotoTunda && !r.foto);
+  for (let putaran = 0; perlu.length && putaran < 8; putaran++) {
+    const nisn = [...new Set(perlu.map(r => String(r.nisn)))], kel = [];
+    for (let i = 0; i < nisn.length; i += 20) kel.push(nisn.slice(i, i + 20));
+    for (let i = 0; i < kel.length; i += 3) {
+      const hs = await Promise.all(kel.slice(i, i + 3).map(n => api('cbtFotoSert', { nisn: n }, { coba: 2, batas: 30000 }).catch(() => ({ foto: {}, sisa: n }))));
+      hs.forEach(h => Object.keys(h.foto || {}).forEach(n => daftar.forEach(r => { if (String(r.nisn) === n) { r.foto = h.foto[n]; r.fotoTunda = false; } })));
+    }
+    perlu = perlu.filter(r => !r.foto);
+  }
+}
 async function cetakSertifikat(daftarR, judul, ttd, bahasa) {
   const ada = (daftarR || []).filter(r => r && r.sertifikat);
   if (!ada.length) throw new Error('Belum ada sertifikat/report card yang dapat diterbitkan (nilai harus final dan sudah dinilai semua).');
   if (ada.some(r => r.sertifikat.urlVerifikasi)) await _muatQr();
+  await lengkapiFotoSert(ada);
   CETAK.marginSert = ada[0].sertifikat.marginCetak;
   // format IELTS: lanskap (sertifikat) atau potret (Test Report Form); campuran skema selalu lanskap
   const potret = ada.every(r => r.skema === 'IELTS') && (CETAK.paksaFormat || ada[0].sertifikat.formatSert) === 'portrait';
@@ -5555,7 +5574,7 @@ async function muatKonfigSert() {
     tampilTtd('kepala', d.ttd.kepala, d.admin); tampilTtd('penguji', d.ttd.penguji, d.admin); TTD_SERT = d.ttd;
     $('kartuServer').classList.toggle('sembunyi', !d.admin);
     $('kartuSehat').classList.toggle('sembunyi', !d.admin);
-    if (d.admin && !$('sehatHasil').innerHTML) { tampilDiagnosaTerakhir(); muatLogGalat(); }
+    if (d.admin && !$('sehatHasil').innerHTML) { tampilDiagnosaTerakhir(); muatLogGalat(); muatKinerja(false); }
     if (d.admin && $('kapIsi').textContent === '—') periksaKapasitas();
     $('btnSimpanSert').classList.toggle('sembunyi', !d.admin);
     if (!d.admin) pesan('sfPesan', 'Hanya admin yang dapat mengubah pengaturan ini.', 'info');
@@ -8464,8 +8483,16 @@ async function finalisasiHasil(sasaran, sesudah) {
       if (!$('fnYakin').checked) throw new Error('Centang "Saya yakin" untuk melanjutkan.');
       const nol = !!($('fnNol') && $('fnNol').checked);
       let r, putaran = 0;
-      do { r = await api('cbtFinal', Object.assign({ op: 'final', nol: nol }, sasaran), { coba: 1, batas: 330000 }); putaran++; if (r.lanjut) pesan('mGalat', r.pesan + ' putaran ' + putaran, 'info'); }
-      while (r.lanjut && putaran < 12);
+      do { r = await api('cbtFinal', Object.assign({ op: 'final', nol: nol }, sasaran), { coba: 3, batas: 60000 }); putaran++; if (r.lanjut) pesan('mGalat', r.pesan + ' · tahap ' + putaran, 'info'); }
+      while (r.lanjut && putaran < 400);
+      if (!r.lanjut && r.terbitkan && r.terbitkan.length) {          // semua skill final → sertifikat diterbitkan (permintaan terpisah)
+        r.sertifikat = [];
+        for (const z of r.terbitkan) {
+          pesan('mGalat', 'Menerbitkan sertifikat "' + z.judul + '"…', 'info');
+          try { const t = await api('cbtSertGabung', { op: 'terbit', peta: z.peta, judul: z.judul }, { coba: 3, batas: 90000 }); r.sertifikat.push({ judul: t.judul, set_id: t.set_id, jumlah: t.jumlah, rapor: t.rapor }); }
+          catch (e) { r.pesan += ' Sertifikat "' + z.judul + '" belum terbit: ' + e.message; }
+        }
+      }
       kabar(r.pesan);
       if (sesudah) sesudah();
       if (!r.lanjut) setTimeout(() => cetakSetelahFinal(r, sasaran), 300);
@@ -8531,7 +8558,7 @@ function fotoPas34(sumber, namaBerkas) {
       else { sh = Math.round(sw / r); sy = Math.round((img.height - sh) * 0.3); }
       const W = Math.min(360, sw), H = Math.round(W / r), c = document.createElement('canvas'); c.width = W; c.height = H;
       const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; g.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
-      let q = 0.86, url = c.toDataURL('image/jpeg', q); while (url.length > 180000 && q > 0.4) { q -= 0.08; url = c.toDataURL('image/jpeg', q); }
+      let q = 0.86, url = c.toDataURL('image/jpeg', q); while (url.length > 88000 && q > 0.4) { q -= 0.08; url = c.toDataURL('image/jpeg', q); }
       res(url);
     };
     img.onerror = () => rej(new Error((namaBerkas || 'Foto') + ' tidak dapat dibaca (pakai JPG/PNG).'));
@@ -8598,6 +8625,17 @@ function unduhTemplateFoto() {
   unduhBlob(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' }), 'template_foto_peserta_' + namaBerkas(WALI.kelas) + '.json');
 }
 
+async function muatKinerja(reset) {
+  try {
+    if (reset) await api('kinerjaServer', { op: 'reset' });
+    const d = await api('kinerjaServer', {});
+    $('kinerjaIsi').innerHTML = d.daftar.length ? `<div class="gulir"><table class="sg-tabel"><thead><tr><th>Operasi</th><th>Kali</th><th>Rata-rata</th><th>Terlama</th><th>Terakhir</th><th>Waktu</th></tr></thead><tbody>
+      ${d.daftar.map(x => `<tr><td><code>${teks(x.aksi)}</code></td><td>${x.n}</td><td>${(x.rata / 1000).toFixed(1)} dtk</td><td><b>${(x.maks / 1000).toFixed(1)} dtk</b></td><td>${(x.akhir / 1000).toFixed(1)} dtk</td><td>${teks(x.t)}</td></tr>`).join('')}</tbody></table></div>`
+      : '✓ Tidak ada operasi yang lebih dari 5 detik dalam 6 jam terakhir.';
+  } catch (e) { $('kinerjaIsi').textContent = e.message; }
+}
+$('btnKinerja').onclick = () => muatKinerja(false);
+$('btnKinerjaReset').onclick = () => muatKinerja(true);
 /* =========================== WALI KELAS =========================== */
 let WALI = null, WALI_FOTO = {}, WALI_TAB = 'siswa';
 async function bukaWali() {
@@ -8704,7 +8742,7 @@ function kecilkanFoto(file) {
       const sk = Math.min(1, 360 / img.width, 480 / img.height), c = document.createElement('canvas');
       c.width = Math.round(img.width * sk); c.height = Math.round(img.height * sk);
       const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-      let q = 0.85, url = c.toDataURL('image/jpeg', q); while (url.length > 190000 && q > 0.4) { q -= 0.1; url = c.toDataURL('image/jpeg', q); }
+      let q = 0.85, url = c.toDataURL('image/jpeg', q); while (url.length > 88000 && q > 0.4) { q -= 0.08; url = c.toDataURL('image/jpeg', q); }
       res(url);
     }; img.onerror = () => rej(new Error('Berkas ' + file.name + ' bukan gambar yang dapat dibaca.')); img.src = r.result; };
     r.onerror = () => rej(new Error('Berkas tidak terbaca.')); r.readAsDataURL(file);
@@ -10788,4 +10826,4 @@ window.bukaTryout = async function () {
 <script>window.__berkasUtuh = true;</script>
 </body>
 </html>
-<!-- AKHIR BERKAS Guru · 1147761 -->
+<!-- AKHIR BERKAS Guru · 1150826 -->
