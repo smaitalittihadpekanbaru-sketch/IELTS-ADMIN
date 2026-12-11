@@ -46,6 +46,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hijau);b
 .sg-tabel{width:100%;border-collapse:collapse;font-size:13.5px}.sg-tabel th,.sg-tabel td{padding:6px 8px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:top}
 .lb-hasil h4{margin:16px 0 6px}.lb-grafik{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:6px;margin:6px 0 10px}.lb-grafik svg{width:100%;height:auto;display:block}
 .lb-wawasan{border:1px solid #CFE3D8;background:#F3FAF6;border-radius:10px;padding:8px 14px;margin:10px 0}.lb-wawasan h4{margin:4px 0}.lb-wawasan li{margin:3px 0}
+.final-banner{border:1px solid #F1C8C8;background:#FFF4F4;color:#7A1F1F;border-radius:10px;padding:10px 14px;margin:0 0 12px;line-height:1.5}.final-banner button{margin-left:8px}
+.sp-daftar{max-height:340px;border:1px solid var(--garis);border-radius:8px;margin-top:6px}.tautan-kecil{border:0;background:none;cursor:pointer;padding:0 2px;font-size:12px}
+.rk-st.tm{color:#7A1F1F;background:#FFF1F1}
 .gd-banner{border:1px solid #F3C27A;background:#FFF7E8;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}.gd-banner .tombol{margin-left:6px}
 .gd-ringkas{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.gd-ringkas .merah-gd{color:#B4302B}
 .gd-grup{border:1px solid var(--garis);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}.gd-grup.abai{opacity:.6}
@@ -416,6 +419,7 @@ img.logo-bar{height:36px;width:auto;flex:none}
 .bl-tabel small{font-weight:400;color:#6F8196}
 .bl-analisis{font-size:2.55mm;line-height:1.38;background:rgba(255,255,255,.85)}.bl-analisis h3{margin:0 0 1mm;font-size:3.1mm;color:var(--rp)}.bl-analisis ul{margin:0;padding-left:4mm}.bl-analisis li{margin:.5mm 0}
 .sertifikat.sr-belakang .sr-catatan,.sertifikat.sr-trf .sr-catatan{font-size:2.15mm}
+.sr-tdk{display:block;color:#B4232C!important;font-weight:700;font-size:.78em;letter-spacing:.02em}.sr-k-tdk b{color:#B4232C}.tr-tdk{margin-top:6px;color:#B4232C;font-weight:700;font-size:10.5px}
 /* <</RAPOR-CSS>> */
 /* sertifikat & report card berbahasa Arab (kanan ke kiri) */
 .sertifikat.sr-ar,.sertifikat.sr-ar .sr-nama,.sertifikat.sr-ar h1,.sertifikat.sr-ar .sr-sub{font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic','Times New Roman',serif}
@@ -743,7 +747,9 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
             <span class="ket" id="pWaktu"></span></div>
           <div><label>Kelas</label><select id="pKelas"></select></div>
           <div class="aksi" style="margin:0"><button class="tombol netral" id="btnPantau">Muat sekarang</button><button class="tombol netral sembunyi" id="btnSpkBuka" title="Buka kembali Speaking untuk siswa yang sudah mengirim ujian tetapi belum mengirim hasil Speaking">🎙 Buka kembali Speaking</button><button class="tombol netral" id="btnPantauXlsx">⬇ Excel</button><button class="tombol netral" id="btnPantauPdf">⬇ PDF</button><button class="tombol netral" id="btnCsv">CSV</button>
-            <button class="tombol netral" id="btnHitungUlang" title="Hitung ulang nilai semua peserta sesuai skema; UTBK memakai IRT dari seluruh peserta">Hitung ulang nilai</button></div>
+            <button class="tombol netral" id="btnHitungUlang" title="Hitung ulang nilai semua peserta sesuai skema; UTBK memakai IRT dari seluruh peserta">Hitung ulang nilai</button>
+            <button class="tombol netral" id="btnPribadi" title="Buka ujian untuk siswa tertentu di luar jadwal (belum masuk, sudah mengirim, atau terkunci)">👤 Sesi personal</button>
+            <button class="tombol" id="btnFinal" title="Akhiri semua tes, beri nilai 0 bagi yang tidak mengerjakan, lalu kunci nilai">🔒 Finalisasi hasil</button></div>
         </div>
         <div class="aksi" style="border-top:1px solid var(--garis);padding-top:12px">
           <b style="font-size:13px">Hasil &amp; analisis:</b>
@@ -763,6 +769,7 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
         </div>
         <div id="pBelum" style="margin-top:10px"></div>
       </div>
+      <div id="pFinal"></div>
       <div class="angka" id="pAngka"></div>
       <div class="kartu blok">
         <p class="ket">Siswa dengan pelanggaran disorot merah dan diurutkan paling atas. Buka kunci hanya setelah pengawas mengonfirmasi penyebabnya.</p>
@@ -1203,6 +1210,7 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
             <button class="tombol netral" id="rkRiwayat" title="Simpan band per skill & overall set ini ke riwayat tes bahasa">📥 Simpan ke riwayat</button>
             <button class="tombol netral" id="rkAcuan" disabled title="Simpan status saat ini; yang menyusul setelahnya tampil di daftar Sudah Menyusul">📌 Jadikan acuan</button>
             <button class="tombol netral" id="rkHapusSet">Hapus set</button>
+            <button class="tombol" id="rkFinal" title="Finalisasi semua jadwal skill pada set ini: tes diakhiri, yang tidak mengerjakan band 0, nilai dikunci">🔒 Finalisasi semua skill</button>
           </div>
           <div class="pesan" id="rkPesan"></div>
           <div id="rkGandaInfo"></div>
@@ -2199,7 +2207,7 @@ async function muatPantau(diam) {
   const mm = d2 => Math.floor(d2 / 60) + ':' + String(d2 % 60).padStart(2, '0');
   $('tabelPantau').querySelector('tbody').innerHTML = s.map((x, i) => `<tr class="${x.total > 0 ? 'langgar' : ''}" data-kelas="${teks(x.kelas)}">
     <td>${i + 1}</td><td><span class="titik ${x.online ? 'on' : ''}" title="${x.lewatSheet ? 'Lewat portal cadangan: status diperbarui ±2,5 menit sekali' : ''}"></span><b>${teks(x.nama)}</b><br><span class="ket">${teks(x.nisn)}${x.lewatSheet && x.status === 'In Progress' ? ' · portal cadangan' : ''}</span></td>
-    <td>${teks(x.kelas)}</td><td>${x.ruang ? '<b>' + teks(x.ruang) + '</b>' + (x.meja ? ' <span class="ket">· ' + teks(x.meja) + '</span>' : '') : '<span class="ket">—</span>'}</td><td class="ket">${(function () { const tetap = x.perangkatTetap || '', det = (x.perangkat && x.perangkat.utama) || ''; if (tetap && det && tetap.toLowerCase() !== det.toLowerCase()) return '<b>' + teks(tetap) + '</b><br><span style="color:#B4302B" title="Perangkat yang terdeteksi berbeda dari yang ditetapkan">⚠ terdeteksi: ' + teks(det) + '</span>'; return teks(tetap || det || '—'); })()}</td><td>${badge(x.status)}${x.status === 'In Progress' ? '<br><span class="ket">' + (x.subtes ? 'subtes ' + teks(x.subtes) + ' · ' : '') + 'sisa ' + mm(x.sisaDetik) + '</span>' : ''}${x.impor ? '<br><span class="tanda" title="Nilai diimpor dari aplikasi sebelumnya">impor</span>' : ''}${x.ulangW ? '<br><span class="ket" style="color:#8A6110">' + teks(x.ulangW) + '</span>' : ''}${x.spk ? '<br><span class="ket" style="color:' + (x.spk.ada >= x.spk.n ? '#1F7A4D' : '#B4302B') + '">🎙 ' + (x.spk.ada ? 'Speaking ' + Number(x.spk.band).toFixed(1) : 'Speaking belum dikirim') + (x.spk.buka ? ' · dibuka kembali' : x.spk.kali ? ' · dibuka ' + x.spk.kali + '×' : '') + '</span>' : ''}</td>
+    <td>${teks(x.kelas)}</td><td>${x.ruang ? '<b>' + teks(x.ruang) + '</b>' + (x.meja ? ' <span class="ket">· ' + teks(x.meja) + '</span>' : '') : '<span class="ket">—</span>'}</td><td class="ket">${(function () { const tetap = x.perangkatTetap || '', det = (x.perangkat && x.perangkat.utama) || ''; if (tetap && det && tetap.toLowerCase() !== det.toLowerCase()) return '<b>' + teks(tetap) + '</b><br><span style="color:#B4302B" title="Perangkat yang terdeteksi berbeda dari yang ditetapkan">⚠ terdeteksi: ' + teks(det) + '</span>'; return teks(tetap || det || '—'); })()}</td><td>${badge(x.status)}${x.status === 'In Progress' ? '<br><span class="ket">' + (x.subtes ? 'subtes ' + teks(x.subtes) + ' · ' : '') + 'sisa ' + mm(x.sisaDetik) + '</span>' : ''}${x.impor ? '<br><span class="tanda" title="Nilai diimpor dari aplikasi sebelumnya">impor</span>' : ''}${x.pribadi ? '<br><span class="tanda kuning" title="Sesi personal dari guru">👤 personal' + (x.pribadi.belum ? ' · belum mulai' : '') + '</span><br><span class="ket">s.d. ' + teks(x.pribadi.sampai) + '</span>' : ''}${x.tdk ? '<br><span class="tanda merah">Tidak mengerjakan' + (x.tdk[0] === '*' ? '' : ': ' + teks(x.tdk.join(', '))) + '</span>' : ''}${x.ulangW ? '<br><span class="ket" style="color:#8A6110">' + teks(x.ulangW) + '</span>' : ''}${x.spk ? '<br><span class="ket" style="color:' + (x.spk.ada >= x.spk.n ? '#1F7A4D' : '#B4302B') + '">🎙 ' + (x.spk.ada ? 'Speaking ' + Number(x.spk.band).toFixed(1) : 'Speaking belum dikirim') + (x.spk.buka ? ' · dibuka kembali' : x.spk.kali ? ' · dibuka ' + x.spk.kali + '×' : '') + '</span>' : ''}</td>
     <td>${x.dijawab}/${d.jumlahSoal}</td><td>${x.cp}</td><td>${x.tab}</td><td>${x.mt}</td>
     <td><b style="color:${x.total ? 'var(--salah)' : 'inherit'}">${x.total}</b>${d.maks ? '/' + d.maks : ''}</td>
     <td>${x.risiko ? tandaRisiko(x.risiko) : '—'}</td>
@@ -2208,9 +2216,10 @@ async function muatPantau(diam) {
     <td style="white-space:nowrap">${x.status === 'Terminated' ? `<button class="tombol kecil" data-buka="${x.session_id}" data-nama="${teks(x.nama)}">Buka kunci</button>` : ''}
       ${d.adaEsai && x.status !== 'In Progress' ? `<button class="tombol netral kecil" data-esai="${x.session_id}">Nilai esai/speaking</button>` : ''}
       ${x.status !== 'In Progress' ? `<button class="tombol netral kecil" data-rapor="${x.session_id}">Rapor</button>` : ''}
-      ${d.adaSpkLuar && x.status === 'Submitted' ? `<button class="tombol netral kecil" data-spk="${x.session_id}" data-nama="${teks(x.nama)}" title="Siswa dapat membuka soal Speaking lagi walau sudah terkirim">🎙 Buka Speaking</button>` : ''}</td></tr>`).join('') ||
+      ${d.adaSpkLuar && x.status === 'Submitted' && !d.final ? `<button class="tombol netral kecil" data-spk="${x.session_id}" data-nama="${teks(x.nama)}" title="Siswa dapat membuka soal Speaking lagi walau sudah terkirim">🎙 Buka Speaking</button>` : ''}
+      ${!d.final ? `<button class="tombol netral kecil" data-sp="${teks(x.nisn)}" title="Buka ujian untuk siswa ini di luar jadwal">👤 Personal</button>` : ''}</td></tr>`).join('') ||
     '<tr><td colspan="15" class="ket">Belum ada siswa yang masuk.</td></tr>';
-  isiKelasPantau(); saringPantau();
+  isiKelasPantau(); saringPantau(); gambarStatusFinal();
 }
 $('pUjian').onchange = () => { aturTombolValidasi(); muatPantau().catch(e => kabar(e.message)); };
 $('btnSpkBuka').onclick = () => { if ($('pUjian').value) bukaSpeakingGuru(null); };
@@ -2224,6 +2233,7 @@ $('tabelPantau').onclick = async e => {
   if (b.dataset.esai) bukaEsai(b.dataset.esai);
   if (b.dataset.rapor) lihatRapor(b.dataset.rapor);
   if (b.dataset.spk) bukaSpeakingGuru([b.dataset.spk], b.dataset.nama);
+  if (b.dataset.sp) bukaSesiPersonal([b.dataset.sp]);
 };
 /** Buka kembali Speaking (website): sesi terkirim → siswa dapat membuka soal Speaking lagi dengan NISN & token yang sama. */
 async function bukaSpeakingGuru(ids, nama) {
@@ -3202,17 +3212,17 @@ const PERAN_TTD_KLIEN = { administrator: ['Administrator', 'Administrator'], gur
 /** Teks sertifikat & report card dalam 3 bahasa. */
 const TEKS_SERT = {
   id: { menerangkan: 'Dengan ini menerangkan bahwa', nisn: 'NISN', kelas: 'Kelas', mengikuti: (j, m, t) => `telah mengikuti <b>${j}</b>${m ? ' (' + m + ')' : ''} pada <b>${t}</b> dengan hasil sebagai berikut.`,
-    nomor: 'Nomor', dok: 'sertifikat', verif: 'Verifikasi', pindai: d => 'Pindai kode QR untuk memeriksa keaslian ' + d + ' ini.', nomorPendek: 'Nomor: ', surat: 'No. surat', validator: 'No. validasi', ttdQr: 'Ditandatangani secara elektronik', kepala: 'Kepala Sekolah',
+    nomor: 'Nomor', dok: 'sertifikat', verif: 'Verifikasi', pindai: d => 'Pindai kode QR untuk memeriksa keaslian ' + d + ' ini.', nomorPendek: 'Nomor: ', surat: 'No. surat', validator: 'No. validasi', ttdQr: 'Ditandatangani secara elektronik', tdk: 'Tidak mengerjakan', tdkKet: l => l ? 'Tidak mengerjakan: ' + l + ' (nilai 0)' : 'Tidak mengerjakan tes ini (nilai 0)', kepala: 'Kepala Sekolah',
     nip: 'NIP/NIY ', ttd: 'Tanda tangan', logo: 'Logo YKPI Al-Ittihad', maks: 'maks. ', total: 'Nilai Akhir', totalSkor: 'Skor Total', band: 'Overall Band', huruf: 'Nilai huruf ',
     tuntas: k => 'Tuntas (KKM ' + k + ')', perkiraan: ' (perkiraan)', catatan: 'Sertifikat diterbitkan sekolah berdasarkan hasil tes berbasis komputer.',
     simulasi: 'Sertifikat tes simulasi ini diterbitkan sekolah untuk latihan dan pemetaan kemampuan; bukan sertifikat resmi lembaga penyelenggara tes internasional.' },
   en: { menerangkan: 'This is to certify that', nisn: 'Student ID (NISN)', kelas: 'Class', mengikuti: (j, m, t) => `has taken the <b>${j}</b>${m ? ' (' + m + ')' : ''} on <b>${t}</b> and achieved the following results.`,
-    nomor: 'Certificate No.', dok: 'certificate', verif: 'Verification', pindai: d => 'Scan the QR code to verify the authenticity of this ' + d + '.', nomorPendek: 'No. ', surat: 'Letter No.', validator: 'Validation No.', ttdQr: 'Electronically signed', kepala: 'Principal',
+    nomor: 'Certificate No.', dok: 'certificate', verif: 'Verification', pindai: d => 'Scan the QR code to verify the authenticity of this ' + d + '.', nomorPendek: 'No. ', surat: 'Letter No.', validator: 'Validation No.', ttdQr: 'Electronically signed', tdk: 'Did not attempt', tdkKet: l => l ? 'Did not attempt: ' + l + ' (score 0)' : 'Did not attempt this test (score 0)', kepala: 'Principal',
     nip: 'Employee ID ', ttd: 'Signature', logo: 'YKPI Al-Ittihad logo', maks: 'max. ', total: 'Final Score', totalSkor: 'Total Score', band: 'Overall Band', huruf: 'Letter grade ',
     tuntas: k => 'Passed (minimum score ' + k + ')', perkiraan: ' (estimated)', catatan: 'This certificate is issued by the school based on the results of a computer-based test.',
     simulasi: 'This simulation test certificate is issued by the school for practice and proficiency mapping purposes only; it is not an official certificate of the international test provider.' },
   ar: { menerangkan: 'تشهد المدرسة بأنّ', nisn: 'الرقم الوطني للطالب (NISN)', kelas: 'الصف', mengikuti: (j, m, t) => `قد شارك في <b>${j}</b>${m ? ' (' + m + ')' : ''} بتاريخ <b>${t}</b> وحصل على النتائج الآتية.`,
-    nomor: 'رقم الشهادة', dok: 'الشهادة', verif: 'التحقق', pindai: d => 'امسح رمز QR للتحقق من صحة هذه ' + d + '.', nomorPendek: 'الرقم: ', surat: 'رقم الخطاب', validator: 'رقم التحقق', ttdQr: 'موقّع إلكترونيًا', kepala: 'مدير المدرسة',
+    nomor: 'رقم الشهادة', dok: 'الشهادة', verif: 'التحقق', pindai: d => 'امسح رمز QR للتحقق من صحة هذه ' + d + '.', nomorPendek: 'الرقم: ', surat: 'رقم الخطاب', validator: 'رقم التحقق', ttdQr: 'موقّع إلكترونيًا', tdk: 'لم يؤدِّ الاختبار', tdkKet: l => l ? 'لم يؤدِّ: ' + l + ' (الدرجة 0)' : 'لم يؤدِّ هذا الاختبار (الدرجة 0)', kepala: 'مدير المدرسة',
     nip: 'الرقم الوظيفي ', ttd: 'التوقيع', logo: 'شعار مؤسسة الاتحاد', maks: 'الحد الأقصى ', total: 'الدرجة النهائية', totalSkor: 'الدرجة الكلية', band: 'الدرجة الإجمالية', huruf: 'التقدير ',
     tuntas: k => 'ناجح (الحد الأدنى ' + k + ')', perkiraan: ' (تقديري)', catatan: 'صدرت هذه الشهادة من المدرسة بناءً على نتائج الاختبار الإلكتروني.',
     simulasi: 'هذه شهادة اختبار تجريبي صادرة عن المدرسة لأغراض التدريب وتحديد المستوى فقط، وليست شهادة رسمية من الجهة المنظمة للاختبار الدولي.' }
@@ -3312,6 +3322,7 @@ function htmlSertifikat(r, ttd, bahasa) {
   if (cefr) ket.push('CEFR ' + cefr + (!band ? T.perkiraan : '') + (CEFR_DESK[kodeCefr] && bhs === 'en' ? ' — ' + CEFR_DESK[kodeCefr] : ''));
   if (r.huruf) ket.push(T.huruf + r.huruf);
   if (r.tuntas === true) ket.push(T.tuntas(r.kkm));
+  if (r.tdk && r.tdk.length) ket.unshift(T.tdkKet(r.tdk[0] === '*' ? '' : r.tdk.map(n => namaKomp(n, bhs)).join(', ')));
   const tglTes = (bhs === 'en' ? c.tesEn : bhs === 'ar' ? c.tesAr : c.tes) || c.tes || String(r.tanggal || '').split(' ')[0];
   const rentang = k => k.maks === undefined || k.maks === null || band ? '' : `<small>${k.min !== undefined && k.min !== null ? _eRap(k.min) + ' – ' : T.maks}${_eRap(k.maks)}</small>`;
   const isi = `
@@ -3320,7 +3331,7 @@ function htmlSertifikat(r, ttd, bahasa) {
     <div class="sr-id">${T.nisn} <bdi>${_eRap(r.nisn)}</bdi> · ${T.kelas} <bdi>${_eRap(r.kelas || '-')}</bdi></div>
     <div class="sr-teks">${T.mengikuti('<bdi>' + _eRap(r.judul) + '</bdi>', bhs === 'en' || !r.mapel ? '' : '<bdi>' + _eRap(r.mapel) + '</bdi>', _eRap(tglTes))}</div>
     <div class="sr-skor">
-      ${komp.map(k => `<div class="sr-k"><span>${_eRap(namaKomp(k.nama, bhs))}</span><b>${fmt(k.nilai)}</b>${rentang(k)}</div>`).join('')}
+      ${komp.map(k => `<div class="sr-k${k.tdk ? ' sr-k-tdk' : ''}"><span>${_eRap(namaKomp(k.nama, bhs))}</span><b>${fmt(k.nilai)}</b>${k.tdk ? `<small class="sr-tdk">${_eRap(T.tdk)}</small>` : rentang(k)}</div>`).join('')}
       <div class="sr-k sr-total"><span>${_eRap(labelTotal)}</span><b>${fmt(r.nilai)}</b><small>${skalaTotal}</small></div>
     </div>
     ${ket.length ? `<div class="sr-ket">${ket.map(_eRap).join(' · ')}</div>` : ''}${band ? _htmlDeskLanskap(r) : ''}`;
@@ -3453,6 +3464,7 @@ function htmlSertifikatPortrait(r, ttd, bahasa) {
   const ov = deskOverallIelts(r.nilai) || { label: '', teks: '' };
   const tgl = c.tesEn || c.tes || String(r.tanggal || '').split(' ')[0], terbit = c.terbitEn || c.terbit;
   const sk = SKILL4.map(s => [s, _skorKomp(r, s)]);
+  const tdkS = s => !!(r.tdk && (r.tdk[0] === '*' || r.tdk.indexOf(s) >= 0));
   const cefr = String(r.cefr || '').trim();
   const baris = (a, b) => `<div class="tr-f"><span>${a}</span><b>${b}</b></div>`;
   return `<article class="sertifikat sr-portrait sr-trf" style="${_gayaLembar(c, warna)}" lang="en">
@@ -3466,13 +3478,13 @@ function htmlSertifikatPortrait(r, ttd, bahasa) {
       <div class="tr-grid">${baris('Candidate name', '<bdi>' + _eRap(r.nama) + '</bdi>')}${baris('Candidate ID (NISN)', '<bdi>' + _eRap(r.nisn) + '</bdi>')}
         ${baris('Class', _eRap(r.kelas || '-'))}${baris('Date of test', _eRap(tgl))}${baris('Test', '<bdi>' + _eRap(r.judul) + '</bdi>')}${baris('Test centre', _eRap(r.lembaga || ''))}</div></section>
     <section class="tr-blok"><h2>Test results</h2>
-      <div class="tr-skor">${sk.map(x => `<div class="tr-k"><span>${x[0]}</span><b>${x[1] === null ? '–' : _angkaRap(x[1], 1)}</b></div>`).join('')}
+      <div class="tr-skor">${sk.map(x => `<div class="tr-k${tdkS(x[0]) ? ' sr-k-tdk' : ''}"><span>${x[0]}</span><b>${x[1] === null ? '–' : _angkaRap(x[1], 1)}</b>${tdkS(x[0]) ? '<small class="sr-tdk">Did not attempt</small>' : ''}</div>`).join('')}
         <div class="tr-k tr-ov"><span>Overall Band Score</span><b>${_angkaRap(r.nilai, 1)}</b></div>
         <div class="tr-k tr-cefr"><span>CEFR Level</span><b>${_eRap(cefr.slice(0, 2) || '–')}</b></div></div>
-      <div class="tr-ovdesk"><b>${_eRap(ov.label)}</b><span>${_eRap(ov.teks)}</span></div></section>
+      <div class="tr-ovdesk"><b>${_eRap(ov.label)}</b><span>${_eRap(ov.teks)}</span></div>${r.tdk && r.tdk.length ? `<div class="tr-tdk">${_eRap(TEKS_SERT.en.tdkKet(r.tdk[0] === '*' ? '' : r.tdk.join(', ')))}</div>` : ''}</section>
     <section class="tr-blok"><h2>Skill descriptors</h2>
       <table class="tr-tabel"><thead><tr><th>Skill</th><th>Band</th><th>What the candidate can do</th></tr></thead><tbody>
-      ${sk.map(x => `<tr><td><b>${x[0]}</b></td><td class="tr-band">${x[1] === null ? '–' : _angkaRap(x[1], 1)}</td><td>${_eRap(x[1] === null ? 'Not assessed.' : deskSkillIelts(x[0], x[1]))}</td></tr>`).join('')}
+      ${sk.map(x => `<tr><td><b>${x[0]}</b></td><td class="tr-band">${x[1] === null ? '–' : _angkaRap(x[1], 1)}</td><td>${_eRap(x[1] === null ? 'Not assessed.' : tdkS(x[0]) ? 'Did not attempt this skill — band 0 recorded at finalisation.' : deskSkillIelts(x[0], x[1]))}</td></tr>`).join('')}
       </tbody></table></section>
     <section class="tr-validasi">
       <div class="tr-qr">${c.urlVerifikasi ? _qrSert(c.urlVerifikasi) : ''}<div><b>Verification</b><small>${c.urlVerifikasi ? T.pindai('report') : ''}</small>
@@ -3493,7 +3505,7 @@ function _bulatBand(x) { const f = Math.floor(x), d = x - f; return d < .25 ? f 
 /** Titik perkembangan: riwayat + tes saat ini (bila belum tercatat). */
 function titikPerkembangan(r) {
   const t = (r.riwayat || []).map(x => ({ tes: x.tes, tp: x.tp, kelas: x.kelas, jenis: x.jenis, skor: x.skor, Listening: x.l, Reading: x.r, Writing: x.w, Speaking: x.s, O: x.o }));
-  if (r.skema === 'IELTS' && isFinite(Number(r.nilai))) t.push({ tes: r.judul, tp: r.tpTes || '', kelas: r.kelas, jenis: 'IELTS Simulation (CBT)', skor: Number(r.nilai), Listening: _skorKomp(r, 'Listening'),
+  if (r.skema === 'IELTS' && isFinite(Number(r.nilai)) && !(r.tdk && r.tdk[0] === '*')) t.push({ tes: r.judul, tp: r.tpTes || '', kelas: r.kelas, jenis: 'IELTS Simulation (CBT)', skor: Number(r.nilai), Listening: _skorKomp(r, 'Listening'),
     Reading: _skorKomp(r, 'Reading'), Writing: _skorKomp(r, 'Writing'), Speaking: _skorKomp(r, 'Speaking'), O: Number(r.nilai), kini: true });
   return t;
 }
@@ -5112,7 +5124,7 @@ function saringPantau() {
   if (!belum) { $('pBelum').innerHTML = ''; return; }
   const b = belum.filter(x => !k || x.kelas === k);
   $('pBelum').innerHTML = `<details ${b.length && b.length <= 12 ? 'open' : ''}><summary>${b.length ? b.length + ' siswa kelas peserta belum masuk ujian' : '✓ Semua siswa kelas peserta sudah masuk'}</summary>
-    <div class="daftar-belum">${b.map(x => `<span>${teks(x.nama)} <small>${teks(x.kelas)}</small></span>`).join('')}</div></details>`;
+    <div class="daftar-belum">${b.map(x => `<span>${teks(x.nama)} <small>${teks(x.kelas)}</small>${x.izin ? ' <small title="Sesi personal disiapkan">👤 s.d. ' + teks(x.izin) + '</small>' : ''}${PANTAU.final ? '' : ` <button type="button" class="tautan-kecil" data-spbelum="${teks(x.nisn)}" title="Buka sesi personal">👤</button>`}</span>`).join('')}</div></details>`;
 }
 $('pKelas').onchange = saringPantau;
 async function lihatRapor(sessionId) {
@@ -7542,8 +7554,8 @@ function pesanWalasIelts(rows, o) {
    📊 REKAP IELTS SIMULATION — semua skill dalam satu bagan · Excel · pesan wali kelas
    ===================================================================== */
 const RK = { d: null, set: [], wa: {}, filter: { kelas: '', status: '', cari: '' }, pesan: {} };
-const SIMBOL_RK = { ok: '✓', belum: '✗', proses: '⏳', kunci: '🔒', kosong: '⚠' };
-const KET_RK = { ok: 'sudah', belum: 'belum mengerjakan', proses: 'sedang mengerjakan', kunci: 'sesi dikunci', kosong: 'sudah masuk, hasil belum dikirim' };
+const SIMBOL_RK = { ok: '✓', belum: '✗', proses: '⏳', kunci: '🔒', kosong: '⚠', tm: '⊘' };
+const KET_RK = { ok: 'sudah', belum: 'belum mengerjakan', proses: 'sedang mengerjakan', kunci: 'sesi dikunci', kosong: 'sudah masuk, hasil belum dikirim', tm: 'tidak mengerjakan (band 0, final)' };
 function isiPetaRekap() {
   const daftar = ujianIeltsKlien(), lama = bacaPetaRekap();
   const judul = ($('rkJudul').value || '').trim();
@@ -7654,7 +7666,7 @@ function gambarRekapIelts() {
       ${o.belum.map(v => `<td class="angka-sg ${v ? 'merah-sg' : ''}">${v}</td>`).join('')}<td class="angka-sg ${o.N ? 'merah-sg' : ''}">${o.N}</td>${S.indexOf('Writing') >= 0 ? `<td class="angka-sg">${o.rt}</td>` : ''}</tr>`; }).join('')}
     <tr class="total"><td><b>TOTAL</b></td><td></td><td class="angka-sg">${B.length}</td><td><div class="rk-tumpuk"><i class="l" style="width:${pct(lengkap, B.length)}%">${lengkap || ''}</i><i class="p" style="width:${pct(B.length - lengkap - nol, B.length)}%">${B.length - lengkap - nol || ''}</i><i class="n" style="width:${pct(nol, B.length)}%">${nol || ''}</i></div></td>
       ${S.map(s => `<td class="angka-sg">${B.filter(o => o.st[s] !== '✓').length}</td>`).join('')}<td class="angka-sg">${nol}</td>${S.indexOf('Writing') >= 0 ? `<td class="angka-sg">${retake}</td>` : ''}</tr></tbody></table></div>
-    <p class="ket rk-legenda"><i class="l"></i> lengkap ${n} skill <i class="p"></i> sebagian <i class="n"></i> belum masuk sama sekali · ✓ sudah · ✗ belum · ⏳ sedang mengerjakan · 🔒 dikunci · ⚠ masuk tetapi hasil Speaking belum dikirim</p>
+    <p class="ket rk-legenda"><i class="l"></i> lengkap ${n} skill <i class="p"></i> sebagian <i class="n"></i> belum masuk sama sekali · ✓ sudah · ✗ belum · ⏳ sedang mengerjakan · 🔒 dikunci · ⚠ masuk tetapi hasil Speaking belum dikirim · ⊘ tidak mengerjakan (band 0, sudah final)</p>
     ${menyusul.length ? `<details class="rk-susul"><summary><b>${menyusul.length}</b> siswa sudah menyusul sejak acuan ${teks(d.acuan.waktu)}</summary><ol>${menyusul.map(o => `<li>${teks(o.nama)} (${teks(o.kelas)}) — ${teks(o.skill)}</li>`).join('')}</ol></details>` : ''}
     <h4 style="margin:14px 0 6px">Daftar siswa</h4>
     <div class="grid-form rk-filter"><div><label>Kelas</label><select id="rkfKelas"><option value="">Semua kelas</option>${kelas.map(k => `<option ${k === f.kelas ? 'selected' : ''}>${teks(k)}</option>`).join('')}</select></div>
@@ -8279,15 +8291,15 @@ async function unduhLpjDocx() {
       children: dua[j] ? [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [X.foto(dua[j], 280, Math.round(280 * dua[j].h / dua[j].w))] }), keterangan(dua[j].ket)] : [par('')] })) })] }));
   }
   const berkasPar = LB.berkas.map(b => [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [X.foto(b, 520, Math.round(520 * b.h / b.w))] }), keterangan(b.ket)]).flat();
-  const hadir = H.kelas.map(k => k.k).map(k => [jdl('Kelas ' + k, 3), tabel(['No', 'NISN', 'Nama'].concat(L.dipakai.map(s => s.slice(0, 1))), L.rows.filter(r => r.kelas === k).map((r, i) => [String(i + 1), r.nisn, r.nama].concat(L.dipakai.map(s => r.s[s].k === 'ok' ? '✓' : r.s[s].k === 'proses' ? '…' : '✗'))),
+  const hadir = H.kelas.map(k => k.k).map(k => [jdl('Kelas ' + k, 3), tabel(['No', 'NISN', 'Nama'].concat(L.dipakai.map(s => s.slice(0, 1))), L.rows.filter(r => r.kelas === k).map((r, i) => [String(i + 1), r.nisn, r.nama].concat(L.dipakai.map(s => r.s[s].k === 'ok' ? '✓' : r.s[s].k === 'proses' ? '…' : r.s[s].k === 'tm' ? 'TM' : '✗'))),
     [600, 1500, 4170].concat(L.dipakai.map(() => Math.floor(2800 / L.dipakai.length))))]).flat();
-  const nilai = tabel(['No', 'Nama', 'Kelas'].concat(L.dipakai.map(s => s.slice(0, 1))).concat(['Overall', 'CEFR']), L.rows.map((r, i) => [String(i + 1), r.nama, r.kelas].concat(L.dipakai.map(s => r.s[s].k === 'ok' && r.s[s].band !== null && r.s[s].band !== undefined ? _f1(r.s[s].band) : (r.s[s].k === 'ok' ? 'menunggu' : '–'))).concat([_f1(r.overall), r.overall !== null && r.overall !== undefined ? cefrIeltsKlien(r.overall) : ''])),
+  const nilai = tabel(['No', 'Nama', 'Kelas'].concat(L.dipakai.map(s => s.slice(0, 1))).concat(['Overall', 'CEFR']), L.rows.map((r, i) => [String(i + 1), r.nama, r.kelas].concat(L.dipakai.map(s => r.s[s].k === 'ok' && r.s[s].band !== null && r.s[s].band !== undefined ? _f1(r.s[s].band) : (r.s[s].k === 'ok' ? 'menunggu' : r.s[s].k === 'tm' ? '0 (TM)' : '–'))).concat([_f1(r.overall), r.overall !== null && r.overall !== undefined ? cefrIeltsKlien(r.overall) : ''])),
     [500, 3300, 800].concat(L.dipakai.map(() => Math.floor(3000 / L.dipakai.length))).concat([800, 670]));
   const lamp = [jdl('LAMPIRAN', 1), jdl('Lampiran 1. Susunan Acara (Rundown)', 2),
     rundown.length ? tabel(['Waktu', 'Kegiatan', 'Penanggung jawab'], rundown.map(x => [x[0] || '', x[1] || '', x[2] || '']), [2200, 4670, 2200])
       : tabel(['Waktu', 'Kegiatan', 'Keterangan'], L.jadwal.flatMap(j => [[_tglId(j.mulai) + ' ' + _jamId(j.mulai), 'Pembukaan sesi ' + j.skill + ' (' + j.judul + ')', 'Token dibagikan pengawas'], [_jamId(j.selesai), 'Penutupan sesi ' + j.skill, j.terkirim + ' sesi terkirim']]), [2600, 4270, 2200]),
     jdl('Lampiran 2. Dokumentasi Foto Kegiatan', 2), ...(fotoPar.length ? fotoPar : [par('(Tempel foto persiapan, pelaksanaan, dan penutupan kegiatan di sini.)', { alignment: D.AlignmentType.CENTER })]),
-    jdl('Lampiran 3. Daftar Hadir Peserta', 2), par('Keterangan: ✓ hadir dan mengirim jawaban, … sedang/belum selesai, ✗ tidak hadir.'), ...hadir,
+    jdl('Lampiran 3. Daftar Hadir Peserta', 2), par('Keterangan: ✓ hadir dan mengirim jawaban, … sedang/belum selesai, ✗ tidak hadir, TM tidak mengerjakan (band 0 setelah finalisasi).'), ...hadir,
     jdl('Lampiran 4. Surat Izin, Proposal, dan Berkas Pendukung', 2), ...(berkasPar.length ? berkasPar : [par('(Lampirkan salinan surat izin, proposal kegiatan, dan berkas penting lainnya.)', { alignment: D.AlignmentType.CENTER })]),
     jdl('Lampiran 5. Rekap Nilai Peserta', 2), nilai,
     jdl('Lampiran 6. Metode Konversi dan Deskripsi Capaian', 2),
@@ -8323,6 +8335,109 @@ $('rkRiwayat').onclick = async () => {
   try { const r = await api('cbtRiwayat', { op: 'dariRekap', peta: bacaPetaRekap(), judul, tp: ($('rkRwTp') || {}).value || '' }, { coba: 1, batas: 300000 }); kabar(r.pesan); }
   catch (e) { kabar(e.message); }
 };
+
+/* =========================== SESI PERSONAL & FINALISASI =========================== */
+function _tglInputLokal(t) { const d = new Date(t), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; }
+function gambarStatusFinal() {
+  const d = PANTAU; if (!d || !$('pFinal')) return;
+  const f = d.final;
+  $('pFinal').innerHTML = f ? `<div class="final-banner">🔒 <b>Hasil sudah difinalisasi</b>${f.oleh ? ' oleh ' + teks(f.oleh) : ''}${f.t ? ' · ' + new Date(f.t).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : ''}${f.proses ? ' <i>(belum tuntas — klik Finalisasi lagi)</i>' : ''}.
+      Nilai terkunci: sesi tidak dapat dibuka/dikerjakan lagi dan nilai tidak dapat diubah. Siswa yang tidak mengerjakan bernilai 0 (keterangan "Tidak mengerjakan" di rapor & sertifikat).
+      ${USER && USER.role === 'Admin' ? '<button class="tombol netral kecil" id="btnBatalFinal">Batalkan finalisasi</button>' : ''}</div>` : '';
+  if ($('btnBatalFinal')) $('btnBatalFinal').onclick = () => batalFinal({ exam_id: $('pUjian').value }, () => muatPantau());
+  ['btnPribadi', 'btnSpkBuka', 'btnHitungUlang', 'btnNilaiExcel'].forEach(id => { if ($(id)) $(id).disabled = !!f; });
+  if ($('btnFinal')) $('btnFinal').textContent = f && !f.proses ? '🔒 Sudah final' : '🔒 Finalisasi hasil';
+}
+/** Dialog sesi personal: pilih siswa (sudah/belum masuk), mode, durasi, batas akhir. */
+async function bukaSesiPersonal(pilih) {
+  const d = PANTAU; if (!d || !$('pUjian').value) return kabar('Pilih ujian dulu.');
+  if (d.final) return kabar('Hasil ujian ini sudah difinalisasi. Batalkan finalisasi (admin) bila siswa perlu mengerjakan lagi.');
+  const st = { 'Submitted': 'sudah mengirim', 'Terminated': 'terkunci', 'In Progress': 'sedang mengerjakan' };
+  const daftar = d.sesi.map(x => ({ nisn: x.nisn, nama: x.nama, kelas: x.kelas, ket: (x.pribadi ? '👤 personal' + (x.pribadi.belum ? ' (belum mulai)' : '') + ' s.d. ' + x.pribadi.sampai : st[x.status] || x.status) + (x.tdk ? ' · tidak mengerjakan' : ''), pribadi: !!x.pribadi, belumMulai: !!(x.pribadi && x.pribadi.belum) }))
+    .concat((d.belum || []).map(b => ({ nisn: b.nisn, nama: b.nama, kelas: b.kelas, ket: b.izin ? '👤 izin s.d. ' + b.izin : 'belum masuk', pribadi: !!b.izin, belumMulai: !!b.izin })))
+    .sort((a, b) => String(a.kelas).localeCompare(String(b.kelas), 'id', { numeric: true }) || String(a.nama).localeCompare(String(b.nama), 'id'));
+  const set = new Set(pilih || []);
+  const kelas = [...new Set(daftar.map(o => o.kelas))].filter(Boolean);
+  const besok = new Date(); besok.setHours(besok.getHours() + 24, 0, 0, 0);
+  const sub = d.subtesNama || [];
+  const aktif = daftar.filter(o => o.belumMulai);
+  const isi = `<p class="ket">Siswa terpilih dapat mengerjakan <b>di luar jadwal</b> dengan NISN &amp; token yang sama. Waktu mulai dihitung saat siswa masuk; sesi ditutup otomatis pada batas akhir.
+      Berlaku untuk siswa yang belum masuk, sudah mengirim, atau terkunci (yang sedang mengerjakan: waktunya diperpanjang).</p>
+    <div class="grid-form">
+      <div><label>Mode</label><select id="spMode"><option value="lanjut">Lanjutkan — jawaban lama tetap</option><option value="ulang">Mulai ulang — jawaban lama dihapus saat siswa mulai</option></select></div>
+      <div><label>${sub.length ? 'Mulai dari subtes' : 'Durasi (menit)'}</label>${sub.length ? `<select id="spSub">${sub.map((n, i) => `<option value="${i}">${i + 1}. ${teks(n)}</option>`).join('')}</select><span class="ket">Durasi tiap subtes mengikuti jadwal.</span>` : `<input type="number" id="spMenit" min="5" max="600" value="${d.durasi || 60}">`}</div>
+      <div><label>Batas akhir</label><input type="datetime-local" id="spSampai" value="${_tglInputLokal(besok)}"></div>
+    </div>
+    <div class="grid-form"><div><label>Kelas</label><select id="spKelas"><option value="">Semua kelas</option>${kelas.map(k => `<option>${teks(k)}</option>`).join('')}</select></div>
+      <div><label>Cari</label><input type="text" id="spCari" placeholder="nama / NISN"></div>
+      <div><label>&nbsp;</label><label class="cek-inline"><input type="checkbox" id="spSemua"> Pilih semua yang tampil</label></div></div>
+    <div class="gulir sp-daftar" id="spDaftar"></div>
+    ${aktif.length ? `<p class="ket">${aktif.length} sesi personal belum dimulai siswa — centang lalu pilih <b>Batalkan sesi personal</b> untuk membatalkannya (status & jawaban kembali seperti semula).</p>` : ''}
+    <div class="aksi"><button type="button" class="tombol netral kecil" id="spBatal">Batalkan sesi personal terpilih</button><span class="ket" id="spJumlah"></span></div>`;
+  const gambar = () => {
+    const k = $('spKelas').value, c = $('spCari').value.trim().toLowerCase();
+    const L = daftar.filter(o => (!k || o.kelas === k) && (!c || (o.nama + ' ' + o.nisn).toLowerCase().indexOf(c) >= 0));
+    $('spDaftar').innerHTML = `<table class="sg-tabel"><thead><tr><th></th><th>Nama</th><th>Kelas</th><th>Status</th></tr></thead><tbody>${L.map(o => `<tr><td><input type="checkbox" data-spn="${teks(o.nisn)}" ${set.has(o.nisn) ? 'checked' : ''}></td>
+      <td><b>${teks(o.nama)}</b><br><span class="ket">${teks(o.nisn)}</span></td><td>${teks(o.kelas)}</td><td class="ket">${teks(o.ket)}</td></tr>`).join('') || '<tr><td colspan="4" class="ket">Tidak ada siswa.</td></tr>'}</tbody></table>`;
+    $('spJumlah').textContent = set.size + ' siswa dipilih';
+    $('spSemua').checked = L.length > 0 && L.every(o => set.has(o.nisn));
+    $('spSemua').onchange = () => { L.forEach(o => $('spSemua').checked ? set.add(o.nisn) : set.delete(o.nisn)); gambar(); };
+  };
+  await dialog({ judul: '👤 Buka sesi personal — ' + ((d.ujian && d.ujian.judul_test) || ''), isi: isi, tombol: 'Buka sesi personal', lebar: true,
+    siap: () => {
+      gambar(); $('spKelas').onchange = gambar; $('spCari').oninput = gambar;
+      $('spDaftar').onchange = e => { const t = e.target; if (t.dataset && t.dataset.spn) { t.checked ? set.add(t.dataset.spn) : set.delete(t.dataset.spn); $('spJumlah').textContent = set.size + ' siswa dipilih'; } };
+      $('spBatal').onclick = async () => {
+        if (!set.size) return pesan('mGalat', 'Pilih siswa yang sesi personalnya akan dibatalkan.');
+        try { const r = await api('cbtSesiPribadi', { op: 'batal', exam_id: $('pUjian').value, nisn: [...set] }); $('tirai').classList.add('sembunyi'); kabar(r.pesan); muatPantau(); }
+        catch (e) { pesan('mGalat', e.message); }
+      };
+    },
+    kerja: async () => {
+      if (!set.size) throw new Error('Pilih minimal satu siswa.');
+      if (!$('spSampai').value) throw new Error('Isi batas akhir.');
+      if ($('spMode').value === 'ulang' && !confirm('Mode "Mulai ulang" menghapus jawaban & nilai lama ' + set.size + ' siswa saat mereka mulai. Lanjutkan?')) throw new Error('Dibatalkan.');
+      const r = await api('cbtSesiPribadi', { op: 'buka', exam_id: $('pUjian').value, nisn: [...set], mode: $('spMode').value, sampai: $('spSampai').value,
+        menit: $('spMenit') ? Number($('spMenit').value) : undefined, subtes: $('spSub') ? Number($('spSub').value) : 0 });
+      kabar(r.pesan); muatPantau();
+    } });
+}
+/** Finalisasi: ringkasan → konfirmasi → proses (berulang otomatis bila data besar). */
+async function finalisasiHasil(sasaran, sesudah) {
+  let c;
+  try { c = await api('cbtFinal', Object.assign({ op: 'cek' }, sasaran), { coba: 2, batas: 240000 }); } catch (e) { return kabar(e.message); }
+  if (c.ujian.every(u => u.final && !u.final.proses)) return kabar('Semua jadwal sudah difinalisasi.');
+  const belum = c.ujian.reduce((a, u) => a + u.belumDinilai.length, 0);
+  const isi = `<p>Finalisasi mengakhiri seluruh tes dan <b>mengunci nilai</b>:</p>
+    <ul class="ket"><li>siswa yang masih mengerjakan (termasuk sesi personal) dikirim otomatis; sesi terkunci dinilai dengan jawaban tersimpan;</li>
+      <li>siswa yang <b>tidak mengerjakan</b> (tidak masuk, tanpa jawaban, atau skill kosong) mendapat <b>nilai/band 0</b> dan keterangan "Tidak mengerjakan" di rekap, rapor, sertifikat, riwayat, dan LPJ;</li>
+      <li>setelah final, sesi tidak dapat dibuka lagi dan nilai tidak dapat diubah (admin dapat membatalkan finalisasi).</li></ul>
+    <div class="gulir"><table class="sg-tabel"><thead><tr><th>Jadwal</th><th>Peserta</th><th>Terkirim</th><th>Mengerjakan</th><th>Terkunci</th><th>Tidak masuk → 0</th><th>Tidak mengerjakan</th><th>Belum dinilai</th><th>Status</th></tr></thead><tbody>
+    ${c.ujian.map(u => `<tr><td><b>${teks(u.judul)}</b></td><td>${u.peserta}</td><td>${u.kirim}</td><td>${u.proses}${u.personal ? ' <span class="ket">(' + u.personal + ' personal)</span>' : ''}</td><td>${u.kunci}</td>
+      <td class="${u.tanpaSesi ? 'merah-sg' : ''}">${u.tanpaSesi}</td><td>${u.tdkSemua + u.tdkSkill}${u.tdkSkill ? ' <span class="ket">(' + u.tdkSkill + ' sebagian)</span>' : ''}</td>
+      <td class="${u.belumDinilai.length ? 'merah-sg' : ''}" title="${teks(u.belumDinilai.map(b => b.nama + ' (' + b.kelas + ')').join(', '))}">${u.belumDinilai.length}</td><td>${u.final ? (u.final.proses ? 'belum tuntas' : '✓ final') : '—'}</td></tr>`).join('')}</tbody></table></div>
+    ${belum ? `<p class="pesan galat" style="display:block">${belum} siswa memiliki jawaban esai/Writing/Speaking yang belum dinilai: ${teks(c.ujian.flatMap(u => u.belumDinilai.map(b => b.nama)).slice(0, 12).join(', '))}${belum > 12 ? ', …' : ''}.</p>
+      <label class="cek-inline"><input type="checkbox" id="fnNol"> Beri nilai 0 untuk jawaban yang belum dinilai (bila tidak dicentang, nilai dulu sebelum finalisasi)</label>` : ''}
+    <label class="cek-inline" style="margin-top:8px"><input type="checkbox" id="fnYakin"> Saya yakin — nilai akan dikunci</label>`;
+  await dialog({ judul: '🔒 Finalisasi hasil', isi: isi, tombol: 'Finalisasi sekarang', lebar: true,
+    kerja: async () => {
+      if (!$('fnYakin').checked) throw new Error('Centang "Saya yakin" untuk melanjutkan.');
+      const nol = !!($('fnNol') && $('fnNol').checked);
+      let r, putaran = 0;
+      do { r = await api('cbtFinal', Object.assign({ op: 'final', nol: nol }, sasaran), { coba: 1, batas: 330000 }); putaran++; if (r.lanjut) pesan('mGalat', r.pesan + ' putaran ' + putaran, 'info'); }
+      while (r.lanjut && putaran < 12);
+      kabar(r.pesan);
+      if (sesudah) sesudah();
+    } });
+}
+async function batalFinal(sasaran, sesudah) {
+  if (!await tanya('Batalkan finalisasi?', '<p>Nilai tidak lagi terkunci: guru dapat mengubah nilai dan membuka sesi personal. Nilai 0 "tidak mengerjakan" yang sudah dibuat tetap ada sampai siswa mengerjakan ulang lewat sesi personal.</p>', 'Batalkan finalisasi')) return;
+  try { const r = await api('cbtFinal', Object.assign({ op: 'batal' }, sasaran)); kabar(r.pesan); if (sesudah) sesudah(); } catch (e) { kabar(e.message); }
+}
+$('btnPribadi').onclick = () => bukaSesiPersonal([]);
+$('btnFinal').onclick = () => { if ($('pUjian').value) finalisasiHasil({ exam_id: $('pUjian').value }, () => muatPantau()); };
+$('pBelum').addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-spbelum]'); if (b) bukaSesiPersonal([b.dataset.spbelum]); });
+$('rkFinal').onclick = () => { const peta = bacaPetaRekap(); if (!Object.keys(peta).length) return pesan('rkPesan', 'Pilih jadwal tiap skill dulu.'); finalisasiHasil({ peta: peta }, () => $('rkMuat').click()); };
 
 /* =========================== WALI KELAS =========================== */
 let WALI = null, WALI_FOTO = {}, WALI_TAB = 'siswa';
@@ -10505,4 +10620,4 @@ window.bukaTryout = async function () {
 <script>window.__berkasUtuh = true;</script>
 </body>
 </html>
-<!-- AKHIR BERKAS Guru · 1116874 -->
+<!-- AKHIR BERKAS Guru · 1131441 -->
