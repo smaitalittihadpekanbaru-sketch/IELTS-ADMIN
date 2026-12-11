@@ -44,6 +44,24 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--hijau);b
 .tabel-peta-skill{width:100%;border-collapse:collapse;margin:8px 0}.tabel-peta-skill td,.tabel-peta-skill th{padding:8px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:middle}
 .tabel-peta-skill td b{font-size:15px}.tabel-peta-skill select{width:100%}
 .sg-tabel{width:100%;border-collapse:collapse;font-size:13.5px}.sg-tabel th,.sg-tabel td{padding:6px 8px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:top}
+.rk-kartu{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.rk-kartu div{border:1px solid var(--garis);border-radius:10px;padding:8px 10px;background:#fff}
+.rk-kartu b{display:block;font-size:22px}.rk-kartu span{font-size:12px;color:#555}.rk-kartu .hijau b{color:#1F7A4D}.rk-kartu .kuning b{color:#A86400}.rk-kartu .merah b{color:#B4302B}
+.rk-skill{display:grid;gap:6px;max-width:720px}.rk-skill>div{display:grid;grid-template-columns:90px 1fr 120px;gap:8px;align-items:center;font-size:13px}
+.rk-bar{height:14px;background:#F1D4D2;border-radius:99px;overflow:hidden}.rk-bar i{display:block;height:100%;background:#2E9E6A}
+.rk-tumpuk{display:flex;height:20px;border-radius:6px;overflow:hidden;background:#eee;font-size:11px;font-weight:700;color:#fff}.rk-tumpuk i{display:flex;align-items:center;justify-content:center;font-style:normal;min-width:0}
+.rk-tumpuk .l,.rk-legenda .l{background:#2E9E6A}.rk-tumpuk .p,.rk-legenda .p{background:#E0A526}.rk-tumpuk .n,.rk-legenda .n{background:#C9473F}
+.rk-legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin:0 3px 0 8px}
+.rk-kelas tbody tr[data-rkkelas]{cursor:pointer}.rk-kelas tbody tr[data-rkkelas]:hover{background:#F4F8F6}.rk-kelas tr.pilih{background:#E5F3EC}.rk-kelas tr.total td{background:#EEF2F8;font-weight:700}
+.sg-tabel td.merah-sg{color:#B4302B}.sg-tabel td.hijau-sg{color:#1F7A4D}
+.rk-siswa td.rk-st{text-align:center;font-weight:700;white-space:nowrap}.rk-siswa td.rk-st small{display:block;font-size:11px;color:#555;font-weight:600}
+.rk-st.ok{background:#E3F4EA;color:#1F7A4D}.rk-st.belum{background:#FBE5E3;color:#B4302B}.rk-st.proses{background:#FFF4D6}.rk-st.kunci{background:#EEE}.rk-st.kosong{background:#FFF0E0;color:#A86400}
+.rk-susul{margin:8px 0;border:1px solid var(--garis);border-radius:10px;padding:8px 12px;background:#F7FBF9}
+.rk-pesan{border:1px solid var(--garis);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}.rk-pesan textarea{width:100%;font:13px/1.45 inherit;font-family:inherit}
+.rk-pesan-kepala{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}.rk-pesan-kepala b{font-size:15px}.rk-wa{margin-left:auto;display:flex;gap:6px;align-items:center}.rk-wa input{width:170px}
+.cek-baris{display:flex;flex-wrap:wrap;gap:4px 12px;padding-top:6px}.cek-inline{display:inline-flex;gap:6px;align-items:center;font-weight:600;margin-right:12px}.cek-inline input{width:auto}
+.kartu-pb{border:1px solid var(--garis);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}.kartu-pb.baru{border-left:5px solid #C9473F}
+.pb-kepala{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pb-kepala .ket{margin-left:auto}.pb-isi{white-space:pre-wrap;font-size:13.5px;line-height:1.5;margin:8px 0;background:#FAFAF7;border-radius:8px;padding:8px 10px}
+.lencana{display:inline-block;min-width:18px;padding:0 5px;border-radius:99px;background:#C9473F;color:#fff;font-size:11px;line-height:18px;text-align:center}
 .sg-tabel td.angka-sg{text-align:center;font-weight:700}.sg-tabel .kurang-sg{color:#B4302B;font-weight:600;font-size:12px}
 .chip-aksi{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--kertas-2);color:var(--tinta-2)}
 .chip-aksi.buat,.chip-aksi.perbarui{background:#DCFCE7;color:#166534}.chip-aksi.timpa{background:#FEF3C7;color:#92400E}.chip-aksi.boleh,.chip-aksi.buka{background:#DBEAFE;color:#1E40AF}
@@ -440,7 +458,7 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
     <button data-t="rekap">Rekap Nilai</button>
     <button data-t="wali" class="sembunyi" id="tabWali">Wali Kelas</button>
     <button data-t="tryout" class="sembunyi" id="tabTryout">Try Out UTBK &amp; IELTS</button>
-    <button data-t="sertifikat" id="tabSertifikat">🏅 Sertifikat</button>
+    <button data-t="sertifikat" id="tabSertifikat">🏅 Sertifikat &amp; Rekap IELTS</button>
     <button data-t="akun">Akun</button>
   </div>
   <div class="wadah">
@@ -838,7 +856,7 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
           <div style="display:flex;gap:8px;align-items:end"><div><label>Kelas</label><select id="wlKelas" style="width:auto;min-width:150px"></select></div><button class="tombol netral" id="wlMuat">Muat ulang</button></div>
         </div>
         <div class="wl-tab" id="wlTab"><button data-v="siswa" class="aktif">Data siswa & foto</button><button data-v="jadwal">Jadwal ujian kelas</button>
-          <button data-v="nilai">Nilai tervalidasi</button><button data-v="pelanggaran">Rekap pelanggaran</button><button data-v="kartu">🪪 Kartu peserta</button></div>
+          <button data-v="nilai">Nilai tervalidasi</button><button data-v="pelanggaran">Rekap pelanggaran</button><button data-v="kartu">🪪 Kartu peserta</button><button data-v="pemberitahuan">📣 Pemberitahuan</button></div>
         <div id="wlIsi"><p class="ket">Memuat…</p></div>
       </div>
     </div>
@@ -1010,7 +1028,7 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
       <div class="kartu blok" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
         <div><h3 style="margin:0">🏅 Sertifikat &amp; Report Card</h3><span class="ket">Identitas dokumen &amp; tanda tangan · sertifikat IELTS gabungan lintas-jadwal · penerbitan per ujian tunggal (lanskap A4/F4, link permanen &amp; QR verifikasi).</span></div>
       </div>
-      <div class="tab-kecil" id="sgSub" style="max-width:860px;margin:0 0 14px"><button class="aktif" data-s="identitas">1 · Identitas &amp; tanda tangan</button><button data-s="gabung">2 · IELTS lintas-jadwal</button><button data-s="tunggal">3 · Per ujian tunggal</button></div>
+      <div class="tab-kecil" id="sgSub" style="max-width:1100px;margin:0 0 14px"><button class="aktif" data-s="identitas">1 · Identitas &amp; tanda tangan</button><button data-s="gabung">2 · IELTS lintas-jadwal</button><button data-s="tunggal">3 · Per ujian tunggal</button><button data-s="rekap">4 · 📊 Rekap IELTS Simulation</button></div>
       <div id="sgIdentitas">
       <div class="kartu blok" style="max-width:860px" id="kartuSertifikat">
         <h3>Identitas dokumen &amp; tanda tangan digital</h3>
@@ -1079,6 +1097,43 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
           <h3>Set sertifikat gabungan yang sudah terbit</h3>
           <div class="aksi"><button class="tombol netral kecil" id="sgSetMuat">↻ Muat daftar</button></div>
           <div id="sgSet" class="ket">—</div>
+        </div>
+      </div>
+      <div id="sgRekap" class="sembunyi">
+        <div class="kartu blok" style="max-width:1200px">
+          <h3>📊 Rekap IELTS Simulation — semua skill dalam satu bagan</h3>
+          <p class="ket">Pilih jadwal untuk tiap skill (Listening, Reading, Writing, Speaking boleh berbeda tanggal/token), lalu <b>Muat rekap</b>. Status dicocokkan per <b>NISN</b> untuk
+            seluruh siswa aktif di kelas peserta, termasuk yang belum masuk sama sekali. Simpan sebagai <b>set</b> agar rekap berikutnya tinggal dipilih. Unduhan Excel berisi Ringkasan, sheet per kelas,
+            Writing Kurang Kata, Sudah Menyusul, Semua Siswa, Nilai Band, dan Pesan Walas.</p>
+          <div class="grid-form">
+            <div><label for="rkSet">Set rekap tersimpan</label><select id="rkSet"><option value="">— set baru —</option></select></div>
+            <div><label for="rkJudul">Nama rekap</label><input type="text" id="rkJudul" maxlength="100" value="IELTS Simulation 1"></div>
+          </div>
+          <div class="gulir"><table class="tabel-peta-skill"><thead><tr><th style="width:150px">Skill</th><th>Jadwal tes</th></tr></thead><tbody id="rkPeta"></tbody></table></div>
+          <div class="grid-form"><div><label for="rkKelas">Kelas</label><select id="rkKelas"><option value="">Semua kelas</option></select></div></div>
+          <div class="aksi">
+            <button class="tombol" id="rkMuat">🔄 Muat rekap</button>
+            <button class="tombol netral" id="rkXlsx" disabled>⬇ Unduh Excel</button>
+            <button class="tombol netral" id="rkSimpanSet">💾 Simpan set</button>
+            <button class="tombol netral" id="rkAcuan" disabled title="Simpan status saat ini; yang menyusul setelahnya tampil di daftar Sudah Menyusul">📌 Jadikan acuan</button>
+            <button class="tombol netral" id="rkHapusSet">Hapus set</button>
+          </div>
+          <div class="pesan" id="rkPesan"></div>
+          <div id="rkHasil"></div>
+        </div>
+        <div class="kartu blok" style="max-width:1200px" id="rkWalasKartu" hidden>
+          <h3>📣 Pemberitahuan ke wali kelas</h3>
+          <p class="ket">Pesan otomatis per kelas berisi siswa yang belum mengerjakan (dan Writing yang boleh retake). Teks dapat diedit sebelum dikirim. <b>💬 WhatsApp</b> membuka chat
+            (langsung ke nomor walas bila sudah disimpan); <b>📣 Kirim ke menu Wali Kelas</b> menyimpan pemberitahuan yang tampil di akun wali kelas (tab Wali Kelas → 📣 Pemberitahuan).</p>
+          <div class="grid-form">
+            <div><label>Skill yang dilaporkan</label><div id="rkpSkill" class="cek-baris"></div></div>
+            <div><label for="rkpBatas">Batas waktu (opsional)</label><input type="text" id="rkpBatas" maxlength="80" placeholder="mis. Sabtu, 13 Desember 2026 pukul 15.00 WIB"></div>
+            <div><label for="rkpPengirim">Pengirim</label><input type="text" id="rkpPengirim" maxlength="100"></div>
+            <div><label>&nbsp;</label><label class="cek-inline"><input type="checkbox" id="rkpRetake" checked> Sertakan Writing boleh retake</label>
+              <label class="cek-inline"><input type="checkbox" id="rkpHanya" checked> Hanya kelas yang perlu diingatkan</label></div>
+          </div>
+          <div class="aksi"><button class="tombol" data-rkp="semua">📣 Kirim semua ke menu Wali Kelas</button></div>
+          <div id="rkpDaftar"></div>
         </div>
       </div>
       <div id="sgTunggal" class="sembunyi">
@@ -3991,6 +4046,7 @@ const PUSTAKA = {
   vfs: ['https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js', 'https://unpkg.com/pdfmake@0.2.10/build/vfs_fonts.js'],
   mammoth: ['https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js', 'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js', 'https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js'],
   jszip: ['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js', 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js', 'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'],
+  exceljs: ['https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js', 'https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js'],
   xlsx: ['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', 'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js']
 };
 async function muatPustaka(nama, cek) {
@@ -5152,8 +5208,9 @@ async function bukaSertifikat() {
 $('sgSub').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   $('sgSub').querySelectorAll('button').forEach(x => x.classList.toggle('aktif', x === b));
-  ['identitas', 'gabung', 'tunggal'].forEach(k => $('sg' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('sembunyi', b.dataset.s !== k));
+  ['identitas', 'gabung', 'tunggal', 'rekap'].forEach(k => $('sg' + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle('sembunyi', b.dataset.s !== k));
   if (b.dataset.s === 'gabung' && $('sgSet').textContent === '—') muatSetGabung();
+  if (b.dataset.s === 'rekap') bukaRekapIelts();
 };
 /** Tabel Skill → dropdown jadwal sumber (pilihan otomatis: judul/jadwal yang memuat nama skill). */
 function isiPetaSkill() {
@@ -6885,6 +6942,471 @@ async function daftarUjianSemester() {
   } catch (e) { $('psmUjian').innerHTML = '<span class="ket">' + teks(e.message) + '</span>'; }
 }
 
+/** Buku Excel rekap IELTS Simulation (format: Ringkasan · sheet per kelas · Writing Kurang Kata · Sudah Menyusul · Semua Siswa · Nilai Band · Pesan Walas).
+ *  d = { judul, sekolah, waktuTeks, sumberTeks, dipakai:[skill], minKata:{1,2}, rows:[{no?,nisn,nama,kelas,st:{skill:'✓'|'✗'},catatan,w:{t1,t2,kurang,retake},band:{skill},overall}],
+ *        menyusul:[{nama,kelas,skill}], pesan:[{kelas,walas,wa,belum,isi}], catatan:[teks] } */
+function bukuRekapIelts(ExcelJS, d) {
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'CBT SMAIT Al-Ittihad'; wb.created = new Date();
+  const F = 'Arial', BIRU = 'FF1F4E78', ABU = 'FF595959', MUDA = 'FFD9E1F2';
+  const S = d.dipakai, n = S.length, adaW = S.indexOf('Writing') >= 0;
+  const kol = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };   // 0 → A
+  const q = nm => "'" + String(nm).replace(/'/g, "''") + "'";
+  const garis = { top: { style: 'thin', color: { argb: 'FFBFBFBF' } }, left: { style: 'thin', color: { argb: 'FFBFBFBF' } }, bottom: { style: 'thin', color: { argb: 'FFBFBFBF' } }, right: { style: 'thin', color: { argb: 'FFBFBFBF' } } };
+  const judul = (ws, r, t, lebar, sz, warna, b) => { ws.mergeCells(r, 1, r, lebar); const c = ws.getCell(r, 1); c.value = t; c.font = { name: F, size: sz, bold: !!b, color: { argb: warna } }; c.alignment = { vertical: 'middle', wrapText: r === 3 }; };
+  const kepala = (ws, r, isi) => { isi.forEach((t, i) => { const c = ws.getCell(r, i + 1); c.value = t; c.font = { name: F, size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+    c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: BIRU } }; c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }; c.border = garis; }); ws.getRow(r).height = 32; };
+  const sel = (ws, r, c, v, o) => { const x = ws.getCell(r, c); x.value = v; x.font = Object.assign({ name: F, size: 10 }, (o && o.font) || {}); x.border = garis;
+    x.alignment = Object.assign({ horizontal: 'center', vertical: 'middle' }, (o && o.al) || {}); if (o && o.fill) x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: o.fill } }; if (o && o.fmt) x.numFmt = o.fmt; return x; };
+  const fml = (f, hasil) => ({ formula: f, result: hasil });
+  const cfCentang = (ws, ref) => ws.addConditionalFormatting({ ref: ref, rules: [
+    { type: 'cellIs', operator: 'equal', formulae: ['"✓"'], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: 'FFC6EFCE' } }, font: { color: { argb: 'FF006100' } } } },
+    { type: 'cellIs', operator: 'equal', formulae: ['"✗"'], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: 'FFFFC7CE' } }, font: { color: { argb: 'FF9C0006' } } } }] });
+  const cfStatus = (ws, ref) => ws.addConditionalFormatting({ ref: ref, rules: [
+    { type: 'cellIs', operator: 'equal', formulae: ['"Lengkap"'], style: { font: { color: { argb: 'FF006100' }, bold: true } } },
+    { type: 'cellIs', operator: 'equal', formulae: ['"Belum lengkap"'], style: { font: { color: { argb: 'FF9C0006' } } } }] });
+  const belumTeks = st => { const b = S.filter(s => st[s] !== '✓'); return b.length ? b.join(', ') : '-'; };
+  const fBelum = (r, c0) => 'IF(COUNTIF(' + kol(c0) + r + ':' + kol(c0 + n - 1) + r + ',"✗")=0,"-",SUBSTITUTE(TRIM(' + S.map((s, i) => 'IF(' + kol(c0 + i) + r + '="✗","' + s + ' ","")').join('&') + ')," ",", "))';
+  const tahap = d.waktuTeks ? ' · Data per ' + d.waktuTeks : '';
+  const kelasList = []; d.rows.forEach(r => { if (kelasList.indexOf(r.kelas) < 0) kelasList.push(r.kelas); });
+  const namaSheet = {}, dipakaiNama = { 'Ringkasan': 1, 'Writing Kurang Kata': 1, 'Sudah Menyusul': 1, 'Semua Siswa': 1, 'Nilai Band': 1, 'Pesan Walas': 1 };
+  kelasList.forEach(k => { let nm = String(k || 'Tanpa kelas').replace(/[\\\/\?\*\[\]:]/g, '-').slice(0, 31), i = 2; while (dipakaiNama[nm]) nm = nm.slice(0, 28) + ' ' + (i++); dipakaiNama[nm] = 1; namaSheet[k] = nm; });
+  const halaman = { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.2, footer: 0.2 } };
+  const ringkas = wb.addWorksheet('Ringkasan', { views: [{ state: 'frozen', ySplit: 4, showGridLines: false }], pageSetup: Object.assign({}, halaman) });
+  // ---------- sheet per kelas ----------
+  const C0 = 3, cSel = C0 + n, cBelum = cSel + 1, cStatus = cSel + 2, cCat = cSel + 3, cNisn = cSel + 4, lebarK = cNisn;
+  const lokasi = {};     // nisn/nama → {sheet,row}
+  const infoKelas = {};
+  kelasList.forEach(k => {
+    const nm = namaSheet[k], ws = wb.addWorksheet(nm, { views: [{ state: 'frozen', xSplit: 2, ySplit: 5, showGridLines: false }],
+      pageSetup: Object.assign({}, halaman, { printTitlesRow: '5:5' }) });
+    judul(ws, 1, 'REKAP ' + String(d.judul || 'IELTS SIMULATION').toUpperCase() + ' — KELAS ' + k, lebarK, 14, BIRU, true); ws.getRow(1).height = 22;
+    judul(ws, 2, (d.sekolah || 'SMAIT Al-Ittihad Pekanbaru') + ' · Seluruh siswa kelas ' + k + tahap, lebarK, 10, ABU);
+    judul(ws, 3, 'Keterangan: ✓ = sudah mengerjakan   ✗ = belum mengerjakan.  Dicocokkan per NISN dari data CBT. Ubah lewat dropdown bila siswa menyusul; rekap ikut ter-update.', lebarK, 9, ABU);
+    kepala(ws, 5, ['No', 'Nama Siswa'].concat(S).concat(['Section Selesai\n(dari ' + n + ')', 'Section Belum Dikerjakan', 'Status', 'Catatan', 'NISN']));
+    const rs = d.rows.filter(r => r.kelas === k);
+    rs.forEach((o, i) => {
+      const r = 6 + i, sel_ = S.filter(s => o.st[s] === '✓').length;
+      sel(ws, r, 1, i + 1); sel(ws, r, 2, o.nama, { al: { horizontal: 'left' } });
+      S.forEach((s, j) => sel(ws, r, C0 + j, o.st[s] === '✓' ? '✓' : '✗'));
+      sel(ws, r, cSel, fml('COUNTIF(' + kol(C0 - 1) + r + ':' + kol(C0 + n - 2) + r + ',"✓")', sel_));
+      sel(ws, r, cBelum, fml(fBelum(r, C0 - 1), belumTeks(o.st)), { al: { horizontal: 'left' } });
+      sel(ws, r, cStatus, fml('IF(' + kol(cSel - 1) + r + '=' + n + ',"Lengkap","Belum lengkap")', sel_ === n ? 'Lengkap' : 'Belum lengkap'));
+      sel(ws, r, cCat, o.catatan || null, { al: { horizontal: 'left', wrapText: true } });
+      sel(ws, r, cNisn, o.nisn ? String(o.nisn) : null, { font: { color: { argb: ABU } } });
+      lokasi[o.nisn || ('#' + o.kelas + '|' + o.nama)] = { sheet: nm, row: r };
+    });
+    const akhir = 5 + Math.max(rs.length, 1), rT = akhir + 1;
+    if (rs.length) {
+      ws.dataValidations.add(kol(C0 - 1) + '6:' + kol(C0 + n - 2) + akhir, { type: 'list', allowBlank: false, formulae: ['"✓,✗"'], showErrorMessage: true, errorTitle: 'Isi ✓ atau ✗', error: 'Pilih ✓ (sudah) atau ✗ (belum).' });
+      cfCentang(ws, kol(C0 - 1) + '6:' + kol(C0 + n - 2) + akhir); cfStatus(ws, kol(cStatus - 1) + '6:' + kol(cStatus - 1) + akhir);
+    }
+    ws.mergeCells(rT, 1, rT, 2);
+    sel(ws, rT, 1, 'Jumlah belum mengerjakan (✗)', { font: { bold: true }, fill: MUDA, al: { horizontal: 'right' } });
+    const lengkap = rs.filter(o => S.every(s => o.st[s] === '✓')).length;
+    S.forEach((s, j) => sel(ws, rT, C0 + j, fml('COUNTIF(' + kol(C0 + j - 1) + '6:' + kol(C0 + j - 1) + akhir + ',"✗")', rs.filter(o => o.st[s] !== '✓').length), { font: { bold: true }, fill: MUDA }));
+    sel(ws, rT, cSel, fml('COUNTIF(' + kol(cSel - 1) + '6:' + kol(cSel - 1) + akhir + ',' + n + ')', lengkap), { font: { bold: true }, fill: MUDA });
+    sel(ws, rT, cBelum, '← siswa lengkap', { font: { bold: true }, fill: MUDA, al: { horizontal: 'left' } });
+    sel(ws, rT, cStatus, fml('COUNTIF(' + kol(cStatus - 1) + '6:' + kol(cStatus - 1) + akhir + ',"Belum lengkap")&" belum lengkap"', (rs.length - lengkap) + ' belum lengkap'), { font: { bold: true }, fill: MUDA });
+    sel(ws, rT, cCat, null, { fill: MUDA }); sel(ws, rT, cNisn, null, { fill: MUDA });
+    ws.columns.forEach((c, i) => c.width = i === 0 ? 5 : i === 1 ? 38 : i < cSel - 1 ? 10 : i === cSel - 1 ? 11 : i === cBelum - 1 ? 34 : i === cStatus - 1 ? 17 : i === cCat - 1 ? 46 : 14);
+    infoKelas[k] = { nm: nm, akhir: akhir, rs: rs, lengkap: lengkap };
+  });
+  // ---------- Writing kurang kata ----------
+  const wkk = adaW ? d.rows.filter(o => o.w && o.w.kurang) : [];
+  let wsW = null, akhirW = 5;
+  if (adaW) {
+    wsW = wb.addWorksheet('Writing Kurang Kata', { views: [{ state: 'frozen', xSplit: 2, ySplit: 5, showGridLines: false }], pageSetup: Object.assign({}, halaman, { printTitlesRow: '5:5' }) });
+    judul(wsW, 1, 'WRITING — SISWA YANG BOLEH RETAKE', 7, 14, BIRU, true); wsW.getRow(1).height = 22;
+    judul(wsW, 2, 'Sudah mengerjakan Writing, tetapi jumlah katanya di bawah ketentuan' + tahap, 7, 10, ABU);
+    const c3 = (c, v, o) => { const x = wsW.getCell(3, c); x.value = v; x.font = { name: F, size: 10, bold: !!(o && o.b) }; if (o && o.kuning) { x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFF00' } }; x.border = garis; } x.alignment = { horizontal: (o && o.al) || 'left' }; };
+    c3(1, 'Batas minimal kata:', { b: true }); c3(3, 'Task 1', { al: 'right' }); c3(4, (d.minKata || {})[1] || 100, { b: true, kuning: true, al: 'center' });
+    c3(5, 'Task 2', { al: 'right' }); c3(6, (d.minKata || {})[2] || 150, { b: true, kuning: true, al: 'center' });
+    judul(wsW, 4, 'Batas sesuai ketentuan pengumuman English Team (sel kuning bisa diubah). Retake Writing hanya 1× (percobaan ke-2 final).', 7, 9, ABU);
+    kepala(wsW, 5, ['No', 'Nama Siswa', 'Kelas', 'Kata Task 1', 'Kata Task 2', 'Keterangan', 'Status Retake']);
+    let kLalu = null, zebra = false;
+    wkk.forEach((o, i) => {
+      const r = 6 + i; if (o.kelas !== kLalu) { zebra = !zebra; kLalu = o.kelas; }
+      const fill = zebra ? null : 'FFF2F2F2', t1 = o.w.t1 === null || o.w.t1 === undefined ? 0 : o.w.t1, t2 = o.w.t2 === null || o.w.t2 === undefined ? 0 : o.w.t2;
+      const m1 = (d.minKata || {})[1] || 100, m2 = (d.minKata || {})[2] || 150;
+      const ket = t1 === 0 && t2 === 0 ? 'Belum menulis' : t1 < m1 && t2 < m2 ? 'Task 1 & Task 2 kurang' : t1 < m1 ? 'Task 1 kurang' : t2 < m2 ? 'Task 2 kurang' : 'Memenuhi';
+      sel(wsW, r, 1, i + 1, { fill }); sel(wsW, r, 2, o.nama, { fill, al: { horizontal: 'left' } }); sel(wsW, r, 3, o.kelas, { fill });
+      sel(wsW, r, 4, t1, { fill }); sel(wsW, r, 5, t2, { fill });
+      sel(wsW, r, 6, fml('IF(AND(D' + r + '=0,E' + r + '=0),"Belum menulis",IF(AND(D' + r + '<$D$3,E' + r + '<$F$3),"Task 1 & Task 2 kurang",IF(D' + r + '<$D$3,"Task 1 kurang",IF(E' + r + '<$F$3,"Task 2 kurang","Memenuhi"))))', ket), { fill, al: { horizontal: 'left' } });
+      sel(wsW, r, 7, o.w.retakeTeks || 'Boleh retake 1×', { fill, al: { horizontal: 'left' } });
+    });
+    akhirW = 5 + Math.max(wkk.length, 1);
+    wsW.autoFilter = { from: 'A5', to: 'G' + akhirW };
+    [5, 38, 8, 11, 11, 24, 22].forEach((w, i) => wsW.getColumn(i + 1).width = w);
+  }
+  // ---------- Ringkasan (formula ke sheet kelas) ----------
+  const kolR = ['No', 'Kelas', 'Jumlah Siswa', 'Sudah Lengkap', 'Belum Lengkap'].concat(S.map(s => 'Belum ' + s)).concat(['Belum Masuk Sama Sekali']).concat(adaW ? ['Writing Kurang Kata (boleh Retake)'] : []);
+  judul(ringkas, 1, 'RINGKASAN ' + String(d.judul || 'IELTS SIMULATION').toUpperCase(), kolR.length, 14, BIRU, true); ringkas.getRow(1).height = 22;
+  judul(ringkas, 2, (d.sekolah || 'SMAIT Al-Ittihad Pekanbaru') + tahap + ' · Angka otomatis dari sheet per kelas', kolR.length, 10, ABU);
+  kepala(ringkas, 4, kolR); ringkas.getRow(4).height = 44;
+  const tot = kolR.map(() => 0);
+  kelasList.forEach((k, i) => {
+    const r = 5 + i, I = infoKelas[k], sh = q(I.nm), a = I.akhir, rs = I.rs;
+    const nilai = [i + 1, k];
+    const tulis = (c, f, v) => { sel(ringkas, r, c, f ? fml(f, v) : v); if (c > 2) tot[c - 1] += v; };
+    sel(ringkas, r, 1, i + 1); sel(ringkas, r, 2, k);
+    tulis(3, 'COUNTA(' + sh + '!B6:B' + a + ')', rs.length);
+    tulis(4, 'COUNTIF(' + sh + '!' + kol(cSel - 1) + '6:' + kol(cSel - 1) + a + ',' + n + ')', I.lengkap);
+    tulis(5, 'COUNTIF(' + sh + '!' + kol(cSel - 1) + '6:' + kol(cSel - 1) + a + ',"<' + n + '")', rs.length - I.lengkap);
+    S.forEach((s, j) => tulis(6 + j, 'COUNTIF(' + sh + '!' + kol(C0 + j - 1) + '6:' + kol(C0 + j - 1) + a + ',"✗")', rs.filter(o => o.st[s] !== '✓').length));
+    tulis(6 + n, 'COUNTIF(' + sh + '!' + kol(cSel - 1) + '6:' + kol(cSel - 1) + a + ',0)', rs.filter(o => S.every(s => o.st[s] !== '✓')).length);
+    if (adaW) tulis(7 + n, 'COUNTIFS(\'Writing Kurang Kata\'!$C$6:$C$' + akhirW + ',B' + r + ',\'Writing Kurang Kata\'!$G$6:$G$' + akhirW + ',"Boleh*")',
+      wkk.filter(o => o.kelas === k && /^Boleh/.test(o.w.retakeTeks || 'Boleh')).length);
+    void nilai;
+  });
+  const rTot = 5 + kelasList.length;
+  sel(ringkas, rTot, 1, null, { fill: MUDA }); sel(ringkas, rTot, 2, 'TOTAL', { font: { bold: true }, fill: MUDA });
+  for (let c = 3; c <= kolR.length; c++) sel(ringkas, rTot, c, fml('SUM(' + kol(c - 1) + '5:' + kol(c - 1) + (rTot - 1) + ')', tot[c - 1]), { font: { bold: true }, fill: MUDA });
+  const catatan = (d.catatan || []).slice();
+  let rc = rTot + 2;
+  if (catatan.length) { const c = ringkas.getCell(rc, 1); c.value = 'Catatan:'; c.font = { name: F, size: 10, bold: true }; rc++;
+    catatan.forEach(t => { ringkas.mergeCells(rc, 1, rc, kolR.length); const x = ringkas.getCell(rc, 1); x.value = '• ' + t; x.font = { name: F, size: 9, color: { argb: 'FF404040' } }; x.alignment = { wrapText: true, vertical: 'top' }; ringkas.getRow(rc).height = 24; rc++; }); }
+  ringkas.columns.forEach((c, i) => c.width = i === 0 ? 5 : i === 1 ? 9 : i === kolR.length - 1 && adaW ? 15 : i === 5 + n ? 13 : 11);
+  // ---------- Sudah menyusul ----------
+  if (d.menyusul && d.menyusul.length) {
+    const ws = wb.addWorksheet('Sudah Menyusul', { views: [{ showGridLines: false }], pageSetup: Object.assign({}, halaman, { printTitlesRow: '4:4' }) });
+    judul(ws, 1, 'PERUBAHAN SEJAK REKAP ACUAN' + (d.acuanTeks ? ' (' + d.acuanTeks + ')' : ''), 4, 14, BIRU, true); ws.getRow(1).height = 22;
+    judul(ws, 2, 'Siswa yang sebelumnya tercatat belum mengerjakan, tetapi sekarang sudah ada datanya', 4, 10, ABU);
+    kepala(ws, 4, ['No', 'Nama Siswa', 'Kelas', 'Section yang Sudah Disusul']);
+    d.menyusul.forEach((o, i) => { sel(ws, 5 + i, 1, i + 1); sel(ws, 5 + i, 2, o.nama, { al: { horizontal: 'left' } }); sel(ws, 5 + i, 3, o.kelas); sel(ws, 5 + i, 4, o.skill, { al: { horizontal: 'left' } }); });
+    [5, 38, 8, 34].forEach((w, i) => ws.getColumn(i + 1).width = w);
+  }
+  // ---------- Semua siswa (terhubung ke sheet kelas) ----------
+  const wsA = wb.addWorksheet('Semua Siswa', { views: [{ state: 'frozen', xSplit: 3, ySplit: 4, showGridLines: false }], pageSetup: Object.assign({}, halaman, { printTitlesRow: '4:4' }) });
+  const lebarA = 7 + n;
+  judul(wsA, 1, 'REKAP ' + String(d.judul || 'IELTS SIMULATION').toUpperCase() + ' — SEMUA SISWA', lebarA, 14, BIRU, true); wsA.getRow(1).height = 22;
+  judul(wsA, 2, 'Gabungan sheet per kelas (terhubung otomatis). Gunakan filter untuk menyaring per kelas, section, atau status.', lebarA, 10, ABU);
+  kepala(wsA, 4, ['No', 'Nama Siswa', 'Kelas'].concat(S).concat(['Section Selesai\n(dari ' + n + ')', 'Section Belum Dikerjakan', 'Status', 'Catatan']));
+  let rA = 5;
+  kelasList.forEach(k => infoKelas[k].rs.forEach(o => {
+    const L = lokasi[o.nisn || ('#' + o.kelas + '|' + o.nama)], sh = q(L.sheet), sel_ = S.filter(s => o.st[s] === '✓').length;
+    sel(wsA, rA, 1, rA - 4); sel(wsA, rA, 2, fml(sh + '!B' + L.row, o.nama), { al: { horizontal: 'left' } }); sel(wsA, rA, 3, o.kelas);
+    S.forEach((s, j) => sel(wsA, rA, 4 + j, fml(sh + '!' + kol(C0 + j - 1) + L.row, o.st[s] === '✓' ? '✓' : '✗')));
+    sel(wsA, rA, 4 + n, fml('COUNTIF(D' + rA + ':' + kol(2 + n) + rA + ',"✓")', sel_));
+    sel(wsA, rA, 5 + n, fml(fBelum(rA, 3), belumTeks(o.st)), { al: { horizontal: 'left' } });
+    sel(wsA, rA, 6 + n, fml('IF(' + kol(3 + n) + rA + '=' + n + ',"Lengkap","Belum lengkap")', sel_ === n ? 'Lengkap' : 'Belum lengkap'));
+    sel(wsA, rA, 7 + n, fml('IF(' + sh + '!' + kol(cCat - 1) + L.row + '="","",' + sh + '!' + kol(cCat - 1) + L.row + ')', o.catatan || ''), { al: { horizontal: 'left', wrapText: true } });
+    rA++;
+  }));
+  if (rA > 5) { cfCentang(wsA, 'D5:' + kol(2 + n) + (rA - 1)); cfStatus(wsA, kol(5 + n) + '5:' + kol(5 + n) + (rA - 1)); }
+  wsA.autoFilter = { from: 'A4', to: kol(lebarA - 1) + Math.max(rA - 1, 4) };
+  wsA.columns.forEach((c, i) => c.width = i === 0 ? 5 : i === 1 ? 38 : i === 2 ? 8 : i < 3 + n ? 10 : i === 3 + n ? 11 : i === 4 + n ? 34 : i === 5 + n ? 17 : 46);
+  // ---------- Nilai band ----------
+  if (d.rows.some(o => o.band && S.some(s => o.band[s] !== null && o.band[s] !== undefined && o.band[s] !== ''))) {
+    const ws = wb.addWorksheet('Nilai Band', { views: [{ state: 'frozen', xSplit: 4, ySplit: 4, showGridLines: false }], pageSetup: Object.assign({}, halaman, { printTitlesRow: '4:4' }) });
+    judul(ws, 1, 'NILAI BAND ' + String(d.judul || 'IELTS SIMULATION').toUpperCase(), 5 + n, 14, BIRU, true); ws.getRow(1).height = 22;
+    judul(ws, 2, 'Band per skill dari CBT (kosong = belum mengerjakan / menunggu penilaian guru). Overall = rata-rata skill, dibulatkan ke 0,5 terdekat.', 5 + n, 10, ABU);
+    kepala(ws, 4, ['No', 'NISN', 'Nama Siswa', 'Kelas'].concat(S).concat(['Overall']));
+    d.rows.forEach((o, i) => { const r = 5 + i; sel(ws, r, 1, i + 1); sel(ws, r, 2, o.nisn ? String(o.nisn) : ''); sel(ws, r, 3, o.nama, { al: { horizontal: 'left' } }); sel(ws, r, 4, o.kelas);
+      S.forEach((s, j) => { const v = o.band ? o.band[s] : null; sel(ws, r, 5 + j, v === null || v === undefined || v === '' ? null : Number(v), { fmt: '0.0' }); });
+      sel(ws, r, 5 + n, o.overall === null || o.overall === undefined ? null : Number(o.overall), { fmt: '0.0', font: { bold: true } }); });
+    ws.autoFilter = { from: 'A4', to: kol(4 + n) + (4 + Math.max(d.rows.length, 1)) };
+    [5, 14, 38, 8].concat(S.map(() => 10)).concat([10]).forEach((w, i) => ws.getColumn(i + 1).width = w);
+  }
+  // ---------- Pesan walas ----------
+  if (d.pesan && d.pesan.length) {
+    const ws = wb.addWorksheet('Pesan Walas', { views: [{ state: 'frozen', ySplit: 4, showGridLines: false }], pageSetup: Object.assign({}, halaman, { printTitlesRow: '4:4' }) });
+    judul(ws, 1, 'PESAN PEMBERITAHUAN KE WALI KELAS', 6, 14, BIRU, true); ws.getRow(1).height = 22;
+    judul(ws, 2, 'Salin kolom Pesan ke WhatsApp wali kelas, atau kirim langsung dari CBT (tab Sertifikat → Rekap IELTS Simulation).', 6, 10, ABU);
+    kepala(ws, 4, ['No', 'Kelas', 'Wali Kelas', 'No. WhatsApp', 'Belum Lengkap', 'Pesan']);
+    d.pesan.forEach((p, i) => { const r = 5 + i; sel(ws, r, 1, i + 1); sel(ws, r, 2, p.kelas); sel(ws, r, 3, p.walas || '-', { al: { horizontal: 'left', wrapText: true } });
+      sel(ws, r, 4, p.wa ? '+' + p.wa : '-'); sel(ws, r, 5, p.belum); sel(ws, r, 6, p.isi, { al: { horizontal: 'left', vertical: 'top', wrapText: true } });
+      ws.getRow(r).height = Math.min(409, 13 * (String(p.isi).split('\n').reduce((a, l) => a + Math.max(1, Math.ceil(l.length / 95)), 0) + 1)); });
+    [5, 8, 24, 16, 10, 100].forEach((w, i) => ws.getColumn(i + 1).width = w);
+  }
+  return wb;
+}
+
+/** Teks pesan WhatsApp/pemberitahuan untuk wali kelas: siswa yang belum mengerjakan skill tertentu (+ Writing kurang kata).
+ *  rows: [{nama, st:{skill:'✓'|'✗'}, w:{kurang, t1, t2, retakeTeks}}] satu kelas; o: {judul, kelas, walas, waktu, skill:[…], dipakai:[…], retake, batas, pengirim, minKata} */
+function pesanWalasIelts(rows, o) {
+  const sk = (o.skill && o.skill.length ? o.skill : o.dipakai);
+  const belum = rows.filter(r => sk.some(s => r.st[s] !== '✓'));
+  const lengkap = rows.filter(r => o.dipakai.every(s => r.st[s] === '✓')).length;
+  const retake = o.retake !== false ? rows.filter(r => r.w && r.w.kurang && /^Boleh/.test(r.w.retakeTeks || 'Boleh')) : [];
+  const wali = (o.walas || []).filter(Boolean);
+  const L = [];
+  L.push('Assalamu\'alaikum warahmatullahi wabarakatuh.');
+  const sapa = nm => /^(ustadz|ustazah|ustadzah|ust\.|bapak|ibu)\b/i.test(String(nm).trim()) ? String(nm).trim() : 'Ustadz/Ustadzah ' + String(nm).trim();
+  L.push('Yth. ' + (wali.length ? wali.map(sapa).join(' / ') + ', ' : 'Ustadz/Ustadzah ') + 'Wali Kelas ' + o.kelas);
+  L.push('');
+  L.push('Berikut rekap *' + (o.judul || 'IELTS Simulation') + '* kelas *' + o.kelas + '*' + (o.waktu ? ' (data per ' + o.waktu + ')' : '') + ':');
+  L.push('✅ Sudah lengkap ' + o.dipakai.length + ' skill: *' + lengkap + '* dari ' + rows.length + ' siswa');
+  L.push('⚠️ Belum mengerjakan ' + (sk.length === o.dipakai.length ? 'salah satu skill' : sk.join('/')) + ': *' + belum.length + '* siswa');
+  if (belum.length) {
+    L.push('');
+    L.push('*Siswa yang belum mengerjakan:*');
+    belum.forEach((r, i) => { const b = sk.filter(s => r.st[s] !== '✓'), nol = o.dipakai.every(s => r.st[s] !== '✓');
+      L.push((i + 1) + '. ' + r.nama + ' — ' + b.join(', ') + (nol ? ' _(belum masuk sama sekali)_' : '')); });
+  }
+  if (retake.length) {
+    const m = o.minKata || { 1: 100, 2: 150 };
+    L.push('');
+    L.push('*Writing kurang kata — boleh Retake 1×* (Task 1 min. ' + m[1] + ' kata, Task 2 min. ' + m[2] + ' kata):');
+    retake.forEach((r, i) => L.push((i + 1) + '. ' + r.nama + ' (T1 ' + (r.w.t1 || 0) + ', T2 ' + (r.w.t2 || 0) + ' kata)'));
+  }
+  L.push('');
+  if (belum.length || retake.length)
+    L.push('Mohon bantuan Ustadz/Ustadzah untuk mengingatkan ananda agar segera menyelesaikan' + (o.batas ? ' paling lambat *' + o.batas + '*' : '') +
+      '. Siswa masuk dengan NISN dan token yang sama' + (retake.length ? '; untuk Retake Writing, tombol mengulang muncul di layar hasil' : '') + '.');
+  else L.push('Alhamdulillah, seluruh siswa kelas ' + o.kelas + ' sudah menyelesaikan semua skill.');
+  L.push('Jazaakumullahu khairan.');
+  if (o.pengirim) { L.push(''); L.push(o.pengirim); }
+  return { isi: L.join('\n'), belum: belum.length, retake: retake.length, total: rows.length };
+}
+
+/* =====================================================================
+   📊 REKAP IELTS SIMULATION — semua skill dalam satu bagan · Excel · pesan wali kelas
+   ===================================================================== */
+const RK = { d: null, set: [], wa: {}, filter: { kelas: '', status: '', cari: '' }, pesan: {} };
+const SIMBOL_RK = { ok: '✓', belum: '✗', proses: '⏳', kunci: '🔒', kosong: '⚠' };
+const KET_RK = { ok: 'sudah', belum: 'belum mengerjakan', proses: 'sedang mengerjakan', kunci: 'sesi dikunci', kosong: 'sudah masuk, hasil belum dikirim' };
+function isiPetaRekap() {
+  const daftar = ujianIeltsKlien(), lama = bacaPetaRekap();
+  const judul = ($('rkJudul').value || '').trim();
+  $('rkPeta').innerHTML = SKILL_IELTS_K.map(s => {
+    const cocok = x => new RegExp(s, 'i').test(x.judul_test + ' ' + (x.subtes || []).map(t => t.nama).join(' '));
+    const tebak = lama[s] || (daftar.filter(x => cocok(x) && judul && x.judul_test.toLowerCase().indexOf(judul.toLowerCase()) >= 0)[0] || daftar.filter(cocok)[0] || {}).exam_id || '';
+    return `<tr><td style="width:150px"><b>${s}</b></td><td><select data-skill="${s}"><option value="">— tidak dipakai —</option>${daftar.map(x => `<option value="${teks(x.exam_id)}" ${x.exam_id === tebak ? 'selected' : ''}>${teks(labelUjianSert(x))}</option>`).join('')}</select></td></tr>`;
+  }).join('') + (daftar.length ? '' : '<tr><td colspan="2" class="ket">Belum ada jadwal berskema IELTS.</td></tr>');
+}
+function bacaPetaRekap() { const p = {}; document.querySelectorAll('#rkPeta select[data-skill]').forEach(el => { if (el.value) p[el.dataset.skill] = el.value; }); return p; }
+async function bukaRekapIelts() {
+  try { if (!UJIAN.length || !PILIHAN) await muatUjian(); if (!KELAS.length) await muatKelas().catch(() => KELAS); } catch (e) { pesan('rkPesan', e.message); }
+  if (!$('rkKelas')._isi) { $('rkKelas').innerHTML = opsiKelasSert(''); $('rkKelas')._isi = true; }
+  if (!$('rkPeta').children.length) isiPetaRekap();
+  try {
+    const s = await api('cbtRekapIelts', { op: 'set' });
+    RK.set = s.set || []; RK.wa = s.wa || {};
+    const lama = $('rkSet').value;
+    $('rkSet').innerHTML = '<option value="">— set baru —</option>' + RK.set.slice().reverse().map(o => `<option value="${teks(o.id)}" ${o.id === lama ? 'selected' : ''}>${teks(o.judul)} · ${teks(o.oleh || '')}</option>`).join('');
+  } catch (e) { pesan('rkPesan', e.message); }
+}
+$('rkSet').onchange = () => {
+  const o = RK.set.filter(z => z.id === $('rkSet').value)[0]; if (!o) return;
+  $('rkJudul').value = o.judul;
+  isiPetaRekap();
+  document.querySelectorAll('#rkPeta select[data-skill]').forEach(el => { el.value = o.peta[el.dataset.skill] || ''; });
+  $('rkMuat').click();
+};
+$('rkSimpanSet').onclick = () => tombolProses($('rkSimpanSet'), 'Menyimpan…', async () => {
+  try { const r = await api('cbtRekapIelts', { op: 'simpanSet', judul: $('rkJudul').value, peta: bacaPetaRekap() }); kabar(r.pesan); await bukaRekapIelts();
+    const o = RK.set.filter(z => z.judul.toLowerCase() === $('rkJudul').value.trim().toLowerCase())[0]; if (o) $('rkSet').value = o.id; }
+  catch (e) { pesan('rkPesan', e.message); }
+});
+$('rkHapusSet').onclick = async () => {
+  const o = RK.set.filter(z => z.id === $('rkSet').value)[0]; if (!o) return kabar('Pilih set rekap yang akan dihapus.');
+  if (!await tanya('Hapus set rekap?', '<p>Set <b>' + teks(o.judul) + '</b> dihapus dari daftar. Data ujian & nilai tidak berubah.</p>', 'Hapus')) return;
+  try { const r = await api('cbtRekapIelts', { op: 'hapusSet', id: o.id }); kabar(r.pesan); $('rkSet').value = ''; await bukaRekapIelts(); } catch (e) { pesan('rkPesan', e.message); }
+};
+$('rkMuat').onclick = () => tombolProses($('rkMuat'), 'Memuat…', async () => {
+  pesan('rkPesan', '');
+  try {
+    const d = await api('cbtRekapIelts', { op: 'data', peta: bacaPetaRekap(), kelas: $('rkKelas').value }, { coba: 2, batas: 300000 });
+    RK.d = d; RK.pesan = {}; RK.filter.kelas = '';
+    d.kelas.forEach(k => { if (k.wa) RK.wa[k.kelas] = k.wa; });
+    gambarRekapIelts(); gambarPesanWalas();
+    $('rkXlsx').disabled = false; $('rkAcuan').disabled = false; $('rkWalasKartu').hidden = false;
+  } catch (e) { pesan('rkPesan', e.message); }
+});
+$('rkAcuan').onclick = async () => {
+  if (!await tanya('Jadikan rekap acuan?', '<p>Status saat ini disimpan sebagai acuan. Siswa yang menyusul setelah ini tampil pada daftar <b>Sudah Menyusul</b> (layar &amp; Excel). Mengirim pemberitahuan ke wali kelas juga otomatis memperbarui acuan.</p>', 'Simpan acuan')) return;
+  try { const r = await api('cbtRekapIelts', { op: 'snapshot', peta: bacaPetaRekap() }, { coba: 2, batas: 300000 }); kabar(r.pesan); } catch (e) { pesan('rkPesan', e.message); }
+};
+/** Baris rekap → bentuk umum (✓/✗, catatan, Writing) untuk tabel, Excel, dan pesan. */
+function barisRekapUmum(d) {
+  const S = d.dipakai;
+  return d.rows.map(r => {
+    const st = {}, cat = [], w = r.s.Writing;
+    S.forEach(s => { st[s] = r.s[s].k === 'ok' ? '✓' : '✗'; if (r.s[s].k !== 'ok' && r.s[s].k !== 'belum') cat.push(s + ' ' + KET_RK[r.s[s].k]); });
+    if (S.every(s => r.s[s].k === 'belum')) cat.unshift('Belum masuk ujian sama sekali');
+    let wInfo = null;
+    if (w && w.k === 'ok' && w.kurang) {
+      const rt = w.retake === 'final' ? 'Sudah retake (final)' : w.retake === 'aktif' ? 'Sedang retake' : w.retake === 'boleh' ? 'Boleh retake 1×' : 'Kurang kata (tanpa retake)';
+      wInfo = { t1: w.t1 || 0, t2: w.t2 || 0, kurang: true, retakeTeks: rt };
+      cat.push('Writing kurang kata (T1 ' + (w.t1 || 0) + ', T2 ' + (w.t2 || 0) + ') → ' + (w.retake === 'final' ? 'sudah Retake (final)' : w.retake === 'aktif' ? 'sedang Retake' : w.retake === 'boleh' ? 'boleh Retake' : 'tidak dapat Retake'));
+    } else if (w && w.k === 'ok' && w.retake === 'final') cat.push('Writing sudah Retake (final)');
+    const band = {}; S.forEach(s => band[s] = r.s[s].band === undefined ? null : r.s[s].band);
+    return { nisn: r.nisn, nama: r.nama, kelas: r.kelas, st: st, catatan: cat.join('; '), w: wInfo, band: band, overall: r.overall, asli: r };
+  });
+}
+function menyusulRekap(d) {
+  if (!d.acuan || !d.acuan.d) return [];
+  const out = [];
+  d.rows.forEach(r => { const lama = d.acuan.d[r.nisn]; if (!lama) return;
+    const baru = d.dipakai.filter((s, i) => lama.charAt(i) === '0' && r.s[s].k === 'ok');
+    if (baru.length) out.push({ nisn: r.nisn, nama: r.nama, kelas: r.kelas, skill: baru.join(', ') }); });
+  return out;
+}
+function gambarRekapIelts() {
+  const d = RK.d; if (!d) return;
+  const S = d.dipakai, B = barisRekapUmum(d), n = S.length, f = RK.filter;
+  const lengkap = B.filter(o => S.every(s => o.st[s] === '✓')).length, nol = B.filter(o => S.every(s => o.st[s] !== '✓')).length;
+  const retake = B.filter(o => o.w && /^Boleh/.test(o.w.retakeTeks)).length;
+  const kelas = d.kelas.map(k => k.kelas);
+  const perK = kelas.map(k => { const rs = B.filter(o => o.kelas === k); const L = rs.filter(o => S.every(s => o.st[s] === '✓')).length, N = rs.filter(o => S.every(s => o.st[s] !== '✓')).length;
+    return { k, rs, L, N, P: rs.length - L - N, belum: S.map(s => rs.filter(o => o.st[s] !== '✓').length), rt: rs.filter(o => o.w && /^Boleh/.test(o.w.retakeTeks)).length }; });
+  const pct = (a, b) => b ? Math.round(a * 1000 / b) / 10 : 0;
+  const menyusul = menyusulRekap(d);
+  const cocok = o => (!f.kelas || o.kelas === f.kelas) && (!f.cari || (o.nama + ' ' + o.nisn).toLowerCase().indexOf(f.cari.toLowerCase()) >= 0) &&
+    (!f.status || (f.status === 'lengkap' ? S.every(s => o.st[s] === '✓') : f.status === 'belum' ? S.some(s => o.st[s] !== '✓') : f.status === 'nol' ? S.every(s => o.st[s] !== '✓') :
+      f.status === 'retake' ? !!(o.w && /^Boleh/.test(o.w.retakeTeks)) : o.st[f.status] !== '✓'));
+  const tampil = B.filter(cocok);
+  $('rkHasil').innerHTML = `
+    <p class="ket">Data per <b>${teks(d.waktuTampil)}</b> · sumber: ${S.map(s => '<b>' + s + '</b> = ' + teks(d.sumber[s].judul)).join(' · ')}${d.acuan ? ' · acuan: ' + teks(d.acuan.waktu) : ''}${d.luarDaftar.length ? ' · <span title="' + teks(d.luarDaftar.map(x => x.nama + ' (' + x.nisn + ')').join(', ')) + '">' + d.luarDaftar.length + ' akun di luar data siswa tidak dihitung</span>' : ''}</p>
+    <div class="rk-kartu">
+      <div><b>${B.length}</b><span>Siswa</span></div><div class="hijau"><b>${lengkap}</b><span>Lengkap ${n} skill</span></div><div class="kuning"><b>${B.length - lengkap}</b><span>Belum lengkap</span></div>
+      <div class="merah"><b>${nol}</b><span>Belum masuk sama sekali</span></div>${S.map(s => `<div><b>${B.filter(o => o.st[s] !== '✓').length}</b><span>Belum ${s}</span></div>`).join('')}
+      ${S.indexOf('Writing') >= 0 ? `<div class="kuning"><b>${retake}</b><span>Writing boleh retake</span></div>` : ''}</div>
+    <h4 style="margin:14px 0 6px">Penyelesaian per skill</h4>
+    <div class="rk-skill">${S.map(s => { const ok = B.filter(o => o.st[s] === '✓').length; return `<div><span>${s}</span><div class="rk-bar"><i style="width:${pct(ok, B.length)}%"></i></div><b>${ok}/${B.length} · ${pct(ok, B.length)}%</b></div>`; }).join('')}</div>
+    <h4 style="margin:14px 0 6px">Bagan per kelas <span class="ket">(klik baris untuk menyaring tabel siswa)</span></h4>
+    <div class="gulir"><table class="sg-tabel rk-kelas"><thead><tr><th>Kelas</th><th>Wali kelas</th><th>Siswa</th><th style="min-width:220px">Lengkap · sebagian · belum masuk</th>${S.map(s => `<th>Belum ${s}</th>`).join('')}<th>Belum masuk</th>${S.indexOf('Writing') >= 0 ? '<th>W retake</th>' : ''}</tr></thead><tbody>
+    ${perK.map(o => { const wk = d.kelas.filter(z => z.kelas === o.k)[0] || {}; return `<tr data-rkkelas="${teks(o.k)}" class="${f.kelas === o.k ? 'pilih' : ''}"><td><b>${teks(o.k)}</b></td><td class="ket">${teks((wk.walas || []).join(', ') || '—')}</td><td class="angka-sg">${o.rs.length}</td>
+      <td><div class="rk-tumpuk" title="Lengkap ${o.L} · sebagian ${o.P} · belum masuk ${o.N}"><i class="l" style="width:${pct(o.L, o.rs.length)}%">${o.L || ''}</i><i class="p" style="width:${pct(o.P, o.rs.length)}%">${o.P || ''}</i><i class="n" style="width:${pct(o.N, o.rs.length)}%">${o.N || ''}</i></div></td>
+      ${o.belum.map(v => `<td class="angka-sg ${v ? 'merah-sg' : ''}">${v}</td>`).join('')}<td class="angka-sg ${o.N ? 'merah-sg' : ''}">${o.N}</td>${S.indexOf('Writing') >= 0 ? `<td class="angka-sg">${o.rt}</td>` : ''}</tr>`; }).join('')}
+    <tr class="total"><td><b>TOTAL</b></td><td></td><td class="angka-sg">${B.length}</td><td><div class="rk-tumpuk"><i class="l" style="width:${pct(lengkap, B.length)}%">${lengkap || ''}</i><i class="p" style="width:${pct(B.length - lengkap - nol, B.length)}%">${B.length - lengkap - nol || ''}</i><i class="n" style="width:${pct(nol, B.length)}%">${nol || ''}</i></div></td>
+      ${S.map(s => `<td class="angka-sg">${B.filter(o => o.st[s] !== '✓').length}</td>`).join('')}<td class="angka-sg">${nol}</td>${S.indexOf('Writing') >= 0 ? `<td class="angka-sg">${retake}</td>` : ''}</tr></tbody></table></div>
+    <p class="ket rk-legenda"><i class="l"></i> lengkap ${n} skill <i class="p"></i> sebagian <i class="n"></i> belum masuk sama sekali · ✓ sudah · ✗ belum · ⏳ sedang mengerjakan · 🔒 dikunci · ⚠ masuk tetapi hasil Speaking belum dikirim</p>
+    ${menyusul.length ? `<details class="rk-susul"><summary><b>${menyusul.length}</b> siswa sudah menyusul sejak acuan ${teks(d.acuan.waktu)}</summary><ol>${menyusul.map(o => `<li>${teks(o.nama)} (${teks(o.kelas)}) — ${teks(o.skill)}</li>`).join('')}</ol></details>` : ''}
+    <h4 style="margin:14px 0 6px">Daftar siswa</h4>
+    <div class="grid-form rk-filter"><div><label>Kelas</label><select id="rkfKelas"><option value="">Semua kelas</option>${kelas.map(k => `<option ${k === f.kelas ? 'selected' : ''}>${teks(k)}</option>`).join('')}</select></div>
+      <div><label>Tampilkan</label><select id="rkfStatus"><option value="">Semua siswa</option><option value="belum">Belum lengkap</option><option value="lengkap">Sudah lengkap</option><option value="nol">Belum masuk sama sekali</option>
+        ${S.map(s => `<option value="${s}">Belum ${s}</option>`).join('')}${S.indexOf('Writing') >= 0 ? '<option value="retake">Writing boleh retake</option>' : ''}</select></div>
+      <div><label>Cari nama / NISN</label><input type="text" id="rkfCari" value="${teks(f.cari)}" placeholder="ketik nama…"></div></div>
+    <p class="ket">${tampil.length} siswa ditampilkan.</p>
+    <div class="gulir" style="max-height:620px"><table class="sg-tabel rk-siswa"><thead><tr><th>No</th><th>Nama</th><th>Kelas</th>${S.map(s => `<th>${s}</th>`).join('')}<th>Selesai</th><th>Belum dikerjakan</th><th>Catatan</th></tr></thead><tbody>
+    ${tampil.map((o, i) => { const r = o.asli, sel = S.filter(s => o.st[s] === '✓').length;
+      return `<tr><td>${i + 1}</td><td><b>${teks(o.nama)}</b><br><span class="ket">${teks(o.nisn)}</span></td><td>${teks(o.kelas)}</td>
+      ${S.map(s => { const z = r.s[s]; return `<td class="rk-st ${z.k}" title="${teks(KET_RK[z.k] + (z.ket ? ' · ' + z.ket : ''))}">${SIMBOL_RK[z.k]}${z.band !== null && z.band !== undefined ? '<small>' + Number(z.band).toFixed(1) + '</small>' : ''}</td>`; }).join('')}
+      <td class="angka-sg ${sel === n ? 'hijau-sg' : ''}">${sel}/${n}</td><td>${teks(S.filter(s => o.st[s] !== '✓').join(', ') || '-')}</td><td class="ket">${teks(o.catatan)}</td></tr>`; }).join('') || `<tr><td colspan="${n + 6}" class="ket">Tidak ada siswa sesuai filter.</td></tr>`}
+    </tbody></table></div>`;
+  $('rkfStatus').value = f.status;
+}
+document.addEventListener('change', e => {
+  const t = e.target; if (!t || !RK.d) return;
+  if (t.id === 'rkfKelas') { RK.filter.kelas = t.value; gambarRekapIelts(); }
+  if (t.id === 'rkfStatus') { RK.filter.status = t.value; gambarRekapIelts(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target; if (!t || !RK.d) return;
+  if (t.id === 'rkfCari') { RK.filter.cari = t.value; clearTimeout(RK._t); RK._t = setTimeout(() => { gambarRekapIelts(); const c = $('rkfCari'); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length); } }, 300); }
+  if (t.classList && t.classList.contains('rk-isi')) RK.pesan[t.dataset.kelas] = t.value;
+});
+document.addEventListener('click', e => {
+  const tr = e.target.closest && e.target.closest('tr[data-rkkelas]');
+  if (tr && RK.d) { RK.filter.kelas = RK.filter.kelas === tr.dataset.rkkelas ? '' : tr.dataset.rkkelas; gambarRekapIelts(); }
+});
+/* ---------- pesan wali kelas ---------- */
+function opsiPesanRk() {
+  const sk = [...document.querySelectorAll('#rkpSkill input:checked')].map(x => x.value);
+  return { skill: sk, retake: $('rkpRetake').checked, batas: $('rkpBatas').value.trim(), pengirim: $('rkpPengirim').value.trim() };
+}
+function pesanKelasRk(k) {
+  const d = RK.d, o = opsiPesanRk(), B = barisRekapUmum(d).filter(r => r.kelas === k), wk = d.kelas.filter(z => z.kelas === k)[0] || {};
+  return pesanWalasIelts(B, { judul: $('rkJudul').value || 'IELTS Simulation', kelas: k, walas: wk.walas, waktu: d.waktuTampil + ' WIB', skill: o.skill, dipakai: d.dipakai,
+    retake: o.retake, batas: o.batas, pengirim: o.pengirim, minKata: d.minKata });
+}
+function gambarPesanWalas() {
+  const d = RK.d; if (!d) return;
+  if (!$('rkpSkill').dataset.isi || $('rkpSkill').dataset.isi !== d.dipakai.join()) {
+    $('rkpSkill').innerHTML = d.dipakai.map(s => `<label class="cek-inline"><input type="checkbox" value="${s}" checked> ${s}</label>`).join('');
+    $('rkpSkill').dataset.isi = d.dipakai.join();
+    if (!$('rkpPengirim').value) $('rkpPengirim').value = (USER && USER.nama_lengkap ? USER.nama_lengkap + ' · ' : '') + 'English Team SMAIT Al-Ittihad';
+  }
+  const hanya = $('rkpHanya').checked;
+  const kls = d.kelas.filter(k => !RK.filter.kelas || k.kelas === RK.filter.kelas);
+  $('rkpDaftar').innerHTML = kls.map(k => {
+    const p = pesanKelasRk(k.kelas), isi = RK.pesan[k.kelas] !== undefined ? RK.pesan[k.kelas] : p.isi;
+    if (hanya && !p.belum && !p.retake) return '';
+    const wa = RK.wa[k.kelas] || '';
+    return `<div class="rk-pesan" data-kelas="${teks(k.kelas)}"><div class="rk-pesan-kepala"><b>${teks(k.kelas)}</b><span class="ket">${teks((k.walas || []).join(', ') || 'belum ada akun wali kelas')} · ${p.belum} belum · ${p.retake} retake</span>
+        <span class="rk-wa"><input type="tel" class="rk-nomor" data-kelas="${teks(k.kelas)}" value="${wa ? '+' + teks(wa) : ''}" placeholder="No. WA walas (08…)"><button class="tombol netral kecil" data-rkp="wa-simpan">Simpan no.</button></span></div>
+      <textarea class="rk-isi" data-kelas="${teks(k.kelas)}" rows="9">${teks(isi)}</textarea>
+      <div class="aksi"><button class="tombol netral kecil" data-rkp="salin">📋 Salin</button><button class="tombol netral kecil" data-rkp="wa">💬 WhatsApp</button>
+        <button class="tombol kecil" data-rkp="kirim">📣 Kirim ke menu Wali Kelas</button>${RK.pesan[k.kelas] !== undefined ? '<button class="tombol netral kecil" data-rkp="ulang">↺ Teks otomatis</button>' : ''}</div></div>`;
+  }).join('') || '<p class="ket">Tidak ada kelas yang perlu diberi pemberitahuan.</p>';
+}
+['rkpSkill', 'rkpRetake', 'rkpBatas', 'rkpPengirim', 'rkpHanya'].forEach(id => $(id).addEventListener('change', () => { if (id !== 'rkpHanya') RK.pesan = {}; gambarPesanWalas(); }));
+function isiPesanRk(k) { const el = document.querySelector(`.rk-isi[data-kelas="${CSS.escape(k)}"]`); return el ? el.value : pesanKelasRk(k).isi; }
+async function kirimPesanRk(kelas) {
+  const item = kelas.map(k => { const p = pesanKelasRk(k); return { kelas: k, isi: isiPesanRk(k), belum: p.belum, total: p.total }; });
+  const r = await api('cbtRekapIelts', { op: 'kirimWalas', peta: bacaPetaRekap(), judul: $('rkJudul').value || 'Rekap IELTS Simulation', item }, { coba: 2, batas: 300000 });
+  kabar(r.pesan);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-rkp]'); if (!b || !RK.d) return;
+  const kotak = b.closest('.rk-pesan'), k = kotak ? kotak.dataset.kelas : '';
+  if (b.dataset.rkp === 'salin') { kabar(await salinTeksRapor(isiPesanRk(k)) ? 'Pesan kelas ' + k + ' disalin. Tempel di WhatsApp wali kelas.' : 'Gagal menyalin; blok teks lalu salin manual.'); return; }
+  if (b.dataset.rkp === 'wa') { const no = RK.wa[k] || ''; window.open('https://wa.me/' + no + '?text=' + encodeURIComponent(isiPesanRk(k)), '_blank', 'noopener'); return; }
+  if (b.dataset.rkp === 'ulang') { delete RK.pesan[k]; gambarPesanWalas(); return; }
+  if (b.dataset.rkp === 'wa-simpan') {
+    const v = kotak.querySelector('.rk-nomor').value;
+    try { const r = await api('cbtRekapIelts', { op: 'simpanWa', kelas: k, nomor: v }); if (r.wa) RK.wa[k] = r.wa; else delete RK.wa[k]; kabar(r.pesan); gambarPesanWalas(); } catch (er) { kabar(er.message); }
+    return;
+  }
+  if (b.dataset.rkp === 'kirim') { tombolProses(b, 'Mengirim…', () => kirimPesanRk([k]).catch(er => kabar(er.message))); return; }
+  if (b.dataset.rkp === 'semua') {
+    const kls = [...document.querySelectorAll('#rkpDaftar .rk-pesan')].map(x => x.dataset.kelas);
+    if (!kls.length) return kabar('Tidak ada pesan untuk dikirim.');
+    if (!await tanya('Kirim ke semua wali kelas?', `<p><b>${kls.length}</b> pemberitahuan (${teks(kls.join(', '))}) dikirim ke menu <b>Wali Kelas → 📣 Pemberitahuan</b>. Rekap saat ini juga menjadi acuan "Sudah Menyusul".</p>`, 'Kirim')) return;
+    tombolProses(b, 'Mengirim…', () => kirimPesanRk(kls).catch(er => kabar(er.message)));
+  }
+});
+/* ---------- Excel ---------- */
+$('rkXlsx').onclick = () => tombolProses($('rkXlsx'), 'Menyusun Excel…', async () => {
+  const d = RK.d; if (!d) return;
+  try {
+    await muatPustaka('exceljs', () => !!window.ExcelJS);
+    const B = barisRekapUmum(d).filter(o => !RK.filter.kelas || o.kelas === RK.filter.kelas);
+    const kelas = d.kelas.filter(k => B.some(o => o.kelas === k.kelas));
+    const judul = ($('rkJudul').value || 'IELTS Simulation').trim();
+    const tgl = new Date(d.waktu), bln = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const waktuTeks = tgl.getDate() + ' ' + bln[tgl.getMonth()] + ' ' + tgl.getFullYear() + ', ' + String(tgl.getHours()).padStart(2, '0') + '.' + String(tgl.getMinutes()).padStart(2, '0') + ' WIB';
+    const wb = bukuRekapIelts(window.ExcelJS, {
+      judul, sekolah: ($('sfLembaga') && $('sfLembaga').value.trim()) || 'SMAIT Al-Ittihad Pekanbaru', waktuTeks: waktuTeks + ' (CBT)', dipakai: d.dipakai, minKata: d.minKata,
+      rows: B, menyusul: menyusulRekap(d).filter(o => !RK.filter.kelas || o.kelas === RK.filter.kelas), acuanTeks: d.acuan ? d.acuan.waktu : '',
+      pesan: kelas.map(k => { const p = pesanKelasRk(k.kelas); return { kelas: k.kelas, walas: (k.walas || []).join(', '), wa: RK.wa[k.kelas] || '', belum: p.belum, isi: isiPesanRk(k.kelas) }; }),
+      catatan: ['Sumber: CBT — ' + d.dipakai.map(s => s + ' = ' + d.sumber[s].judul).join('; ') + '.',
+        'Dicocokkan per NISN untuk seluruh siswa aktif di kelas peserta. ✓ = sudah mengirim; ✗ = belum (termasuk sedang mengerjakan, sesi dikunci, atau Speaking tanpa hasil — lihat kolom Catatan).',
+        'Writing tetap ✓ bila sudah dikirim; Task 1 < ' + d.minKata[1] + ' atau Task 2 < ' + d.minKata[2] + ' kata dicatat di kolom Catatan dan sheet "Writing Kurang Kata" (retake 1×).',
+        'Akun di luar data siswa (tester) tidak dihitung.' + (d.acuan ? ' Perubahan sejak acuan ' + d.acuan.waktu + ' ada di sheet "Sudah Menyusul".' : '') + ' Pesan siap kirim untuk wali kelas ada di sheet "Pesan Walas".'] });
+    const buf = await wb.xlsx.writeBuffer();
+    unduhBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+      namaBerkas('Rekap ' + judul + ' - ' + (RK.filter.kelas || 'Semua Siswa') + ' - ' + tgl.getDate() + ' ' + bln[tgl.getMonth()].slice(0, 3) + ' ' + tgl.getFullYear()) + '.xlsx');
+    kabar('Excel rekap diunduh (' + B.length + ' siswa).');
+  } catch (e) { pesan('rkPesan', e.message); }
+});
+/* ---------- Wali Kelas → 📣 Pemberitahuan ---------- */
+function formatPesanWa(t) { return teks(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_(?=\s|$|[.,)])/g, '$1<i>$2</i>'); }
+function htmlPemberitahuanWali(d) {
+  const L = d.pemberitahuan || [];
+  return `<p class="ket">Pemberitahuan dari guru/tim untuk kelas ${teks(d.kelas)} (mis. rekap IELTS Simulation: siswa yang belum mengerjakan). Tandai dibaca setelah ditindaklanjuti.</p>` +
+    (L.map(p => `<div class="kartu-pb ${p.dibaca ? '' : 'baru'}"><div class="pb-kepala"><b>${teks(p.judul)}</b>${p.dibaca ? '' : ' <span class="tanda merah">baru</span>'}<span class="ket">${teks(p.dibuat)} · dari ${teks(p.oleh)}</span></div>
+      <div class="pb-isi">${formatPesanWa(p.isi)}</div>
+      <div class="aksi">${p.dibaca ? `<span class="ket">✓ Dibaca: ${teks(p.dibaca)}</span>` : `<button class="tombol kecil" data-wlpb="baca" data-id="${teks(p.id)}">✓ Tandai dibaca</button>`}
+        <button class="tombol netral kecil" data-wlpb="salin" data-id="${teks(p.id)}">📋 Salin untuk grup kelas</button><button class="tombol netral kecil" data-wlpb="hapus" data-id="${teks(p.id)}">Sembunyikan</button></div></div>`).join('')
+      || '<p class="ket">Belum ada pemberitahuan.</p>');
+}
+function tandaPemberitahuanWali() {
+  const b = document.querySelector('#wlTab button[data-v="pemberitahuan"]'); if (!b) return;
+  const n = WALI && WALI.pemberitahuan ? WALI.pemberitahuan.filter(p => !p.dibaca).length : 0;
+  b.innerHTML = '📣 Pemberitahuan' + (n ? ' <span class="lencana">' + n + '</span>' : '');
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-wlpb]'); if (!b || !WALI) return;
+  const p = (WALI.pemberitahuan || []).filter(x => x.id === b.dataset.id)[0]; if (!p) return;
+  if (b.dataset.wlpb === 'salin') { kabar(await salinTeksRapor(p.isi.replace(/^Yth\..*\n/m, '')) ? 'Pesan disalin.' : 'Gagal menyalin.'); return; }
+  if (b.dataset.wlpb === 'hapus' && !await tanya('Sembunyikan pemberitahuan?', '<p>Pemberitahuan tidak tampil lagi di daftar ini.</p>', 'Sembunyikan')) return;
+  try { const r = await api('cbtWali', { op: b.dataset.wlpb === 'baca' ? 'bacaPemberitahuan' : 'hapusPemberitahuan', kelas: WALI.kelas, id: p.id }); WALI.pemberitahuan = r.pemberitahuan; gambarWali(); }
+  catch (er) { kabar(er.message); }
+});
+
 /* =========================== WALI KELAS =========================== */
 let WALI = null, WALI_FOTO = {}, WALI_TAB = 'siswa';
 async function bukaWali() {
@@ -6910,6 +7432,8 @@ function gambarWali() {
   document.querySelectorAll('#wlTab button').forEach(b => b.classList.toggle('aktif', b.dataset.v === WALI_TAB));
   const el = $('wlIsi'), kini = Date.now();
   const nFoto = d.siswa.filter(s => s.foto).length;
+  tandaPemberitahuanWali();
+  if (WALI_TAB === 'pemberitahuan') { el.innerHTML = htmlPemberitahuanWali(d); return; }
   if (WALI_TAB === 'siswa') {
     el.innerHTML = `<p class="ket">${d.siswa.length} siswa · <b>${nFoto}</b> sudah berfoto · data dari admin (tab Siswa). Wali kelas ${teks(d.wali.join(', ') || '-')}. Laporkan data yang salah ke admin.</p>
       <div class="aksi"><label class="tombol netral kecil" style="cursor:pointer">📷 Unggah banyak foto (nama berkas = NISN)<input type="file" id="wlFotoBanyak" accept="image/*" multiple style="display:none"></label>
@@ -9064,4 +9588,4 @@ window.bukaTryout = async function () {
 <script>window.__berkasUtuh = true;</script>
 </body>
 </html>
-<!-- AKHIR BERKAS Guru · 940930 -->
+<!-- AKHIR BERKAS Guru · 994029 -->
