@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AWAL BERKAS Guru · English Test CBT SMAIT Al-Ittihad v6 · build v6-2026-12-14 · hapus semua isi lama, tempel SATU kali -->
+<!-- AWAL BERKAS Guru · English Test CBT SMAIT Al-Ittihad v6 · build v6.3-2026-12-15 · hapus semua isi lama, tempel SATU kali -->
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -582,7 +582,8 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
           <div><label>Shuffle options</label><select id="jAcakOpsi"><option value="Tidak">No</option><option>Ya</option></select></div>
           <div><label>Explanation</label><select id="jPemb"></select></div>
           <div style="grid-column:span 2"><label>Scoring scheme</label><select id="jSkema"></select></div>
-          <div><label for="jTglTerbit" title="Date printed above the signatures on this test's certificates. Leave empty to use the global setting (Certificates tab) or the date each student submitted.">Certificate issue date (optional)</label><input type="date" id="jTglTerbit"><small class="ket" style="display:block">Empty = automatic. The Test Date on certificates always stays the date the student took the test.</small></div>
+          <div><label for="jTglTes" title="Date of test printed on this test's certificates and score reports. Leave empty to use the global setting (Certificates tab) or the date each student took the test.">Date of test (admin, manual)</label><input type="date" id="jTglTes"><small class="ket" style="display:block">Empty = automatic (the day each student took the test). Separate from the issue date.</small></div>
+          <div><label for="jTglTerbit" title="Date printed above the signatures on this test's certificates. Leave empty to use the global setting (Certificates tab) or the date each student submitted.">Certificate issue date (optional)</label><input type="date" id="jTglTerbit"><small class="ket" style="display:block">Empty = automatic (the day each student submitted).</small></div>
           <div style="grid-column:1/-1"><label title="What students receive after submitting their answers">Result for students</label><select id="jHasilSiswa"><option value="sertifikat">Score + certificate / report card (default)</option>
             <option value="pembahasan">Score + full review (right/wrong per question) — no certificate</option><option value="tidak">None — students only see "answers submitted"</option></select></div>
           <div><label title="The strongest screen lock for Windows, Mac, and iPad">Require Safe Exam Browser</label><select id="jSeb"><option value="Tidak">No</option><option>Ya</option></select></div>
@@ -1001,8 +1002,10 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
             <option value="kepala_kiri">Principal on the left · Administrator on the right</option>
             <option value="kepala_kanan">Administrator on the left · Principal on the right</option></select>
             <small class="ket" style="display:block">Applies to the live preview, printed certificates, PDF/PNG downloads, and the public certificate page.</small></div>
+          <div><label for="sfTglTes">Date of test (all tests, manual)</label><input type="date" id="sfTglTes">
+            <small class="ket" style="display:block">Printed as "Test date" on certificates &amp; score reports. Empty = the day each student took the test. A date set on a test schedule overrides this.</small></div>
           <div><label for="sfTglTerbit">Certificate / issue date (all tests)</label><input type="date" id="sfTglTerbit">
-            <small class="ket" style="display:block">Printed above the signatures. Empty = the date each student submitted the test. A date set on a test schedule overrides this. The Test Date never changes.</small></div>
+            <small class="ket" style="display:block">Printed above the signatures. Empty = the date each student submitted the test. A date set on a test schedule overrides this.</small></div>
         </div>
         <p class="ket" style="margin:2px 0 8px">Slide right to make the silhouette/watermark clearer, left to make it fainter (0% = hidden). See the result with the button <b>Sample certificate</b>.</p>
         <p class="ket" style="margin:2px 0 8px">The certificate number is always printed as the <b>Validation no.</b> next to the verification QR code. The certificate sheet is placed exactly the same distance from the left, right, top, and bottom edges of A4/F4 paper.</p>
@@ -1196,14 +1199,24 @@ sup.rm-sup,sub.rm-sub{font-size:.72em;line-height:0}
         <div class="kartu blok" style="max-width:1100px">
           <h3>Issuing certificates per single test</h3>
           <p class="ket">IELTS, TOEFL ITP, TOEFL iBT, TOEIC, PTE Academic, and other English tests. One landscape A4/F4 page per student,
-            permanent link &amp; verification QR code. Only final scores (submitted, not locked, every part scored) are issued.</p>
+            permanent link &amp; verification QR code. Issued for submitted, scored results. Once the schedule has ended, students who did not take the test (or left it empty) get a certificate with score 0 automatically ("Did not attempt").</p>
           <div class="grid-form">
             <div><label for="stUjian">Test schedule</label><select id="stUjian"></select></div>
             <div><label for="stKelas">Class</label><select id="stKelas"><option value="">All classes</option></select></div>
-            <div><label for="stBahasa">Certificate language</label><select id="stBahasa"><option value="">Automatic</option><option value="id">Indonesia</option><option value="en">English</option><option value="ar">العربية</option></select></div>
+          </div>
+          <div id="stTglBox" style="border:1px solid var(--garis);border-radius:10px;padding:10px 12px;margin:10px 0 4px">
+            <b>📅 Certificate dates of this test</b> <small class="ket">(filled in manually by the admin · two separate dates)</small>
+            <div class="grid-form" style="margin-top:6px">
+              <div><label for="stTglTes">Date of test</label><input type="date" id="stTglTes"></div>
+              <div><label for="stTglTerbit">Date of issue (above the signatures)</label><input type="date" id="stTglTerbit"></div>
+            </div>
+            <p class="ket" id="stTglKet" style="margin:4px 0"></p>
+            <div class="aksi" style="margin-top:4px"><button class="tombol netral" id="stTglSimpan">💾 Save dates → all certificates of this test</button>
+              <button class="tombol netral" id="stTglKosong" title="Back to automatic dates">↺ Clear (automatic)</button></div>
           </div>
           <div class="aksi">
             <button class="tombol" id="stCetak">🖨 Print / download PDF (1 page per student)</button>
+            <button class="tombol" id="stPerKelas" title="One PDF file per class, students sorted by name — tidy per-class archives">📚 Download per class (1 PDF per class)</button>
             <button class="tombol netral" id="stLink">🔗 Links &amp; QR codes recap</button>
             <button class="tombol netral" id="stXlsx">⬇ Excel recap + links</button>
           </div>
@@ -1311,7 +1324,7 @@ let BOOT = {};
 try { BOOT = JSON.parse(document.getElementById('dataAwal').textContent); } catch (e) { BOOT = {}; }
 if (!BOOT.url) BOOT.url = URL_GAS;
 const DI_GAS = !!(window.google && google.script && google.script.run);
-const BUILD_HALAMAN = 'v6-2026-12-14';      // diperbarui otomatis saat paket dibuat; harus sama dengan BUILD di Code.gs
+const BUILD_HALAMAN = 'v6.3-2026-12-15';      // diperbarui otomatis saat paket dibuat; harus sama dengan BUILD di Code.gs
 /** Halaman yang dipasang di hosting luar: beri peringatan bila versinya tidak sama dengan server (Code.gs). */
 if (!DI_GAS) setTimeout(function () {
   fetch((typeof BOOT !== 'undefined' && BOOT.url) || URL_GAS, { method: 'POST', body: JSON.stringify({ action: 'ping' }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' })
@@ -1936,13 +1949,13 @@ function isiFormUjian(x) {
   $('jKkm').value = x.kkm === '' || x.kkm === undefined ? '' : x.kkm; $('jTampil').value = x.tampil_nilai || 'Langsung';
   $('jKirimAwal').value = x.kirim_awal === 'Tidak' ? 'Tidak' : 'Ya'; $('jBatasViol').value = x.batas_pelanggaran === undefined ? 6 : x.batas_pelanggaran;
   aturSubtes(x.subtes || []); aturFormJadwal531(x);
-  $('jTglTerbit').value = x.tgl_terbit || ''; $('jHasilSiswa').value = x.hasil_siswa || 'sertifikat'; lepasPaketJadwal();
+  $('jTglTerbit').value = x.tgl_terbit || ''; $('jTglTes').value = x.tgl_tes || ''; $('jTglTes').disabled = !(USER && USER.role === 'Admin'); $('jHasilSiswa').value = x.hasil_siswa || 'sertifikat'; lepasPaketJadwal();
   $('jKelas').innerHTML = htmlPilihKelas(x.kelas_peserta || []); pasangPilihKelas($('jKelas'));
   $('fjJudul').textContent = 'Edit: ' + x.judul_test; $('btnBatalEdit').classList.remove('sembunyi'); pilihTab('buat'); window.scrollTo(0, 0);
 }
 $('btnBatalEdit').onclick = () => { $('jId').value = ''; $('jToken').value = ''; $('jJudul').value = ''; $('jKkm').value = ''; $('jTampil').value = 'Langsung';
   $('jKirimAwal').value = 'Ya'; $('jBatasViol').value = 6; aturSubtes([]); aturFormJadwal531(null); $('jKelas').innerHTML = htmlPilihKelas([]); pasangPilihKelas($('jKelas'));
-  $('jTglTerbit').value = ''; $('jHasilSiswa').value = 'sertifikat'; lepasPaketJadwal();
+  $('jTglTerbit').value = ''; $('jTglTes').value = ''; $('jTglTes').disabled = !(USER && USER.role === 'Admin'); $('jHasilSiswa').value = 'sertifikat'; lepasPaketJadwal();
   $('fjJudul').textContent = 'New exam schedule'; $('btnBatalEdit').classList.add('sembunyi'); pesan('jPesan', ''); };
 $('btnSimpanUjian').onclick = () => tombolProses($('btnSimpanUjian'), 'Saving…', async () => {
   pesan('jPesan', '');
@@ -1952,7 +1965,7 @@ $('btnSimpanUjian').onclick = () => tombolProses($('btnSimpanUjian'), 'Saving…
       portal: $('jPortal').value, acak_soal: $('jAcakSoal').value, acak_opsi: $('jAcakOpsi').value, pembahasan: $('jPemb').value, wajib_seb: $('jSeb').value, skema_nilai: $('jSkema').value,
       kelas_peserta: bacaPilihKelas($('jKelas')), kkm: $('jKkm').value, tampil_nilai: $('jTampil').value,
       kirim_awal: $('jKirimAwal').value, batas_pelanggaran: $('jBatasViol').value, subtes: $('jSubtesAktif').checked ? bacaSubtes() : [],
-      sensitivitas: $('jSens').value, tanda_air: $('jTandaAir').value, kalkulator: $('jKalkulator').value, guru_pengampu: USER.role === 'Admin' ? bacaPengampu() : undefined, tgl_terbit: $('jTglTerbit').value, hasil_siswa: $('jHasilSiswa').value };
+      sensitivitas: $('jSens').value, tanda_air: $('jTandaAir').value, kalkulator: $('jKalkulator').value, guru_pengampu: USER.role === 'Admin' ? bacaPengampu() : undefined, tgl_terbit: $('jTglTerbit').value, tgl_tes: $('jTglTes').value, hasil_siswa: $('jHasilSiswa').value };
     const pk = !$('jId').value && window.BANK_JADWAL;          // jadwal baru dari Bank Paket Soal: soal paket disalin otomatis
     const d = pk ? await api('cbtBankPaket', { op: 'pakai', paket_id: pk.paket_id, ujian: uj }) : await api('cbtUjian', { op: 'simpan', ujian: uj });
     if (pk && window.BANK) BANK.data = null;
@@ -3218,8 +3231,9 @@ function htmlSertifikat(r, ttd) {
   const labelTotal = band ? T.band : sk === 'TOEIC' ? 'Listening & Reading Total' : simulasi ? T.totalSkor : T.total;
   const cefr = String(r.cefr || '').trim(), kodeCefr = cefr.slice(0, 2).toUpperCase();
   const ket = [];
-  if (band && isFinite(Number(r.nilai))) ket.push(BAND_IELTS[Math.max(0, Math.min(9, Math.floor(Number(r.nilai))))]);
-  if (cefr) ket.push('CEFR ' + cefr + (!band ? T.perkiraan : '') + (CEFR_DESK[kodeCefr] ? ' — ' + CEFR_DESK[kodeCefr] : ''));
+  const tdkSemua = !!(r.tdk && r.tdk[0] === '*');          // the whole test was not attempted (score 0): no band name / CEFR level
+  if (band && !tdkSemua && isFinite(Number(r.nilai))) ket.push(BAND_IELTS[Math.max(0, Math.min(9, Math.floor(Number(r.nilai))))]);
+  if (cefr && !tdkSemua) ket.push('CEFR ' + cefr + (!band ? T.perkiraan : '') + (CEFR_DESK[kodeCefr] ? ' — ' + CEFR_DESK[kodeCefr] : ''));
   if (r.huruf) ket.push(T.huruf + r.huruf);
   if (r.tuntas === true) ket.push(T.tuntas(r.kkm));
   if (r.tdk && r.tdk.length) ket.unshift(T.tdkKet(r.tdk[0] === '*' ? '' : r.tdk.map(n => namaKomp(n)).join(', ')));
@@ -3257,7 +3271,7 @@ async function lengkapiFotoSert(daftar) {
     perlu = perlu.filter(r => !r.foto);
   }
 }
-async function cetakSertifikat(daftarR, judul, ttd, bahasa) {
+async function cetakSertifikat(daftarR, judul, ttd, bahasa, opsiCetak) {
   const ada = (daftarR || []).filter(r => r && r.sertifikat);
   if (!ada.length) throw new Error('No certificate can be issued yet (scores must be final and fully scored).');
   if (ada.some(r => r.sertifikat.urlVerifikasi)) await _muatQr();
@@ -3272,7 +3286,7 @@ async function cetakSertifikat(daftarR, judul, ttd, bahasa) {
     if (tb && r.skema === 'IELTS') lembar.push(htmlBelakangIelts(r, bahasa, potret ? 'portrait' : 'landscape'));   // halaman belakang (cetak bolak-balik)
   });
   CETAK.paksaFormat = undefined; CETAK.paksaTimbal = undefined;
-  await cetakRapor(lembar, judul || ('Certificate ' + ada[0].nama), { orientasi: potret ? 'portrait' : 'landscape', sertifikat: true, excel: typeof muatPustaka === 'function' ? () => excelDaftarRapor(ada, judul || 'Certificate') : null });
+  await cetakRapor(lembar, judul || ('Certificate ' + ada[0].nama), Object.assign({ orientasi: potret ? 'portrait' : 'landscape', sertifikat: true, excel: typeof muatPustaka === 'function' ? () => excelDaftarRapor(ada, judul || 'Certificate') : null }, opsiCetak || {}));
   return ada.length;
 }
 /* ---------------- LINK SERTIFIKAT TETAP + KODE QR ---------------- */
@@ -4584,7 +4598,7 @@ function ringkasJawaban(h) {
 $('btnRaporSemua').onclick = () => tombolProses($('btnRaporSemua'), 'Preparing…', async () => {
   if (!$('pUjian').value) return;
   try {
-    const d = await api('cbtLaporan', { op: 'rapor', exam_id: $('pUjian').value, kelas: $('pKelas').value }, { coba: 2, batas: 180000 });
+    const d = await apiRaporSemua({ exam_id: $('pUjian').value, kelas: $('pKelas').value });
     if (!d.rapor.length) return kabar('No students have finished the test yet' + ($('pKelas').value ? ' in class ' + $('pKelas').value : '') + '.');
     cetakRapor(d.rapor.map(r => htmlRapor(r, { ringkas: false })), 'Report card ' + d.ujian.judul_test + ($('pKelas').value ? ' ' + $('pKelas').value : ''), { excel: () => excelDaftarRapor(d.rapor, 'Report card ' + d.ujian.judul_test) });
   } catch (e) { kabar(e.message); }
@@ -4785,10 +4799,10 @@ async function bukaEsai(id) {
 $('btnSertifikatSemua').onclick = () => tombolProses($('btnSertifikatSemua'), 'Preparing…', async () => {
   if (!$('pUjian').value) return;
   try {
-    const d = await api('cbtLaporan', { op: 'rapor', exam_id: $('pUjian').value, kelas: $('pKelas').value }, { coba: 2, batas: 180000 });
+    const d = await apiRaporSemua({ exam_id: $('pUjian').value, kelas: $('pKelas').value });
     const ada = d.rapor.filter(r => r.sertifikat);
     if (!ada.length) return kabar(d.rapor.length ? 'No certificates/report cards yet: Writing/Speaking/essay scores are not complete.' : 'No students have finished the test yet.');
-    if (ada.length < d.rapor.length) kabar((d.rapor.length - ada.length) + ' student(s) skipped (not fully scored or session locked).');
+    if (ada.length < d.rapor.length) kabar(pesanLewatSert(d, ada));
     await cetakSertifikat(ada, (jenisDokumenHasil(ada[0].skema) === 'reportcard' ? 'Report card ' : 'Certificate ') + d.ujian.judul_test + ($('pKelas').value ? ' ' + $('pKelas').value : ''), await ttdSertifikat());
   } catch (e) { kabar(e.message); }
 });
@@ -4955,8 +4969,8 @@ async function muatKonfigSert() {
     $('sfOpLogo').value = d.konfig.opasitas_logo_air || 7; $('sfOpPola').value = d.konfig.opasitas_tanda_air || 16; aturOpasitasLabel();
     $('sfNoSurat').value = d.konfig.no_surat_sertifikat || ''; $('sfMargin').value = String(d.konfig.margin_cetak_sertifikat || 8);
     $('sfMode_kepala').value = d.konfig.mode_ttd_kepala || 'gambar'; $('sfMode_penguji').value = d.konfig.mode_ttd_penguji || 'gambar';
-    $('sfPosisi').value = d.konfig.posisi_ttd === 'kepala_kanan' ? 'kepala_kanan' : 'kepala_kiri'; $('sfTglTerbit').value = d.konfig.tanggal_terbit_sertifikat || '';
-    ['sfLembaga', 'sfKepala', 'sfNip', 'sfKota', 'sfJabatan', 'sfJabatanEn', 'sfPenguji', 'sfNipPenguji', 'sfPeran', 'sfUk_kepala', 'sfUk_penguji', 'sfNoSurat', 'sfMargin', 'sfMode_kepala', 'sfMode_penguji', 'sfOpLogo', 'sfOpPola', 'sfFormat', 'sfTimbal', 'sfTarget', 'sfFoto', 'sfPosisi', 'sfTglTerbit'].forEach(id => $(id).disabled = !d.admin);
+    $('sfPosisi').value = d.konfig.posisi_ttd === 'kepala_kanan' ? 'kepala_kanan' : 'kepala_kiri'; $('sfTglTerbit').value = d.konfig.tanggal_terbit_sertifikat || ''; $('sfTglTes').value = d.konfig.tanggal_tes_sertifikat || '';
+    ['sfLembaga', 'sfKepala', 'sfNip', 'sfKota', 'sfJabatan', 'sfJabatanEn', 'sfPenguji', 'sfNipPenguji', 'sfPeran', 'sfUk_kepala', 'sfUk_penguji', 'sfNoSurat', 'sfMargin', 'sfMode_kepala', 'sfMode_penguji', 'sfOpLogo', 'sfOpPola', 'sfFormat', 'sfTimbal', 'sfTarget', 'sfFoto', 'sfPosisi', 'sfTglTerbit', 'sfTglTes'].forEach(id => $(id).disabled = !d.admin);
     tampilTtd('kepala', d.ttd.kepala, d.admin); tampilTtd('penguji', d.ttd.penguji, d.admin); TTD_SERT = d.ttd;
     $('kartuServer').classList.toggle('sembunyi', !d.admin);
     $('kartuSehat').classList.toggle('sembunyi', !d.admin);
@@ -4975,7 +4989,7 @@ $('btnSimpanSert').onclick = () => tombolProses($('btnSimpanSert'), 'Saving…',
       peran_penguji: $('sfPeran').value, ukuran_ttd_kepala: $('sfUk_kepala').value, ukuran_ttd_penguji: $('sfUk_penguji').value,
       no_surat_sertifikat: $('sfNoSurat').value, margin_cetak_sertifikat: $('sfMargin').value, opasitas_logo_air: $('sfOpLogo').value, opasitas_tanda_air: $('sfOpPola').value,
       format_sertifikat_ielts: $('sfFormat').value, sert_timbal_balik: $('sfTimbal').value, foto_sertifikat: $('sfFoto').value, target_ielts: $('sfTarget').value, mode_ttd_kepala: $('sfMode_kepala').value, mode_ttd_penguji: $('sfMode_penguji').value,
-      posisi_ttd: $('sfPosisi').value, tanggal_terbit_sertifikat: $('sfTglTerbit').value } });
+      posisi_ttd: $('sfPosisi').value, tanggal_terbit_sertifikat: $('sfTglTerbit').value, tanggal_tes_sertifikat: $('sfTglTes').value } });
     pesan('sfPesan', r.pesan, 'info');
   } catch (e) { pesan('sfPesan', e.message); }
 });
@@ -4993,10 +5007,11 @@ $('btnContohSert').onclick = async () => {
   try {
     const sk = CONTOH_SERT[$('sfBhsContoh').value] ? $('sfBhsContoh').value : 'IELTS', c = CONTOH_SERT[sk], kini = new Date();
     const tTerbit = $('sfTglTerbit').value ? new Date($('sfTglTerbit').value + 'T12:00:00') : kini;
-    const r = { skema: sk, lembaga: $('sfLembaga').value, nama: 'Sample Student Name', nisn: '0012345678', kelas: 'XII Science 1', judul: c.judul, tanggal: tglEnKlien(kini), nilai: c.nilai, cefr: c.cefr,
+    const tTes = $('sfTglTes').value ? new Date($('sfTglTes').value + 'T12:00:00') : kini;
+    const r = { skema: sk, lembaga: $('sfLembaga').value, nama: 'Sample Student Name', nisn: '0012345678', kelas: 'XII Science 1', judul: c.judul, tanggal: tglEnKlien(tTes), nilai: c.nilai, cefr: c.cefr,
       komponen: c.komponen.map(k => ({ nama: k[0], nilai: k[1], min: k[2], maks: k[3] })),
       sertifikat: { nomor: 'SMAIT/' + ({ IELTS: 'IELTS', TOEFL_ITP: 'TOEFL-ITP', TOEFL_IBT: 'TOEFL-IBT', TOEIC: 'TOEIC', PTE: 'PTE', PERSEN: 'ENGLISH' })[sk] + '/' + kini.getFullYear() + '/SAMPLE00-000000',
-        tes: tglEnKlien(kini), terbit: tglEnKlien(tTerbit), tesEn: tglEnKlien(kini), terbitEn: tglEnKlien(tTerbit), posisiTtd: $('sfPosisi').value, bahasa: 'en',
+        tes: tglEnKlien(tTes), terbit: tglEnKlien(tTerbit), tesEn: tglEnKlien(tTes), terbitEn: tglEnKlien(tTerbit), posisiTtd: $('sfPosisi').value, bahasa: 'en',
         kota: $('sfKota').value, kepala: $('sfKepala').value, nip: $('sfNip').value, penguji: $('sfPenguji').value || USER.nama_lengkap || '', nipPenguji: $('sfNipPenguji').value,
         jabatanPenguji: jabatanKiriForm().en, jabatanPengujiEn: jabatanKiriForm().en, peranPenguji: jabatanKiriForm().peran, ukuranTtd: { kepala: $('sfUk_kepala').value, penguji: $('sfUk_penguji').value },
         noSurat: $('sfNoSurat').value.trim(), marginCetak: Number($('sfMargin').value), modeTtd: { kepala: $('sfMode_kepala').value, penguji: $('sfMode_penguji').value },
@@ -5234,21 +5249,116 @@ function isiUjianTunggal() {
   const daftar = (UJIAN || []).filter(x => x.arsip !== 'Ya');
   $('stUjian').innerHTML = daftar.map(x => `<option value="${teks(x.exam_id)}" ${x.exam_id === pilih ? 'selected' : ''}>${teks(x.judul_test)} · ${teks(x.kategori_test)} · ${teks(x.mulai_tampil || '')}</option>`).join('')
     || '<option value="">No test schedules yet</option>';
+  isiTglTunggal();
+}
+/** Date of test & date of issue of the chosen test (admin edits them here; teachers see them read-only). */
+function isiTglTunggal() {
+  const x = (UJIAN || []).find(e => e.exam_id === $('stUjian').value), admin = !!(USER && USER.role === 'Admin');
+  $('stTglTes').value = x ? (x.tgl_tes || '') : ''; $('stTglTerbit').value = x ? (x.tgl_terbit || '') : '';
+  ['stTglTes', 'stTglTerbit', 'stTglSimpan', 'stTglKosong'].forEach(id => { $(id).disabled = !admin || !x; });
+  $('stTglKet').textContent = 'Printed on every certificate, score report, certificate link and verification page of this test. Empty = the global date in Certificate settings, otherwise ' +
+    'the day each student took the test (Date of test) / submitted (Date of issue).' + (admin ? '' : ' Only the admin can change these dates.');
+}
+async function simpanTglTunggal(kosong) {
+  const id = $('stUjian').value;
+  if (!id) throw new Error('Choose a test schedule.');
+  if (kosong) { $('stTglTes').value = ''; $('stTglTerbit').value = ''; }
+  const tes = $('stTglTes').value, terbit = $('stTglTerbit').value;
+  if (tes && terbit && tes > terbit) throw new Error('The Date of test cannot be later than the date of issue.');
+  const r = await api('cbtLaporan', { op: 'tanggal', exam_id: id, tgl_tes: tes, tgl_terbit: terbit });
+  const x = (UJIAN || []).find(e => e.exam_id === id);
+  if (x) { x.tgl_tes = r.tgl_tes; x.tgl_terbit = r.tgl_terbit; }
+  if ($('jId').value === id) { $('jTglTes').value = r.tgl_tes; $('jTglTerbit').value = r.tgl_terbit; }
+  isiTglTunggal();
+  pesan('stPesan', '✓ ' + r.pesan, 'info');
+}
+$('stUjian').addEventListener('change', isiTglTunggal);
+$('stTglSimpan').onclick = () => tombolProses($('stTglSimpan'), 'Saving…', () => simpanTglTunggal(false).catch(e => pesan('stPesan', e.message)));
+$('stTglKosong').onclick = () => tombolProses($('stTglKosong'), 'Saving…', () => simpanTglTunggal(true).catch(e => pesan('stPesan', e.message)));
+/** Report cards / certificates of one test. Empty tests (never signed in, or answers left blank) are scored 0 by the server and
+ *  receive a certificate right away once the schedule has ended; the call repeats while the server is still processing. */
+async function apiRaporSemua(param) {
+  let d = null; const nol = { baru: 0, dinolkan: 0 };
+  for (let i = 0; i < 8; i++) {
+    d = await api('cbtLaporan', Object.assign({ op: 'rapor' }, param), { coba: 2, batas: 180000 });
+    const n = d.nolOtomatis || {};
+    nol.baru += n.baru || 0; nol.dinolkan += n.dinolkan || 0;
+    if (!n.lanjut) break;
+  }
+  d.nolTotal = nol;
+  if (nol.baru || nol.dinolkan) kabar((nol.baru ? nol.baru + ' student(s) who did not take the test' : '') + (nol.baru && nol.dinolkan ? ' and ' : '') +
+    (nol.dinolkan ? nol.dinolkan + ' student(s) with empty answers' : '') + ' were scored 0 — their certificates are issued with the remark "Did not attempt".');
+  return d;
+}
+function pesanLewatSert(d, ada) {
+  const n = d.rapor.length - ada.length;
+  const buka = d.ujian && d.ujian.selesai && d.ujian.selesai > Date.now();
+  return n + ' student(s) skipped (answers waiting for teacher scoring, session locked, or still in progress).' +
+    (buka ? ' Students who have not taken the test get a certificate with score 0 automatically once the schedule ends.' : '');
 }
 async function raporUjianTunggal() {
   if (!$('stUjian').value) throw new Error('Choose a test schedule.');
-  const d = await api('cbtLaporan', { op: 'rapor', exam_id: $('stUjian').value, kelas: $('stKelas').value }, { coba: 2, batas: 180000 });
+  const d = await apiRaporSemua({ exam_id: $('stUjian').value, kelas: $('stKelas').value });
   const ada = d.rapor.filter(r => r.sertifikat);
   if (!ada.length) throw new Error(d.rapor.length ? 'No certificates/report cards yet: Writing/Speaking/essay scores are not complete, or the session is locked.' : 'No students have finished this test yet.');
-  if (ada.length < d.rapor.length) kabar((d.rapor.length - ada.length) + ' student(s) skipped (not fully scored or session locked).');
+  if (ada.length < d.rapor.length) kabar(pesanLewatSert(d, ada));
   return { d: d, ada: ada };
 }
+/* ---- certificates per class: one PDF file per class (students sorted by name) ---- */
+function kelompokPerKelas(daftar) {
+  const g = {};
+  daftar.forEach(r => { const k = String(r.kelas || '').trim() || '(no class)'; (g[k] = g[k] || []).push(r); });
+  return Object.keys(g).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map(k => ({ kelas: k, semua: g[k].sort((a, b) => String(a.nama).localeCompare(String(b.nama))), siap: g[k].filter(r => r.sertifikat) }));
+}
+$('stPerKelas').onclick = () => tombolProses($('stPerKelas'), 'Preparing…', async () => {
+  try {
+    if (!$('stUjian').value) throw new Error('Choose a test schedule.');
+    const d = await apiRaporSemua({ exam_id: $('stUjian').value, kelas: '' });
+    const grup = kelompokPerKelas(d.rapor || []);
+    if (!grup.some(g => g.siap.length)) throw new Error(d.rapor.length ? 'No certificates can be issued yet: Writing/Speaking/essay scores are not complete.' : 'No students have finished this test yet.');
+    const pilihAwal = $('stKelas').value;
+    const ok = await dialog({ judul: '📚 Download certificates per class — ' + d.ujian.judul_test, lebar: true, tombol: 'Download selected classes',
+      isi: `<p class="ket">One PDF file per class (1 page per student, sorted by name). File name: <b>Certificate_${teks(String(d.ujian.judul_test).replace(/[^\w-]+/g, '_').slice(0, 40))}_&lt;class&gt;.pdf</b>.
+          If the browser asks, allow it to <b>download multiple files</b>.</p>
+        <label class="cek-inline" style="margin:4px 0 8px"><input type="checkbox" id="pkSemua" ${pilihAwal ? '' : 'checked'}> Select all classes</label>
+        <div class="gulir" style="max-height:52vh"><table class="sg-tabel"><thead><tr><th></th><th>Class</th><th>Students</th><th>Certificates ready</th><th>Not yet (waiting for scoring / locked)</th></tr></thead><tbody>
+        ${grup.map((g, i) => `<tr><td><input type="checkbox" class="pk-kelas" data-i="${i}" ${g.siap.length && (!pilihAwal || pilihAwal === g.kelas) ? 'checked' : ''} ${g.siap.length ? '' : 'disabled'}></td>
+          <td><b>${teks(g.kelas)}</b></td><td>${g.semua.length}</td><td>${g.siap.length}</td>
+          <td>${g.semua.length - g.siap.length ? `<span class="ket">${g.semua.filter(r => !r.sertifikat).map(r => teks(r.nama)).slice(0, 6).join(', ')}${g.semua.length - g.siap.length > 6 ? ', …' : ''}</span>` : '—'}</td></tr>`).join('')}
+        </tbody></table></div>`,
+      siap: () => {
+        const el = $('mIsi'), semua = el.querySelector('#pkSemua');
+        semua.onchange = () => el.querySelectorAll('.pk-kelas:not([disabled])').forEach(c => { c.checked = semua.checked; });
+      },
+      kerja: () => {
+        const v = [...$('mIsi').querySelectorAll('.pk-kelas:checked')].map(c => grup[Number(c.dataset.i)]);
+        if (!v.length) throw new Error('Tick at least one class.');
+        return v;
+      } });
+    if (!ok) return;
+    const dipilih = Array.isArray(ok) ? ok : [];
+    if (!dipilih.length) throw new Error('Tick at least one class.');
+    const ttd = await ttdSertifikat(), judulDasar = 'Certificate ' + d.ujian.judul_test;
+    let berkas = 0, lembar = 0;
+    for (let i = 0; i < dipilih.length; i++) {
+      const g = dipilih[i];
+      $('stPesan').className = 'pesan info'; $('stPesan').textContent = 'Creating PDF ' + (i + 1) + '/' + dipilih.length + ' — class ' + g.kelas + ' (' + g.siap.length + ' certificate(s))…';
+      await cetakSertifikat(g.siap, judulDasar + ' ' + g.kelas, ttd, undefined, { tanpaDialog: true });
+      await unduhPdfCetak();
+      tutupCetak();
+      berkas++; lembar += g.siap.length;
+      await new Promise(r => setTimeout(r, 600));          // let the browser start each download
+    }
+    $('stPesan').className = 'pesan info'; $('stPesan').textContent = '✓ ' + berkas + ' PDF file(s) downloaded (' + lembar + ' certificate(s)), one file per class.';
+  } catch (e) { tutupCetak(); $('stPesan').className = 'pesan galat'; $('stPesan').textContent = e.message; }
+});
 $('stCetak').onclick = () => tombolProses($('stCetak'), 'Preparing…', async () => {
   pesan('stPesan', '');
   try {
     const h = await raporUjianTunggal();
     await cetakSertifikat(h.ada, (jenisDokumenHasil(h.ada[0].skema) === 'reportcard' ? 'Report card ' : 'Certificate ') + h.d.ujian.judul_test + ($('stKelas').value ? ' ' + $('stKelas').value : ''),
-      await ttdSertifikat(), $('stBahasa').value || undefined);
+      await ttdSertifikat());
   } catch (e) { pesan('stPesan', e.message); }
 });
 $('stLink').onclick = () => { if (!$('stUjian').value) return pesan('stPesan', 'Choose a test schedule.'); rekapLinkSertifikat($('stUjian').value, $('stKelas').value); };
@@ -5759,7 +5869,7 @@ async function unduhRekapLinkXlsx(baris, d, kelas) {
 async function rekapLinkSertifikat(examId, kelasPilih) {
   try {
     const kelas = kelasPilih === undefined ? $('pKelas').value : kelasPilih;
-    const d = await api('cbtLaporan', { op: 'rapor', exam_id: examId || $('pUjian').value, kelas: kelas }, { coba: 2, batas: 180000 });
+    const d = await apiRaporSemua({ exam_id: examId || $('pUjian').value, kelas: kelas });
     if (!d.rapor.length) return kabar('No students have finished the test yet' + (kelas ? ' in class ' + kelas : '') + '.');
     const baris = rekapBaris(d), siap = baris.filter(b => b.siap).length;
     const belumRilis = d.ujian.tampil_nilai === 'Setelah dirilis' && d.ujian.dirilis !== 'Ya';
@@ -9811,4 +9921,4 @@ function pdfRekapSesi() {
 <script>window.__berkasUtuh = true;</script>
 </body>
 </html>
-<!-- AKHIR BERKAS Guru · 1042932 -->
+<!-- AKHIR BERKAS Guru · 1052132 -->
